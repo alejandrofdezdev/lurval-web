@@ -9,16 +9,20 @@ const I18N = {
     live_title: "Productos en LIVE",
     live_sub: "Aquí aparecen únicamente los productos que ya operan en producción con clientes activos y valoraciones verificadas.",
     live_empty_title: "Primeros lanzamientos a LIVE en camino",
-    live_empty_desc: "Actualmente nuestros primeros productos están en fase Public Beta validando con usuarios reales antes de activar cobros en producción. Cuando un producto pasa a LIVE se traslada automáticamente aquí junto con las opiniones de sus clientes.",
-    live_empty_cta: "Ver betas abiertas (-30 %) ↓",
+    live_empty_desc: "Publicamos cada proyecto con demo interactiva y una ventana de validación con reserva reembolsable de 1 €. Cuando un proyecto recibe suficiente impulso nace y pasa a LIVE (descontando ese 1 € de tu primera cuota). Si llega a 0 sin nacer, el euro vuelve al 100 % a tu cuenta.",
+    live_empty_cta: "Ver betas y reservar (1 € reembolsable) ↓",
     beta_eyebrow: "SUITE COMERCIAL · DEMOS EN VIVO",
     beta_title: "Proyectos en Public Beta",
-    beta_sub: "Todos los productos listados aquí cuentan con una demo interactiva real para que los pruebes ahora mismo gratis y puedas reservar un 30 % de descuento al pasar a LIVE.",
+    beta_sub: "Prueba la demo gratis y, si quieres que el proyecto nazca, resérvalo por 1 € reembolsable (se descuenta de tu primera cuota X − 1 € si se lanza; si la cuenta atrás llega a 0 y no nace, te devolvemos el euro al 100 %).",
     eng_eyebrow: "INGENIERÍA & SISTEMAS PROPIOS",
     eng_title: "Arquitectura, IA & Proyectos Técnicos",
     eng_sub: "Sistemas de producción, motores multi-agente e infraestructura que diseño y opero más allá de los productos comerciales de Lurval.",
     cta_demo: "Probar Demo ↗",
     cta_details: "Ver ficha →",
+    cta_reserve: "Reservar (1 €) →",
+    cta_reserve_soon: "Ver demo y reservar (1 €) ↗",
+    cta_closed: "Ventana cerrada",
+    sprint_note_html: '1 € reembolsable · Se descuenta de tu 1.ª cuota (<b>X − 1 €</b>) si nace · Devuelto al 100 % si llega a 0. <a href="terminos.html">Condiciones</a>',
     hero_pill: "Madrid, ES · Senior Backend & AI Tech @ Iberia · Founder @ Lurval",
     hero_title: 'Ingeniería Backend &amp; IA aplicada.<br /><span class="gradient-text">Productos reales de extremo a extremo.</span>',
     hero_lead:
@@ -85,16 +89,20 @@ const I18N = {
     live_title: "LIVE Products",
     live_sub: "Only products actively serving paying customers with verified user feedback appear here.",
     live_empty_title: "First LIVE launches coming soon",
-    live_empty_desc: "Our first products are currently in Public Beta validating with real users before enabling production billing. Once a product graduates to LIVE it moves here alongside real customer reviews.",
-    live_empty_cta: "Explore open betas (-30%) ↓",
+    live_empty_desc: "Each project launches with a live interactive demo and a refundable €1 validation window. If Lurval greenlights the launch, that €1 is deducted from your first month (X − €1). If the countdown hits 0 without launching, 100% is returned to your card.",
+    live_empty_cta: "Explore betas & reserve (€1 refundable) ↓",
     beta_eyebrow: "COMMERCIAL SUITE · LIVE DEMOS",
     beta_title: "Public Beta Projects",
-    beta_sub: "Every product listed here includes a live interactive demo you can try right now for free and lock in a 30% launch discount.",
+    beta_sub: "Try the live demo for free and reserve launch access for €1 refundable (automatically deducted from your first invoice X − €1 if launched, or 100% returned if the countdown hits 0).",
     eng_eyebrow: "ENGINEERING & SYSTEMS",
     eng_title: "Architecture, AI & Technical Work",
     eng_sub: "Production systems, multi-agent engines, and cloud infrastructure I design and run alongside Lurval's commercial products.",
     cta_demo: "Try Live Demo ↗",
     cta_details: "View details →",
+    cta_reserve: "Reserve (€1) →",
+    cta_reserve_soon: "Try demo & reserve (€1) ↗",
+    cta_closed: "Window closed",
+    sprint_note_html: '€1 refundable hold · Deducted from your 1st invoice (<b>X − €1</b>) if launched · 100% returned if timer hits 0. <a href="terminos.html">Terms</a>',
     hero_pill: "Madrid, ES · Senior Backend & AI Tech @ Iberia · Founder @ Lurval",
     hero_title: 'Backend Engineering &amp; Applied AI.<br /><span class="gradient-text">End-to-end products built to ship.</span>',
     hero_lead:
@@ -171,6 +179,70 @@ function applyTranslations() {
   renderProjects();
 }
 
+function formatSprintState(sp, lang) {
+  if (!sp || !sp.deadlineIso) {
+    return {
+      cls: "",
+      expired: false,
+      cancelled: false,
+      label: lang === "en" ? "⏳ Validation window opening soon" : "⏳ Ventana de validación próxima",
+    };
+  }
+  if (sp.status === "LAUNCHED") {
+    return {
+      cls: "launched",
+      expired: false,
+      cancelled: false,
+      label: lang === "en" ? "🚀 Project born — moving to LIVE!" : "🚀 ¡Este proyecto nace y pasa a LIVE!",
+    };
+  }
+  if (sp.status === "CANCELLED") {
+    return {
+      cls: "expired",
+      expired: true,
+      cancelled: true,
+      label: lang === "en"
+        ? "💤 Not launched — €1 reservations returned 100%"
+        : "💤 No se lanzó — Reservas de 1 € devueltas al 100 %",
+    };
+  }
+  const diffMs = new Date(sp.deadlineIso).getTime() - Date.now();
+  if (diffMs <= 0) {
+    return {
+      cls: "expired",
+      expired: true,
+      cancelled: false,
+      label: lang === "en"
+        ? "⏰ Countdown ended — Deciding launch (100% return if not launched)"
+        : "⏰ Cuenta atrás en 0 — Evaluando lanzamiento (si no nace, tu euro vuelve al 100 %)",
+    };
+  }
+  const totalMins = Math.floor(diffMs / 60000);
+  const days = Math.floor(totalMins / 1440);
+  const hours = Math.floor((totalMins % 1440) / 60);
+  const mins = totalMins % 60;
+  let timeStr = "";
+  if (days > 0) {
+    timeStr = lang === "en"
+      ? `${days} ${days === 1 ? "day" : "days"} and ${hours} ${hours === 1 ? "hour" : "hours"}`
+      : `${days} ${days === 1 ? "día" : "días"} y ${hours} ${hours === 1 ? "hora" : "horas"}`;
+  } else if (hours > 0) {
+    timeStr = lang === "en"
+      ? `${hours} ${hours === 1 ? "hour" : "hours"} and ${mins} min`
+      : `${hours} ${hours === 1 ? "hora" : "horas"} y ${mins} min`;
+  } else {
+    timeStr = lang === "en" ? `${Math.max(1, mins)} min` : `${Math.max(1, mins)} min`;
+  }
+  return {
+    cls: "",
+    expired: false,
+    cancelled: false,
+    label: lang === "en"
+      ? `⏳ ${timeStr} left to know if this project is born`
+      : `⏳ Quedan ${timeStr} para saber si este proyecto nace`,
+  };
+}
+
 function renderProjects() {
   const projects = window.LURVAL_PROJECTS || [];
   const dict = I18N[currentLang] || I18N.es;
@@ -178,11 +250,19 @@ function renderProjects() {
   const betaProducts = projects.filter((p) => Boolean(p.liveUrl));
   const engineeringWork = projects.filter((p) => !p.liveUrl);
 
+  const sprints = window.LURVAL_SPRINTS || {};
   const betaGrid = document.getElementById("betaGrid");
   if (betaGrid) {
     betaGrid.innerHTML = betaProducts
-      .map(
-        (p) => `
+      .map((p) => {
+        const sp = sprints[p.id];
+        const info = formatSprintState(sp, currentLang);
+        const reserveBtn = info.expired || info.cancelled
+          ? `<span class="btn-reserve disabled">${dict.cta_closed}</span>`
+          : (sp && sp.paymentLinkUrl
+              ? `<a class="btn-reserve" href="${sp.paymentLinkUrl}" target="_blank" rel="noopener noreferrer">${dict.cta_reserve}</a>`
+              : `<a class="btn-reserve" href="${p.liveUrl}#beta" target="_blank" rel="noopener noreferrer">${dict.cta_reserve_soon}</a>`);
+        return `
       <article class="proj-card" style="cursor:default;">
         <div>
           <div class="proj-top">
@@ -191,15 +271,20 @@ function renderProjects() {
           </div>
           <h3>${p.title[currentLang]}</h3>
           <p>${p.summary[currentLang]}</p>
+          <div class="sprint-box" data-sprint-project="${p.id}">
+            <div class="sprint-countdown ${info.cls}">${info.label}</div>
+            <p class="sprint-note">${dict.sprint_note_html}</p>
+          </div>
           <div class="chips">${p.tags.map((t) => `<span>${t}</span>`).join("")}</div>
         </div>
         <div class="proj-actions-row">
           <a class="btn-primary btn-sm" href="${p.liveUrl}" target="_blank" rel="noopener noreferrer">${dict.cta_demo}</a>
+          ${reserveBtn}
           <a class="btn-ghost btn-sm" href="project.html?id=${encodeURIComponent(p.id)}">${dict.cta_details}</a>
         </div>
       </article>
-    `
-      )
+    `;
+      })
       .join("");
   }
 
@@ -263,4 +348,26 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   applyTranslations();
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const resBanner = document.getElementById("reservedBanner");
+  if (resBanner && urlParams.get("reserved") === "1") {
+    resBanner.hidden = false;
+    resBanner.innerHTML =
+      currentLang === "en"
+        ? "✅ <b>€1 reservation confirmed!</b> Your card hold is active. If the project launches, €1 is deducted from your first month (X − €1). If it doesn't launch when the timer hits 0, your euro returns 100% automatically."
+        : "✅ <b>¡Reserva de 1 € confirmada!</b> Si el proyecto nace, ese euro se descontará automáticamente de tu primera cuota (X − 1 €). Si al llegar a 0 no sale adelante, te devolvemos el 100 % y te avisamos por correo <3.";
+  }
+
+  setInterval(() => {
+    const spMap = window.LURVAL_SPRINTS || {};
+    document.querySelectorAll("[data-sprint-project]").forEach((box) => {
+      const pid = box.getAttribute("data-sprint-project");
+      const el = box.querySelector(".sprint-countdown");
+      if (!el || !pid) return;
+      const info = formatSprintState(spMap[pid], currentLang);
+      el.textContent = info.label;
+      el.className = "sprint-countdown " + info.cls;
+    });
+  }, 30000);
 });

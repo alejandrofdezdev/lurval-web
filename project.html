@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="logo.svg?v=7" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
   <style>
     .proj-hero { padding: 54px 22px 26px; }
     .back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); text-decoration: none; font-size: 0.88rem; font-weight: 600; margin-bottom: 18px; }
@@ -50,12 +50,17 @@
     <span>© <span id="year"></span> Lurval · Alejandro Fernández San Román · Madrid, Spain</span>
     <span class="footer-links">
       <a href="index.html">Inicio</a>
+      <a href="aviso-legal.html">Aviso Legal</a>
+      <a href="privacidad.html">Privacidad</a>
+      <a href="terminos.html">Términos y Reembolsos</a>
+      <a href="mailto:alejandrofdez.dev@gmail.com">Soporte</a>
       <a href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="https://github.com/alejandrofdezdev" target="_blank" rel="noopener noreferrer">GitHub</a>
     </span>
   </footer>
 
-  <script src="projects-data.js?v=2"></script>
+  <script src="sprints-config.js?v=1"></script>
+  <script src="projects-data.js?v=4"></script>
   <script>
     document.getElementById("year").textContent = String(new Date().getFullYear());
     let lang = sessionStorage.getItem("lurval_lang") || "es";
