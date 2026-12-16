@@ -702,6 +702,12 @@ function renderContactView() {
   `;
 }
 
+const LURVAL_CONTACT_CONFIG = {
+  // Set web3formsKey (public UUID from web3forms.com) OR customEndpoint (AWS Lambda / Formspree URL)
+  web3formsKey: "",
+  customEndpoint: "",
+};
+
 function wireContactForm() {
   const form = document.getElementById("contactForm");
   if (!form) return;
@@ -713,42 +719,61 @@ function wireContactForm() {
     const msg = document.getElementById("cfMsg").value.trim();
     const status = document.getElementById("cfStatus");
 
-    // Recipient decoded strictly at submit time (never displayed in UI or HTML text)
-    const dest = atob("YWxlamFuZHJvZmRlei5kZXZAZ21haWwuY29t");
+    const hasW3F = Boolean(LURVAL_CONTACT_CONFIG.web3formsKey);
+    const hasCustom = Boolean(LURVAL_CONTACT_CONFIG.customEndpoint);
+    if (!hasW3F && !hasCustom) {
+      status.style.color = "#fde68a";
+      status.innerHTML =
+        currentLang === "en"
+          ? '⏳ Contact relay is being activated. Meanwhile, message us directly on <a href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;">LinkedIn ↗</a>.'
+          : '⏳ Estamos activando el envío directo del formulario. Mientras tanto, escríbenos por <a href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;">LinkedIn ↗</a>.';
+      return;
+    }
+
     status.style.color = "#7dd3fc";
     status.textContent = currentLang === "en" ? "Sending message..." : "Enviando mensaje...";
 
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 8000);
     try {
-      const resp = await fetch(`https://formsubmit.co/ajax/${dest}`, {
+      const url = hasW3F ? "https://api.web3forms.com/submit" : LURVAL_CONTACT_CONFIG.customEndpoint;
+      const payload = hasW3F
+        ? {
+            access_key: LURVAL_CONTACT_CONFIG.web3formsKey,
+            subject: `[Lurval · ${topic}] ${name}`,
+            from_name: "Lurval Contact Form",
+            name,
+            email: fromEmail,
+            topic,
+            message: msg,
+          }
+        : { name, email: fromEmail, topic, message: msg };
+
+      const resp = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          name,
-          email: fromEmail,
-          _subject: `[Lurval · ${topic}] ${name}`,
-          topic,
-          message: msg,
-        }),
+        body: JSON.stringify(payload),
+        signal: ctrl.signal,
       });
-      if (resp.ok) {
+      const data = await resp.json().catch(() => ({}));
+      if (resp.ok && data.success !== false) {
         status.style.color = "#86efac";
         status.textContent =
           currentLang === "en"
-            ? "✅ Message sent! We'll reply to your email shortly."
+            ? "✅ Message sent! We will reply to your email shortly."
             : "✅ ¡Mensaje enviado! Te responderemos muy pronto a tu correo.";
         form.reset();
-        return;
+      } else {
+        throw new Error(data.message || "http_error");
       }
-      throw new Error("fallback");
     } catch {
-      const sub = encodeURIComponent(`[Lurval · ${topic}] ${name}`);
-      const body = encodeURIComponent(`Nombre: ${name}\nEmail: ${fromEmail}\nAsunto: ${topic}\n\n${msg}`);
-      status.style.color = "#86efac";
-      status.textContent =
+      status.style.color = "#fca5a5";
+      status.innerHTML =
         currentLang === "en"
-          ? "Opening your mail client to deliver your message..."
-          : "Abriendo tu gestor de correo para completar el envío...";
-      window.location.href = `mailto:${dest}?subject=${sub}&body=${body}`;
+          ? '⚠️ Could not send right now. Please try again or reach out on <a href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;">LinkedIn ↗</a>.'
+          : '⚠️ No se pudo enviar en este momento. Inténtalo de nuevo o escríbenos por <a href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;">LinkedIn ↗</a>.';
+    } finally {
+      clearTimeout(timer);
     }
   });
 }
