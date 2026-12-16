@@ -128,6 +128,7 @@ const PROJECTS = [
     domain: "nutri.lurval.com",
     statusClass: "state-beta",
     status: { es: "PUBLIC BETA", en: "PUBLIC BETA" },
+    liveUrl: "https://nutri.lurval.com",
     title: {
       es: "Nutri Platform — SaaS B2B2C de Nutrición y Fitness",
       en: "Nutri Platform — B2B2C Nutrition & Fitness SaaS",
@@ -249,7 +250,8 @@ const PROJECTS = [
     categories: ["saas"],
     domain: "envios.lurval.com",
     statusClass: "state-beta",
-    status: { es: "MVP READY", en: "MVP READY" },
+    status: { es: "PUBLIC BETA", en: "PUBLIC BETA" },
+    liveUrl: "https://envios.lurval.com",
     title: {
       es: "Woo Shipping Audit — Auditoría Determinista de Transportistas",
       en: "Woo Shipping Audit — Deterministic Carrier Invoice Auditor",
