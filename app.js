@@ -1,9 +1,24 @@
 const I18N = {
   es: {
-    nav_suite: "Suite & Proyectos",
+    nav_live: "LIVE",
+    nav_beta: "Public Beta",
+    nav_eng: "Ingeniería",
     nav_experience: "Trayectoria",
-    nav_stack: "Arquitectura",
     nav_contact: "Contacto",
+    live_eyebrow: "PRODUCCIÓN · CLIENTES REALES",
+    live_title: "Productos en LIVE",
+    live_sub: "Aquí aparecen únicamente los productos que ya operan en producción con clientes activos y valoraciones verificadas.",
+    live_empty_title: "Primeros lanzamientos a LIVE en camino",
+    live_empty_desc: "Actualmente nuestros primeros productos están en fase Public Beta validando con usuarios reales antes de activar cobros en producción. Cuando un producto pasa a LIVE se traslada automáticamente aquí junto con las opiniones de sus clientes.",
+    live_empty_cta: "Ver betas abiertas (-30 %) ↓",
+    beta_eyebrow: "SUITE COMERCIAL · DEMOS EN VIVO",
+    beta_title: "Proyectos en Public Beta",
+    beta_sub: "Todos los productos listados aquí cuentan con una demo interactiva real para que los pruebes ahora mismo gratis y puedas reservar un 30 % de descuento al pasar a LIVE.",
+    eng_eyebrow: "INGENIERÍA & SISTEMAS PROPIOS",
+    eng_title: "Arquitectura, IA & Proyectos Técnicos",
+    eng_sub: "Sistemas de producción, motores multi-agente e infraestructura que diseño y opero más allá de los productos comerciales de Lurval.",
+    cta_demo: "Probar Demo ↗",
+    cta_details: "Ver ficha →",
     hero_pill: "Madrid, ES · Senior Backend & AI Tech @ Iberia · Founder @ Lurval",
     hero_title: 'Ingeniería Backend &amp; IA aplicada.<br /><span class="gradient-text">Productos reales de extremo a extremo.</span>',
     hero_lead:
@@ -61,10 +76,25 @@ const I18N = {
     copied: "Email copiado al portapapeles",
   },
   en: {
-    nav_suite: "Suite & Projects",
+    nav_live: "LIVE",
+    nav_beta: "Public Beta",
+    nav_eng: "Engineering",
     nav_experience: "Experience",
-    nav_stack: "Architecture",
     nav_contact: "Contact",
+    live_eyebrow: "PRODUCTION · REAL CUSTOMERS",
+    live_title: "LIVE Products",
+    live_sub: "Only products actively serving paying customers with verified user feedback appear here.",
+    live_empty_title: "First LIVE launches coming soon",
+    live_empty_desc: "Our first products are currently in Public Beta validating with real users before enabling production billing. Once a product graduates to LIVE it moves here alongside real customer reviews.",
+    live_empty_cta: "Explore open betas (-30%) ↓",
+    beta_eyebrow: "COMMERCIAL SUITE · LIVE DEMOS",
+    beta_title: "Public Beta Projects",
+    beta_sub: "Every product listed here includes a live interactive demo you can try right now for free and lock in a 30% launch discount.",
+    eng_eyebrow: "ENGINEERING & SYSTEMS",
+    eng_title: "Architecture, AI & Technical Work",
+    eng_sub: "Production systems, multi-agent engines, and cloud infrastructure I design and run alongside Lurval's commercial products.",
+    cta_demo: "Try Live Demo ↗",
+    cta_details: "View details →",
     hero_pill: "Madrid, ES · Senior Backend & AI Tech @ Iberia · Founder @ Lurval",
     hero_title: 'Backend Engineering &amp; Applied AI.<br /><span class="gradient-text">End-to-end products built to ship.</span>',
     hero_lead:
@@ -142,16 +172,42 @@ function applyTranslations() {
 }
 
 function renderProjects() {
-  const grid = document.getElementById("projectsGrid");
   const projects = window.LURVAL_PROJECTS || [];
-  const list =
-    currentFilter === "all"
-      ? projects
-      : projects.filter((p) => p.categories.includes(currentFilter));
+  const dict = I18N[currentLang] || I18N.es;
 
-  grid.innerHTML = list
-    .map(
-      (p) => `
+  const betaProducts = projects.filter((p) => Boolean(p.liveUrl));
+  const engineeringWork = projects.filter((p) => !p.liveUrl);
+
+  const betaGrid = document.getElementById("betaGrid");
+  if (betaGrid) {
+    betaGrid.innerHTML = betaProducts
+      .map(
+        (p) => `
+      <article class="proj-card" style="cursor:default;">
+        <div>
+          <div class="proj-top">
+            <span class="mono-badge">${p.domain}</span>
+            <span class="state-badge ${p.statusClass}">${p.status[currentLang]}</span>
+          </div>
+          <h3>${p.title[currentLang]}</h3>
+          <p>${p.summary[currentLang]}</p>
+          <div class="chips">${p.tags.map((t) => `<span>${t}</span>`).join("")}</div>
+        </div>
+        <div class="proj-actions-row">
+          <a class="btn-primary btn-sm" href="${p.liveUrl}" target="_blank" rel="noopener noreferrer">${dict.cta_demo}</a>
+          <a class="btn-ghost btn-sm" href="project.html?id=${encodeURIComponent(p.id)}">${dict.cta_details}</a>
+        </div>
+      </article>
+    `
+      )
+      .join("");
+  }
+
+  const engGrid = document.getElementById("engineeringGrid");
+  if (engGrid) {
+    engGrid.innerHTML = engineeringWork
+      .map(
+        (p) => `
       <a class="proj-card" href="project.html?id=${encodeURIComponent(p.id)}" style="text-decoration:none;color:inherit;">
         <div>
           <div class="proj-top">
@@ -163,12 +219,13 @@ function renderProjects() {
           <div class="chips">${p.tags.map((t) => `<span>${t}</span>`).join("")}</div>
         </div>
         <div class="proj-foot">
-          <span>${I18N[currentLang].view_arch}</span>
+          <span>${dict.view_arch}</span>
         </div>
       </a>
     `
-    )
-    .join("");
+      )
+      .join("");
+  }
 }
 
 function showToast(msg) {

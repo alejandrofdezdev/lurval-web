@@ -27,9 +27,10 @@
         <span class="brand-text">lurval<span class="brand-dot">.com</span></span>
       </a>
       <div class="nav-links">
-        <a href="#suite" data-i18n="nav_suite">Suite & Proyectos</a>
+        <a href="#live" data-i18n="nav_live">LIVE</a>
+        <a href="#beta" data-i18n="nav_beta">Public Beta</a>
+        <a href="#engineering" data-i18n="nav_eng">Ingeniería</a>
         <a href="#experience" data-i18n="nav_experience">Trayectoria</a>
-        <a href="#stack" data-i18n="nav_stack">Arquitectura</a>
         <a href="#contact" data-i18n="nav_contact">Contacto</a>
       </div>
       <div class="nav-actions">
@@ -55,7 +56,7 @@
           Soy Alejandro Fernández San Román. Trabajo como Senior Backend &amp; AI Tech en Iberia desarrollando aplicaciones full-stack con Java/Spring potenciadas con IA (RAG, bases de datos vectoriales, Copilot y automatizaciones con Notion/Jira), tras liderar infraestructura logística global en Inditex. Bajo Lurval construyo mi propia suite de software y sistemas multi-agente.
         </p>
         <div class="hero-cta">
-          <a class="btn-primary" href="#suite" data-i18n="cta_explore">Explorar la Suite Lurval →</a>
+          <a class="btn-primary" href="#beta" data-i18n="cta_explore">Probar Demos en Public Beta →</a>
           <a class="btn-ghost" href="#contact" data-i18n="cta_talk">Contactar / Networking</a>
         </div>
         <div class="hero-metrics">
@@ -99,25 +100,58 @@
       </div>
     </section>
 
-    <!-- SUITE & PROJECTS -->
-    <section id="suite" class="container section">
+    <!-- SECTION 1: LIVE COMMERCIAL PRODUCTS -->
+    <section id="live" class="container section">
       <div class="section-head">
         <div>
-          <span class="eyebrow" data-i18n="suite_eyebrow">ECOSISTEMA LURVAL</span>
-          <h2 data-i18n="suite_title">Proyectos y Suite de Productos</h2>
-          <p class="section-sub" data-i18n="suite_sub">
-            Cada producto nace resolviendo un problema real con arquitectura limpia, seguridad desde el diseño y despliegue reproducible. Haz clic en cualquiera para ver su arquitectura técnica.
+          <span class="eyebrow" data-i18n="live_eyebrow">PRODUCCIÓN · CLIENTES REALES</span>
+          <h2 data-i18n="live_title">Productos en LIVE</h2>
+          <p class="section-sub" data-i18n="live_sub">
+            Aquí aparecen únicamente los productos que ya operan en producción con clientes activos y valoraciones verificadas.
           </p>
-        </div>
-        <div class="filter-bar" role="tablist" aria-label="Filter projects">
-          <button class="filter-btn active" data-filter="all" data-i18n="f_all">Todos</button>
-          <button class="filter-btn" data-filter="saas" data-i18n="f_saas">SaaS &amp; Productos</button>
-          <button class="filter-btn" data-filter="ai" data-i18n="f_ai">IA &amp; Automatización</button>
-          <button class="filter-btn" data-filter="infra" data-i18n="f_infra">Cloud &amp; Escala</button>
         </div>
       </div>
 
-      <div class="projects-grid" id="projectsGrid"></div>
+      <div class="live-empty-card">
+        <div class="live-empty-icon">🚀</div>
+        <div>
+          <h3 data-i18n="live_empty_title">Primeros lanzamientos a LIVE en camino</h3>
+          <p data-i18n="live_empty_desc">
+            Actualmente nuestros primeros productos están en fase <b>Public Beta</b> validando con usuarios reales antes de activar cobros en producción. Cuando un producto pasa a LIVE se traslada automáticamente aquí junto con las opiniones de sus clientes.
+          </p>
+        </div>
+        <a class="btn-primary btn-sm" href="#beta" data-i18n="live_empty_cta">Ver betas abiertas (-30 %) ↓</a>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PUBLIC BETA SUITE (ONLY PRODUCTS WITH INTERACTIVE DEMO) -->
+    <section id="beta" class="container section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" data-i18n="beta_eyebrow">SUITE COMERCIAL · DEMOS EN VIVO</span>
+          <h2 data-i18n="beta_title">Proyectos en Public Beta</h2>
+          <p class="section-sub" data-i18n="beta_sub">
+            Todos los productos listados aquí cuentan con una demo interactiva real para que los pruebes ahora mismo gratis y puedas reservar un 30 % de descuento al pasar a LIVE.
+          </p>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="betaGrid"></div>
+    </section>
+
+    <!-- SECTION 3: PERSONAL ENGINEERING & SYSTEMS -->
+    <section id="engineering" class="container section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" data-i18n="eng_eyebrow">INGENIERÍA &amp; SISTEMAS PROPIOS</span>
+          <h2 data-i18n="eng_title">Arquitectura, IA &amp; Proyectos Técnicos</h2>
+          <p class="section-sub" data-i18n="eng_sub">
+            Sistemas de producción, motores multi-agente e infraestructura que diseño y opero más allá de los productos comerciales de Lurval.
+          </p>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="engineeringGrid"></div>
     </section>
 
     <!-- EXPERIENCE -->
@@ -253,7 +287,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="projects-data.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <script src="projects-data.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
