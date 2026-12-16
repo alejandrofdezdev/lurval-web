@@ -204,12 +204,14 @@ function applyTranslations() {
 }
 
 function formatSprintState(sp, lang) {
-  if (!sp || !sp.deadlineIso) {
+  if (!sp || (sp.status === "OPEN" && !sp.deadlineIso)) {
     return {
       cls: "",
       expired: false,
       cancelled: false,
-      label: lang === "en" ? "⏳ Validation window opening soon" : "⏳ Ventana de validación próxima",
+      label: lang === "en"
+        ? "✨ Open Public Beta · €1 refundable reservation"
+        : "✨ Public Beta abierta · Reserva reembolsable de 1 €",
     };
   }
   if (sp.status === "LAUNCHED") {

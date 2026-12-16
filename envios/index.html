@@ -141,7 +141,7 @@
     <span>© <span id="yr"></span> Woo Shipping Audit · <a href="https://www.lurval.com">www.lurval.com</a> · <a href="../aviso-legal.html">Aviso Legal</a> · <a href="../privacidad.html">Privacidad</a> · <a href="../terminos.html">Términos y Reembolsos</a></span>
     <span>Modo: <b>PUBLIC_BETA</b> (Demo 0 € · Reserva 1 € reembolsable · Zero-Storage CSV · Cero cookies de rastreo)</span>
   </footer>
-  <script src="../sprints-config.js?v=2"></script>
+  <script src="../sprints-config.js?v=4"></script>
 
   <script>
     document.getElementById("yr").textContent = new Date().getFullYear();
@@ -259,8 +259,8 @@ CORR8821,Correos Express,7.60,Doble intento no solicitado`;
       }
 
       function computeState() {
-        if (!sp || !sp.deadlineIso) {
-          return { text: "⏳ Ventana de validación abierta próximamente", closed: false, cls: "" };
+        if (!sp || (sp.status === "OPEN" && !sp.deadlineIso)) {
+          return { text: "✨ Public Beta abierta · Reserva de 1 €", closed: false, cls: "" };
         }
         if (sp.status === "LAUNCHED") {
           return { text: "🚀 ¡Este proyecto nace oficialmente y pasa a LIVE!", closed: false, cls: "launched" };
