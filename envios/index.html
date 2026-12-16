@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Woo Shipping Audit by Lurval — Public Beta Auditoría de Envíos</title>
+  <meta name="description" content="Cruza gratis tus pedidos CSV de WooCommerce con la factura CSV de SEUR, MRW, Correos Express o GLS para detectar sobrecargos de envío al instante. 100% en tu navegador." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="https://www.lurval.com/logo.svg" />
+  <style>
+    :root {
+      --bg: #070b14; --card: rgba(15,23,42,0.8); --border: rgba(148,163,184,0.18);
+      --text: #f1f5f9; --muted: #94a3b8; --acc: #38bdf8; --ok: #22c55e; --err: #f87171;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Inter", system-ui, sans-serif; background: radial-gradient(circle at top left, #172554 0%, var(--bg) 50%); color: var(--text); line-height: 1.55; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header { position: sticky; top: 0; z-index: 30; backdrop-filter: blur(14px); background: rgba(7,11,20,0.82); border-bottom: 1px solid var(--border); }
+    .nav { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 800; }
+    .logo { width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg, #38bdf8, #6366f1); display: inline-flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; }
+    .pill { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-family: "JetBrains Mono", monospace; background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.35); color: #7dd3fc; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: 0.9rem; text-decoration: none; cursor: pointer; border: 0; transition: all 0.16s; font-family: inherit; }
+    .btn-primary { background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; font-weight: 700; }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-ghost { background: rgba(15,23,42,0.85); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--acc); }
+    .hero { padding: 56px 0 34px; text-align: center; max-width: 840px; margin: 0 auto; }
+    h1 { font-size: clamp(1.95rem, 3.8vw, 3rem); line-height: 1.1; letter-spacing: -0.03em; margin: 16px 0; }
+    .grad { background: linear-gradient(90deg, #38bdf8, #818cf8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { color: var(--muted); font-size: 1.03rem; margin: 0 auto 24px; max-width: 64ch; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 18px 0; }
+    .kpi { background: rgba(7,11,20,0.72); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .kpi b { display: block; font-size: 1.35rem; font-family: "JetBrains Mono", monospace; margin-top: 4px; }
+    .kpi small { color: var(--muted); font-size: 0.78rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 12px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--acc); font-family: "JetBrains Mono", monospace; font-size: 0.76rem; text-transform: uppercase; }
+    input[type="file"], input[type="text"], input[type="email"] { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: #070b14; color: var(--text); font-family: inherit; }
+    .code-box { display: inline-block; font-family: "JetBrains Mono", monospace; background: rgba(34,197,94,0.16); border: 1px dashed #22c55e; color: #86efac; padding: 4px 10px; border-radius: 8px; font-weight: 700; }
+    footer { padding: 34px 0 48px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.84rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    footer a { color: var(--acc); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="https://www.lurval.com"><img src="https://www.lurval.com/logo.svg" alt="Lurval" width="30" height="30" /> Woo Shipping Audit <span style="color:var(--muted);font-weight:500;">by Lurval</span></a>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <a class="btn btn-ghost" style="padding:8px 13px;font-size:0.84rem;" href="https://www.lurval.com">← Suite Lurval</a>
+        <a class="btn btn-primary" style="padding:8px 14px;font-size:0.84rem;" href="#beta">Reservar -30 %</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="pill">● PUBLIC BETA GRATUITA · PROCESAMIENTO 100 % EN NAVEGADOR (RGPD)</span>
+      <h1>Detecta <span class="grad">sobrecargos ocultos</span> de tu transportista en 10 segundos.</h1>
+      <p class="lead">
+        Sube tu CSV de pedidos de WooCommerce y la factura CSV de SEUR, MRW, Correos Express o GLS. Cruzamos por número de seguimiento con aritmética exacta para que reclames cada euro cobrado de más. Tus CSV <b>no salen de tu navegador</b>.
+      </p>
+    </section>
+
+    <!-- REAL IN-BROWSER CSV AUDITOR -->
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+        <div>
+          <h2 style="margin:0;font-size:1.25rem;">🔍 Auditor CSV en directo</h2>
+          <small style="color:var(--muted);">Columnas esperadas: <code>tracking,order_id,expected_eur</code> (Woo) y <code>tracking,carrier,billed_eur,surcharge_reason</code> (Transportista)</small>
+        </div>
+        <button id="demoBtn" class="btn btn-primary" type="button">▶ Cargar factura de ejemplo</button>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label style="display:block;font-size:0.84rem;margin-bottom:6px;color:#cbd5e1;">1. CSV Pedidos WooCommerce</label>
+          <input id="wooFile" type="file" accept=".csv,text/csv" />
+        </div>
+        <div>
+          <label style="display:block;font-size:0.84rem;margin-bottom:6px;color:#cbd5e1;">2. CSV Factura Transportista</label>
+          <input id="carrierFile" type="file" accept=".csv,text/csv" />
+        </div>
+      </div>
+
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+        <button id="auditBtn" class="btn btn-ghost" type="button">Cruzar CSVs subidos</button>
+        <button id="exportBtn" class="btn btn-ghost" type="button" hidden>⬇ Exportar informe de reclamación (.csv)</button>
+      </div>
+
+      <div id="resultsBox" hidden>
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>Tracking</th><th>Pedido</th><th>Transportista</th><th>Esperado</th><th>Facturado</th><th>Sobrecargo</th><th>Motivo</th></tr>
+            </thead>
+            <tbody id="rowsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- BETA REGISTRATION -->
+    <section id="beta" class="card" style="border-color:rgba(56,189,248,0.4);">
+      <span class="pill">💶 PLAN PRO AL LANZAR: <s>39 €/mes</s> → 27,30 €/mes (-30 % FOUNDING BETA)</span>
+      <h2 style="margin:12px 0 8px;">Apúntate a la Public Beta y recibe un 30 % de descuento al lanzar</h2>
+      <p style="color:var(--muted);font-size:0.92rem;margin:0 0 18px;">
+        Hoy es <b>0 € y sin tarjeta</b>. Cuando pasemos a <b>LIVE</b> con plantillas automáticas para SEUR, MRW, Correos Express y GLS, histórico mensual y carta de reclamación en 1 clic, te enviaremos tu código <span class="code-box">LURVAL30</span> (-30 % durante 3 meses).
+      </p>
+      <form id="betaForm" style="display:grid;gap:12px;max-width:620px;">
+        <div class="grid-2">
+          <input id="leadName" type="text" required placeholder="Tu nombre o tienda WooCommerce" />
+          <input id="leadEmail" type="email" required placeholder="tu@tienda.es" />
+        </div>
+        <label style="display:flex;gap:10px;align-items:flex-start;font-size:0.84rem;color:#cbd5e1;cursor:pointer;">
+          <input id="leadConsent" type="checkbox" required style="margin-top:3px;" />
+          <span>Acepto recibir el correo de lanzamiento de <b>Woo Shipping Audit (Lurval)</b> con mi código de descuento del 30 %. Cero spam.</span>
+        </label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <button class="btn btn-primary" type="submit">Reservar 30 % de descuento →</button>
+          <span id="formStatus" style="font-size:0.86rem;color:#86efac;"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="yr"></span> Woo Shipping Audit · Parte de la suite <a href="https://www.lurval.com">www.lurval.com</a></span>
+    <span>Modo: <b>PUBLIC_BETA</b> (0 € · Cero archivos guardados en servidor · Cero cookies de rastreo)</span>
+  </footer>
+
+  <script>
+    document.getElementById("yr").textContent = new Date().getFullYear();
+
+    const DEMO_WOO = `tracking,order_id,expected_eur
+SEUR9001,WC-4101,4.85
+SEUR9002,WC-4102,4.85
+MRW7710,WC-4103,5.20
+GLS3304,WC-4104,4.50
+CORR8821,WC-4105,4.90`;
+
+    const DEMO_CARRIER = `tracking,carrier,billed_eur,surcharge_reason
+SEUR9001,SEUR,4.85,Tarifa base OK
+SEUR9002,SEUR,9.40,Peso volumétrico mal aplicado
+MRW7710,MRW,8.95,Recargo zona remota indebido
+GLS3304,GLS,4.50,Tarifa base OK
+CORR8821,Correos Express,7.60,Doble intento no solicitado`;
+
+    let lastDiffs = [];
+
+    function parseCsv(text) {
+      const lines = text.trim().split(/\r?\n/).filter(Boolean);
+      if (lines.length < 2) return [];
+      const sep = lines[0].includes(";") ? ";" : ",";
+      const headers = lines[0].split(sep).map((h) => h.trim().toLowerCase());
+      return lines.slice(1).map((line) => {
+        const vals = line.split(sep).map((v) => v.trim());
+        const obj = {};
+        headers.forEach((h, i) => { obj[h] = vals[i] || ""; });
+        return obj;
+      });
+    }
+
+    function toCents(val) {
+      const n = Number(String(val || "0").replace(",", ".").replace(/[^0-9.-]/g, ""));
+      return Number.isFinite(n) ? Math.round(n * 100) : 0;
+    }
+    function fmtEur(cents) {
+      return (cents / 100).toFixed(2).replace(".", ",") + " €";
+    }
+
+    function runAudit(wooText, carrierText) {
+      const wooRows = parseCsv(wooText);
+      const carrierRows = parseCsv(carrierText);
+      const wooMap = new Map(wooRows.map((r) => [r.tracking, r]));
+
+      let totalExpected = 0, totalBilled = 0, totalOvercharge = 0, overchargeCount = 0;
+      const results = carrierRows.map((c) => {
+        const w = wooMap.get(c.tracking);
+        const expC = w ? toCents(w.expected_eur) : 0;
+        const billC = toCents(c.billed_eur);
+        const diffC = billC - expC;
+        totalExpected += expC;
+        totalBilled += billC;
+        if (diffC > 0) { totalOvercharge += diffC; overchargeCount += 1; }
+        return {
+          tracking: c.tracking,
+          order_id: w ? w.order_id : "NO ENCONTRADO",
+          carrier: c.carrier || "-",
+          expC, billC, diffC,
+          reason: c.surcharge_reason || (diffC > 0 ? "Diferencia de tarifa" : "OK"),
+        };
+      });
+
+      lastDiffs = results.filter((r) => r.diffC > 0);
+      document.getElementById("resultsBox").hidden = false;
+      document.getElementById("exportBtn").hidden = lastDiffs.length === 0;
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi"><small>Envíos cruzados</small><b>${results.length}</b></div>
+        <div class="kpi"><small>Esperado (Woo)</small><b>${fmtEur(totalExpected)}</b></div>
+        <div class="kpi"><small>Facturado transportista</small><b>${fmtEur(totalBilled)}</b></div>
+        <div class="kpi" style="border-color:rgba(248,113,113,0.45);"><small>Sobrecargo reclamable (${overchargeCount})</small><b style="color:#f87171;">+${fmtEur(totalOvercharge)}</b></div>
+      `;
+      document.getElementById("rowsBody").innerHTML = results.map((r) => `
+        <tr>
+          <td><code>${r.tracking}</code></td>
+          <td>${r.order_id}</td>
+          <td>${r.carrier}</td>
+          <td>${fmtEur(r.expC)}</td>
+          <td>${fmtEur(r.billC)}</td>
+          <td style="font-weight:700;color:${r.diffC > 0 ? "#f87171" : "#4ade80"};">${r.diffC > 0 ? "+" : ""}${fmtEur(r.diffC)}</td>
+          <td style="color:var(--muted);">${r.reason}</td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("demoBtn").addEventListener("click", () => runAudit(DEMO_WOO, DEMO_CARRIER));
+    document.getElementById("auditBtn").addEventListener("click", async () => {
+      const wf = document.getElementById("wooFile").files[0];
+      const cf = document.getElementById("carrierFile").files[0];
+      if (!wf || !cf) { runAudit(DEMO_WOO, DEMO_CARRIER); return; }
+      runAudit(await wf.text(), await cf.text());
+    });
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const lines = ["tracking,order_id,carrier,expected_eur,billed_eur,overcharge_eur,reason"];
+      lastDiffs.forEach((r) => lines.push(`${r.tracking},${r.order_id},${r.carrier},${(r.expC/100).toFixed(2)},${(r.billC/100).toFixed(2)},${(r.diffC/100).toFixed(2)},"${r.reason}"`));
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "reclamacion-sobrecargos-lurval.csv";
+      a.click();
+    });
+
+    document.getElementById("betaForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("leadName").value.trim();
+      const email = document.getElementById("leadEmail").value.trim();
+      const subject = encodeURIComponent(`[PUBLIC_BETA][woo-shipping-audit][30%] Registro ${name}`);
+      const body = encodeURIComponent(`Hola Alejandro,\n\nQuiero apuntarme a la Public Beta de Woo Shipping Audit y reservar mi 30% de descuento (código LURVAL30) al pasar a LIVE.\n\nNombre/Tienda: ${name}\nEmail: ${email}\nConsentimiento de aviso de lanzamiento: SÍ\n`);
+      document.getElementById("formStatus").innerHTML = '✅ ¡Plaza reservada! Se abrirá tu correo para confirmar tu código <b>LURVAL30 (-30 %)</b>.';
+      window.location.href = `mailto:alejandrofdez.dev@gmail.com?subject=${subject}&body=${body}`;
+    });
+
+    runAudit(DEMO_WOO, DEMO_CARRIER);
+  </script>
+</body>
+</html>

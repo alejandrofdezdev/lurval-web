@@ -52,10 +52,10 @@ window.LURVAL_PROJECTS = [
   {
     id: "nutri",
     categories: ["saas", "ai"],
-    domain: "nutri.lurval.com",
+    domain: "www.lurval.com/nutri",
     statusClass: "state-beta",
     status: { es: "PUBLIC BETA", en: "PUBLIC BETA" },
-    liveUrl: "https://nutri.lurval.com",
+    liveUrl: "https://www.lurval.com/nutri/",
     title: {
       es: "Nutri Platform — SaaS B2B2C de Nutrición y Fitness",
       en: "Nutri Platform — B2B2C Nutrition & Fitness SaaS",
@@ -211,10 +211,10 @@ window.LURVAL_PROJECTS = [
   {
     id: "woo-audit",
     categories: ["saas"],
-    domain: "envios.lurval.com",
+    domain: "www.lurval.com/envios",
     statusClass: "state-beta",
     status: { es: "PUBLIC BETA", en: "PUBLIC BETA" },
-    liveUrl: "https://envios.lurval.com",
+    liveUrl: "https://www.lurval.com/envios/",
     title: {
       es: "Woo Shipping Audit — Auditoría Determinista de Transportistas",
       en: "Woo Shipping Audit — Deterministic Carrier Invoice Auditor",
