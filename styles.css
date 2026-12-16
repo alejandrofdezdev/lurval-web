@@ -793,3 +793,13 @@ body {
   font-size: 0.92rem;
   line-height: 1.5;
 }
+
+
+/* Compact Product Suite Hero on www.lurval.com */
+.hero-suite {
+  padding: 58px 22px 24px;
+  max-width: 920px;
+}
+.hero-suite .hero-title {
+  margin: 16px 0 14px;
+}

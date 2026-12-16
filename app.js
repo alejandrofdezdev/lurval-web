@@ -1,6 +1,18 @@
 const I18N = {
   es: {
     nav_live: "LIVE",
+    nav_me: "Sobre mí",
+    nav_products: "Productos",
+    nav_stack: "Oficio",
+    home_pill: "Lurval · Product Suite · Public Beta → LIVE",
+    home_title: 'Software real validado en abierto.<br /><span class="gradient-text">Si recibe suficiente amor, nace.</span>',
+    home_lead: "Publicamos cada producto con una demo interactiva gratuita y una ventana de validación con reserva reembolsable de 1 €. Si el proyecto nace, ese euro se descuenta automáticamente de tu primera cuota (X − 1 €); si la cuenta atrás llega a 0 sin lanzarse, vuelve al 100 % a tu cuenta.",
+    home_cta_beta: "Ver proyectos en Public Beta →",
+    home_cta_linkedin: "Conectar en LinkedIn ↗",
+    net_eyebrow: "NETWORKING",
+    net_title: "¿Charlamos sobre producto o tecnología?",
+    net_sub: "Si te interesa alguno de los productos, quieres proponer una idea o simplemente hacer networking, nos vemos en LinkedIn.",
+    net_me: "Ver portfolio técnico (/me) →",
     nav_beta: "Public Beta",
     nav_eng: "Ingeniería",
     nav_experience: "Trayectoria",
@@ -81,6 +93,18 @@ const I18N = {
   },
   en: {
     nav_live: "LIVE",
+    nav_me: "About me",
+    nav_products: "Products",
+    nav_stack: "Craft",
+    home_pill: "Lurval · Product Suite · Public Beta → LIVE",
+    home_title: 'Real software validated in the open.<br /><span class="gradient-text">If it gets enough love, it ships.</span>',
+    home_lead: "Every product ships with a free interactive demo and a refundable €1 validation window. If the project is born, that €1 is automatically deducted from your first invoice (X − €1); if the countdown hits 0 without launching, 100% returns to your card.",
+    home_cta_beta: "Explore Public Beta projects →",
+    home_cta_linkedin: "Connect on LinkedIn ↗",
+    net_eyebrow: "NETWORKING",
+    net_title: "Want to talk product or engineering?",
+    net_sub: "Interested in one of our products, have an idea to share, or want to network? Let's connect on LinkedIn.",
+    net_me: "View engineering portfolio (/me) →",
     nav_beta: "Public Beta",
     nav_eng: "Engineering",
     nav_experience: "Experience",
@@ -293,7 +317,7 @@ function renderProjects() {
     engGrid.innerHTML = engineeringWork
       .map(
         (p) => `
-      <a class="proj-card" href="project.html?id=${encodeURIComponent(p.id)}" style="text-decoration:none;color:inherit;">
+      <a class="proj-card" href="${window.location.pathname.includes("/me") ? "../" : ""}project.html?id=${encodeURIComponent(p.id)}" style="text-decoration:none;color:inherit;">
         <div>
           <div class="proj-top">
             <span class="mono-badge">${p.domain}</span>
@@ -338,7 +362,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  document.getElementById("copyEmailBtn").addEventListener("click", async () => {
+  const copyBtn = document.getElementById("copyEmailBtn");
+  if (copyBtn) copyBtn.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText("alejandrofdez.dev@gmail.com");
       showToast(I18N[currentLang].copied);

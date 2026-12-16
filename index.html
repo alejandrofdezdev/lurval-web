@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Lurval — Alejandro Fernández · Senior Backend &amp; AI Tech Engineer</title>
-  <meta name="description" content="Lurval: suite de productos digitales, ingeniería backend Java/Spring, RAG, bases de datos vectoriales e infraestructura cloud por Alejandro Fernández San Román (Iberia, ex-Inditex)." />
-  <meta property="og:title" content="Lurval — Engineering Suite &amp; Portfolio | Alejandro Fernández" />
-  <meta property="og:description" content="Senior Backend &amp; AI Tech en Iberia (Java/Spring, RAG, Vector DBs, automatizaciones IA) y fundador de la suite de productos Lurval." />
+  <title>Lurval — Productos Digitales en LIVE y Public Beta</title>
+  <meta name="description" content="Lurval: suite de productos digitales validados con usuarios reales. Prueba las demos en Public Beta y reserva por 1 € reembolsable." />
+  <meta property="og:title" content="Lurval — Productos Digitales en LIVE y Public Beta" />
+  <meta property="og:description" content="Prueba nuestras demos en Public Beta y apoya los proyectos que quieres ver en LIVE con 1 € reembolsable." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.lurval.com" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="logo.svg?v=7" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
@@ -29,9 +29,7 @@
       <div class="nav-links">
         <a href="#live" data-i18n="nav_live">LIVE</a>
         <a href="#beta" data-i18n="nav_beta">Public Beta</a>
-        <a href="#engineering" data-i18n="nav_eng">Ingeniería</a>
-        <a href="#experience" data-i18n="nav_experience">Trayectoria</a>
-        <a href="#contact" data-i18n="nav_contact">Contacto</a>
+        <a href="me/" data-i18n="nav_me">Sobre mí</a>
       </div>
       <div class="nav-actions">
         <button id="langToggle" class="btn-lang" type="button" aria-label="Switch language">EN</button>
@@ -41,62 +39,22 @@
   </header>
 
   <main id="top">
-    <!-- HERO -->
-    <section class="container hero">
-      <div class="hero-copy">
-        <div class="status-pill">
-          <span class="pulse-dot"></span>
-          <span data-i18n="hero_pill">Madrid, ES · Senior Backend &amp; AI Tech @ Iberia · Founder @ Lurval</span>
-        </div>
-        <h1 class="hero-title" data-i18n-html="hero_title">
-          Ingeniería Backend &amp; IA aplicada.<br />
-          <span class="gradient-text">Productos reales de extremo a extremo.</span>
-        </h1>
-        <p class="hero-lead" data-i18n="hero_lead">
-          Soy Alejandro Fernández San Román. Trabajo como Senior Backend &amp; AI Tech en Iberia desarrollando aplicaciones full-stack con Java/Spring potenciadas con IA (RAG, bases de datos vectoriales, Copilot y automatizaciones con Notion/Jira), tras liderar infraestructura logística global en Inditex. Bajo Lurval construyo mi propia suite de software y sistemas multi-agente.
-        </p>
-        <div class="hero-cta">
-          <a class="btn-primary" href="#beta" data-i18n="cta_explore">Probar Demos en Public Beta →</a>
-          <a class="btn-ghost" href="#contact" data-i18n="cta_talk">Contactar / Networking</a>
-        </div>
-        <div class="hero-metrics">
-          <div class="metric">
-            <span class="metric-val">7+</span>
-            <span class="metric-lbl" data-i18n="m_years">Años programando</span>
-          </div>
-          <div class="metric">
-            <span class="metric-val">24/7</span>
-            <span class="metric-lbl" data-i18n="m_scale">Logística global crítica</span>
-          </div>
-          <div class="metric">
-            <span class="metric-val">11</span>
-            <span class="metric-lbl" data-i18n="m_agents">Agentes IA autónomos</span>
-          </div>
-          <div class="metric">
-            <span class="metric-val">100%</span>
-            <span class="metric-lbl" data-i18n="m_e2e">Backend · Infra · Web · Mobile</span>
-          </div>
-        </div>
+    <!-- PRODUCT SUITE HERO -->
+    <section class="container hero-suite">
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        <span data-i18n="home_pill">Lurval · Product Suite · Public Beta → LIVE</span>
       </div>
-
-      <div class="hero-terminal" aria-label="Lurval system telemetry">
-        <div class="term-bar">
-          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-          <span class="term-title">lurval-edge — production-blueprint</span>
-        </div>
-        <pre class="term-body"><code><span class="c-muted">$</span> <span class="c-cmd">lurval status --architect</span>
-<span class="c-key">engineer:</span>    Alejandro Fernández San Román
-<span class="c-key">role:</span>        Senior Backend &amp; AI Tech @ Iberia
-<span class="c-key">core_stack:</span>  Java · Spring Boot · RAG · Vector DBs · AWS · Kubernetes
-
-<span class="c-muted">$</span> <span class="c-cmd">lurval suite --list</span>
-<span class="c-ok">●</span> <span class="c-hl">lurval.com/nutri</span>    SaaS B2B2C Nutrición &amp; Fitness   <span class="c-tag">[PUBLIC BETA]</span>
-<span class="c-ok">●</span> <span class="c-hl">autoco.internal</span>     Empresa Autónoma (11 agentes IA) <span class="c-tag">[LIVE · mTLS]</span>
-<span class="c-ok">●</span> <span class="c-hl">lurval.com/envios</span>   Auditoría CSV WooCommerce        <span class="c-tag">[PUBLIC BETA]</span>
-<span class="c-ok">●</span> <span class="c-hl">private-cloud.nas</span>   Nube Privada &amp; Java 25 Voice Bot <span class="c-tag">[LIVE 24/7]</span>
-
-<span class="c-muted">$</span> <span class="c-cmd">lurval workflow</span>
-<span class="c-str">"AI-Native Engineering · RAG · Hexagonal · Notion/Jira Automation"</span></code></pre>
+      <h1 class="hero-title" data-i18n-html="home_title">
+        Software real validado en abierto.<br />
+        <span class="gradient-text">Si recibe suficiente amor, nace.</span>
+      </h1>
+      <p class="hero-lead" style="max-width:68ch;" data-i18n="home_lead">
+        Publicamos cada producto con una demo interactiva gratuita y una ventana de validación con reserva reembolsable de 1 €. Si el proyecto nace, ese euro se descuenta automáticamente de tu primera cuota (X − 1 €); si la cuenta atrás llega a 0 sin lanzarse, vuelve al 100 % a tu cuenta.
+      </p>
+      <div class="hero-cta">
+        <a class="btn-primary" href="#beta" data-i18n="home_cta_beta">Ver proyectos en Public Beta →</a>
+        <a class="btn-ghost" href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer" data-i18n="home_cta_linkedin">Conectar en LinkedIn ↗</a>
       </div>
     </section>
 
@@ -117,21 +75,21 @@
         <div>
           <h3 data-i18n="live_empty_title">Primeros lanzamientos a LIVE en camino</h3>
           <p data-i18n="live_empty_desc">
-            Actualmente nuestros primeros productos están en fase <b>Public Beta</b> validando con usuarios reales antes de activar cobros en producción. Cuando un producto pasa a LIVE se traslada automáticamente aquí junto con las opiniones de sus clientes.
+            Publicamos cada proyecto con demo interactiva y una ventana de validación con reserva reembolsable de 1 €. Cuando un proyecto recibe suficiente impulso nace y pasa a LIVE (descontando ese 1 € de tu primera cuota). Si llega a 0 sin nacer, el euro vuelve al 100 % a tu cuenta.
           </p>
         </div>
-        <a class="btn-primary btn-sm" href="#beta" data-i18n="live_empty_cta">Ver betas abiertas (-30 %) ↓</a>
+        <a class="btn-primary btn-sm" href="#beta" data-i18n="live_empty_cta">Ver betas y reservar (1 € reembolsable) ↓</a>
       </div>
     </section>
 
-    <!-- SECTION 2: PUBLIC BETA SUITE (ONLY PRODUCTS WITH INTERACTIVE DEMO) -->
+    <!-- SECTION 2: PUBLIC BETA SUITE -->
     <section id="beta" class="container section">
       <div class="section-head">
         <div>
           <span class="eyebrow" data-i18n="beta_eyebrow">SUITE COMERCIAL · DEMOS EN VIVO</span>
           <h2 data-i18n="beta_title">Proyectos en Public Beta</h2>
           <p class="section-sub" data-i18n="beta_sub">
-            Todos los productos listados aquí cuentan con una demo interactiva real para que los pruebes ahora mismo gratis y puedas reservar un 30 % de descuento al pasar a LIVE.
+            Prueba la demo gratis y, si quieres que el proyecto nazca, resérvalo por 1 € reembolsable (se descuenta de tu primera cuota X − 1 € si se lanza; si la cuenta atrás llega a 0 y no nace, te devolvemos el euro al 100 %).
           </p>
         </div>
       </div>
@@ -140,138 +98,21 @@
       <div class="projects-grid" id="betaGrid"></div>
     </section>
 
-    <!-- SECTION 3: PERSONAL ENGINEERING & SYSTEMS -->
-    <section id="engineering" class="container section">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow" data-i18n="eng_eyebrow">INGENIERÍA &amp; SISTEMAS PROPIOS</span>
-          <h2 data-i18n="eng_title">Arquitectura, IA &amp; Proyectos Técnicos</h2>
-          <p class="section-sub" data-i18n="eng_sub">
-            Sistemas de producción, motores multi-agente e infraestructura que diseño y opero más allá de los productos comerciales de Lurval.
-          </p>
-        </div>
-      </div>
-
-      <div class="projects-grid" id="engineeringGrid"></div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section id="experience" class="container section">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow" data-i18n="exp_eyebrow">TRAYECTORIA PROBADA</span>
-          <h2 data-i18n="exp_title">Experiencia en Producción de Alta Escala</h2>
-        </div>
-      </div>
-
-      <div class="timeline">
-        <article class="tl-card">
-          <div class="tl-meta">
-            <span class="tl-date" data-i18n="exp0_date">Jun 2026 — Actualidad</span>
-            <span class="tl-company">Iberia</span>
-          </div>
-          <h3 data-i18n="exp0_role">Backend Senior &amp; AI Tech</h3>
-          <p data-i18n="exp0_desc">
-            Desarrollo de aplicaciones full-stack con foco en arquitectura backend Java y Spring potenciada con IA (GitHub Copilot integrado en el ciclo de desarrollo). Implementación de sistemas RAG (Retrieval-Augmented Generation), bases de datos vectoriales y automatización de flujos y tareas técnicas conectando Notion, Jira y herramientas de ingeniería.
-          </p>
-          <div class="chips">
-            <span>Java &amp; Spring Boot</span><span>RAG</span><span>Vector Databases</span><span>GitHub Copilot</span><span>Full-Stack</span><span>Notion &amp; Jira Automation</span><span>AI Workflows</span>
-          </div>
-        </article>
-
-        <article class="tl-card">
-          <div class="tl-meta">
-            <span class="tl-date" data-i18n="exp1_date">Dic 2023 — Jun 2026</span>
-            <span class="tl-company">Inditex</span>
-          </div>
-          <h3 data-i18n="exp1_role">Senior Backend Engineer &amp; Infrastructure Specialist</h3>
-          <p data-i18n="exp1_desc">
-            Optimización y automatización de la capa de clasificación en la infraestructura logística global de Inditex. Diseño de microservicios distribuidos, AWS Lambdas consumidas por bots logísticos, colas Kafka/SQS, IaC con Terraform y CloudFormation, Kubernetes y respuesta a incidentes críticos 24/7 con observabilidad en CloudWatch y Grafana.
-          </p>
-          <div class="chips">
-            <span>AWS Lambda &amp; SQS</span><span>Kubernetes</span><span>Docker</span><span>Terraform</span><span>CloudFormation</span><span>Kafka</span><span>Spring Boot</span><span>PostgreSQL</span><span>Grafana</span>
-          </div>
-        </article>
-
-        <article class="tl-card">
-          <div class="tl-meta">
-            <span class="tl-date" data-i18n="exp2_date">Abr 2022 — Dic 2023</span>
-            <span class="tl-company">Hotelbeds</span>
-          </div>
-          <h3 data-i18n="exp2_role">Java Developer &amp; Microservices Architect</h3>
-          <p data-i18n="exp2_desc">
-            Rediseño de sistemas legacy hacia microservicios con arquitectura hexagonal, pipelines CI/CD automatizados, integración de bases de datos mediante Kafka CDC (Change Data Capture) y pruebas de estrés, rendimiento y escalabilidad.
-          </p>
-          <div class="chips">
-            <span>Hexagonal Architecture</span><span>Java &amp; Spring</span><span>Kafka CDC</span><span>AWS</span><span>Docker</span><span>PostgreSQL</span><span>Jenkins</span><span>Angular</span>
-          </div>
-        </article>
-
-        <article class="tl-card">
-          <div class="tl-meta">
-            <span class="tl-date" data-i18n="exp3_date">2019 — 2022</span>
-            <span class="tl-company">Catenon · Freelance · UltraGaming</span>
-          </div>
-          <h3 data-i18n="exp3_role">Full-Stack Engineer &amp; Technical Lead</h3>
-          <p data-i18n="exp3_desc">
-            Liderazgo técnico y Scrum de plataforma full-stack para gestión interna, más de 175 proyectos independientes en Python, Java y Android (Kotlin/Java) aplicando SOLID, Clean Code y TDD.
-          </p>
-          <div class="chips">
-            <span>Spring Boot</span><span>Angular</span><span>Python</span><span>Android / Kotlin</span><span>JWT</span><span>TDD &amp; SOLID</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ENGINEERING CAPABILITIES -->
-    <section id="stack" class="container section">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow" data-i18n="stack_eyebrow">ARQUITECTURA &amp; OFICIO</span>
-          <h2 data-i18n="stack_title">Cómo construyo software</h2>
-        </div>
-      </div>
-
-      <div class="pillars-grid">
-        <div class="pillar-card">
-          <div class="pillar-icon">⬡</div>
-          <h3 data-i18n="p1_title">Backend &amp; Arquitectura Hexagonal</h3>
-          <p data-i18n="p1_desc">Dominios desacoplados en Java 17 / Spring Boot y Python, TDD, contratos estrictos y cero lógica de negocio filtrada en infraestructura.</p>
-          <div class="chips"><span>Java 17</span><span>Spring Boot 3</span><span>Python 3.12</span><span>PostgreSQL</span><span>MongoDB</span><span>Kafka</span></div>
-        </div>
-        <div class="pillar-card">
-          <div class="pillar-icon">☁</div>
-          <h3 data-i18n="p2_title">Cloud, IaC &amp; Seguridad Zero-Trust</h3>
-          <p data-i18n="p2_desc">Infraestructura declarativa y auditable: AWS, Kubernetes, Docker, mTLS con certificados cliente, secretos aislados y backups cifrados automáticos.</p>
-          <div class="chips"><span>AWS</span><span>Terraform</span><span>Kubernetes</span><span>Docker</span><span>mTLS</span><span>GitHub Actions</span></div>
-        </div>
-        <div class="pillar-card">
-          <div class="pillar-icon">⚡</div>
-          <h3 data-i18n="p3_title">Producto Completo &amp; Sistemas IA</h3>
-          <p data-i18n="p3_desc">Capacidad real de llevar una idea desde arquitectura hasta web TypeScript, app móvil, facturación Stripe y orquestación multi-agente con presupuestos deterministas.</p>
-          <div class="chips"><span>TypeScript</span><span>Vite</span><span>Android / Expo</span><span>Stripe</span><span>Multi-Agent AI</span><span>Grafana</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
+    <!-- NETWORKING / LINKEDIN CTA -->
     <section id="contact" class="container section">
       <div class="contact-card">
         <div>
-          <span class="eyebrow" data-i18n="c_eyebrow">CONECTEMOS</span>
-          <h2 data-i18n="c_title">¿Construimos algo serio juntos?</h2>
-          <p class="section-sub" data-i18n="c_sub">
-            Abierto a conversaciones de alto impacto en ingeniería backend, arquitectura cloud/IA, colaboraciones técnicas y networking profesional en LinkedIn.
+          <span class="eyebrow" data-i18n="net_eyebrow">NETWORKING</span>
+          <h2 data-i18n="net_title">¿Charlamos sobre producto o tecnología?</h2>
+          <p class="section-sub" data-i18n="net_sub">
+            Si te interesa alguno de los productos, quieres proponer una idea o simplemente hacer networking, nos vemos en LinkedIn.
           </p>
         </div>
         <div class="contact-actions">
           <a class="btn-primary" href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer">
             <span data-i18n="c_linkedin">Conectar en LinkedIn</span> ↗
           </a>
-          <a class="btn-ghost" href="mailto:alejandrofdez.dev@gmail.com?subject=Contacto%20desde%20Lurval.com">
-            alejandrofdez.dev@gmail.com
-          </a>
-          <button id="copyEmailBtn" class="btn-ghost" type="button" data-i18n="c_copy">Copiar email</button>
+          <a class="btn-ghost" href="me/" data-i18n="net_me">Ver portfolio técnico (/me) →</a>
         </div>
       </div>
     </section>
@@ -280,6 +121,7 @@
   <footer class="container footer">
     <span>© <span id="year"></span> Lurval · Alejandro Fernández San Román · Madrid, Spain</span>
     <span class="footer-links">
+      <a href="me/">Sobre mí (/me)</a>
       <a href="aviso-legal.html">Aviso Legal</a>
       <a href="privacidad.html">Privacidad</a>
       <a href="terminos.html">Términos y Reembolsos</a>
@@ -291,8 +133,8 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="sprints-config.js?v=2"></script>
+  <script src="sprints-config.js?v=3"></script>
   <script src="projects-data.js?v=4"></script>
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

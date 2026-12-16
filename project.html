@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="logo.svg?v=7" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
   <style>
     .proj-hero { padding: 54px 22px 26px; }
     .back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); text-decoration: none; font-size: 0.88rem; font-weight: 600; margin-bottom: 18px; }
@@ -50,6 +50,7 @@
     <span>© <span id="year"></span> Lurval · Alejandro Fernández San Román · Madrid, Spain</span>
     <span class="footer-links">
       <a href="index.html">Inicio</a>
+      <a href="me/">Sobre mí (/me)</a>
       <a href="aviso-legal.html">Aviso Legal</a>
       <a href="privacidad.html">Privacidad</a>
       <a href="terminos.html">Términos y Reembolsos</a>
@@ -72,6 +73,7 @@
     const UI = {
       es: {
         back: "← Volver a la Suite Lurval",
+        backMe: "← Volver al portfolio (/me)",
         problem: "El Problema",
         solution: "La Solución",
         flow: "Flujo & Arquitectura de Alto Nivel",
@@ -83,6 +85,7 @@
       },
       en: {
         back: "← Back to Lurval Suite",
+        backMe: "← Back to portfolio (/me)",
         problem: "The Problem",
         solution: "The Solution",
         flow: "High-Level Architecture Flow",
@@ -102,7 +105,7 @@
 
       const others = projects.filter((p) => p.id !== proj.id).slice(0, 3);
       document.getElementById("projectRoot").innerHTML = `
-        <a class="back-link" href="index.html#beta">${t.back}</a>
+        <a class="back-link" href="${proj.liveUrl ? "index.html#beta" : "me/#engineering"}">${proj.liveUrl ? t.back : t.backMe}</a>
         <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;">
           <span class="mono-badge">${proj.domain}</span>
           <span class="state-badge ${proj.statusClass}">${proj.status[lang]}</span>
