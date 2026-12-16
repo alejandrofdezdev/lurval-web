@@ -280,6 +280,117 @@ const PROJECTS = [
     },
     tags: ["Python 3.12", "Decimal Math", "Zero-Storage RGPD", "WooCommerce", "Stripe"],
   },
+  {
+    id: "discord-voice",
+    categories: ["infra", "saas"],
+    domain: "discord-voice · java-25",
+    statusClass: "state-live",
+    status: { es: "LIVE · DOCKER", en: "LIVE · DOCKER" },
+    title: {
+      es: "Real-Time Discord Voice Game Engine (Java 25 LTS)",
+      en: "Real-Time Discord Voice Game Engine (Java 25 LTS)",
+    },
+    summary: {
+      es: "Motor de juego musical en tiempo real sobre canales de voz de Discord con Java 25 LTS, Spring Boot, JDA 6, cifrado de voz DAVE, LavaPlayer y despliegue CI/CD seguro en servidor propio.",
+      en: "Real-time multiplayer voice music guessing engine for Discord built with Java 25 LTS, Spring Boot, JDA 6, DAVE voice encryption, LavaPlayer, and hardened self-hosted CI/CD.",
+    },
+    arch: {
+      es: [
+        "Audio streaming en tiempo real con LavaPlayer + JDA 6 y protocolo de cifrado de voz extremo a extremo DAVE.",
+        "Partidas concurrentes aisladas por servidor, motor de pistas progresivas cada 8 s y ranking persistente en SQLite.",
+        "Pipeline GitHub Actions con self-hosted runner en NAS e inyección de secretos exclusivamente en runtime (cero credenciales en imágenes Docker).",
+      ],
+      en: [
+        "Real-time voice audio streaming via LavaPlayer + JDA 6 with DAVE end-to-end voice encryption.",
+        "Concurrent per-guild game sessions, progressive clue engine every 8s, and persistent SQLite leaderboards.",
+        "GitHub Actions CI/CD to a self-hosted NAS runner injecting secrets strictly at runtime (zero secrets baked into Docker images).",
+      ],
+    },
+    highlights: {
+      es: [
+        "Demostración práctica de Java 25 LTS, concurrencia, audio en tiempo real y seguridad de contenedores.",
+        "Integración de playlists de YouTube Music y Spotify con validación estricta de presencia en canal de voz.",
+      ],
+      en: [
+        "Hands-on showcase of Java 25 LTS, real-time concurrency, audio protocols, and container security.",
+        "Supports YouTube Music & Spotify playlists with strict voice-channel participant validation.",
+      ],
+    },
+    tags: ["Java 25 LTS", "Spring Boot", "JDA 6", "DAVE Encryption", "LavaPlayer", "SQLite", "GitHub Actions"],
+  },
+  {
+    id: "home-cloud",
+    categories: ["infra", "ai"],
+    domain: "private-cloud · nas-ops",
+    statusClass: "state-live",
+    status: { es: "LIVE 24/7", en: "LIVE 24/7" },
+    title: {
+      es: "Private Cloud & Personal Ops Platform (NAS)",
+      en: "Private Cloud & Personal Ops Platform (NAS)",
+    },
+    summary: {
+      es: "Nube privada autogestionada 24/7: backend hexagonal Spring Boot + SPA TypeScript/Vite + worker Python unificando analítica financiera, automatización Wake-on-LAN, chat con LLM local (Ollama) y diagnóstico en vivo.",
+      en: "24/7 self-hosted private cloud: hexagonal Spring Boot backend + TypeScript/Vite SPA + Python worker unifying personal finance analytics, Wake-on-LAN scheduling, local Ollama LLM chat, and live runtime diagnostics.",
+    },
+    arch: {
+      es: [
+        "Arquitectura hexagonal en un único proceso Spring Boot con bases de datos PostgreSQL independientes por dominio (sesión, finanzas, Discord, scheduler).",
+        "Reverse proxy Nginx HTTPS con cookies Secure/HttpOnly, tokens JWT RS256 emitidos solo en servidor y cero secretos en localStorage.",
+        "Worker Python asíncrono conectado por API interna (/internal/v1) y despliegues inmutables por SHA con healthchecks.",
+      ],
+      en: [
+        "Hexagonal single-process Spring Boot gateway backed by isolated PostgreSQL databases per domain (auth, finance, Discord, scheduler).",
+        "HTTPS Nginx reverse proxy with Secure/HttpOnly cookies, server-only RS256 JWT issuance, and zero secrets in localStorage.",
+        "Async Python worker over internal API (/internal/v1) and immutable SHA-pinned container deployments with healthchecks.",
+      ],
+    },
+    highlights: {
+      es: [
+        "Control total de privacidad y soberanía de datos corriendo en hardware propio con TLS y aislamiento de red.",
+        "Chat síncrono con modelos locales en Ollama y consola de logs SLF4J en memoria en tiempo real.",
+      ],
+      en: [
+        "Full data sovereignty and privacy running on private hardware with strict TLS and network isolation.",
+        "Local Ollama LLM chat integration and real-time in-memory SLF4J diagnostics console.",
+      ],
+    },
+    tags: ["Spring Boot", "TypeScript", "Vite", "PostgreSQL", "Nginx TLS", "Python", "Ollama", "Docker"],
+  },
+  {
+    id: "oncoactiva",
+    categories: ["saas"],
+    domain: "oncoactiva-salud",
+    statusClass: "state-prod",
+    status: { es: "WEB PÚBLICA", en: "PUBLIC LIVE" },
+    liveUrl: "https://santo2927.github.io/oncoactiva-salud-web/",
+    title: {
+      es: "OncoActiva Salud — Web Clínica Ultrarrápida & Privacidad Total",
+      en: "OncoActiva Salud — High-Speed Privacy-First Health Web",
+    },
+    summary: {
+      es: "Sitio web estático de alto rendimiento para OncoActiva Salud, cero dependencias externas, cumplimiento legal completo (LSSI, privacidad, cookies, accesibilidad) y despliegue automatizado en GitHub Pages.",
+      en: "Zero-dependency high-performance static website for OncoActiva Salud featuring full legal/accessibility compliance and automated GitHub Pages CI/CD.",
+    },
+    arch: {
+      es: [
+        "HTML/CSS/JS puro sin frameworks pesados ni rastreadores de terceros: carga instantánea y 0 cookies opcionales.",
+        "Workflow automatizado de GitHub Actions publicando directamente a GitHub Pages en cada push a main.",
+      ],
+      en: [
+        "Pure HTML/CSS/JS with zero third-party trackers or optional cookies for instant load times.",
+        "Automated GitHub Actions workflow publishing directly to GitHub Pages on every push to main.",
+      ],
+    },
+    highlights: {
+      es: [
+        "Proyecto público navegable en directo que demuestra foco en rendimiento, accesibilidad y simplicidad técnica.",
+      ],
+      en: [
+        "Live public deployment showcasing performance, accessibility, and pragmatic web engineering.",
+      ],
+    },
+    tags: ["HTML5", "CSS3", "JavaScript", "GitHub Pages", "Accessibility", "Zero-Trackers"],
+  },
 ];
 
 let currentLang = "es";
@@ -349,6 +460,18 @@ function openModal(id) {
   document.getElementById("modalArch").innerHTML = p.arch[currentLang].map((li) => `<li>${li}</li>`).join("");
   document.getElementById("modalHighlights").innerHTML = p.highlights[currentLang].map((li) => `<li>${li}</li>`).join("");
   document.getElementById("modalTags").innerHTML = p.tags.map((t) => `<span>${t}</span>`).join("");
+  const cta = document.getElementById("modalCta");
+  if (p.liveUrl) {
+    cta.href = p.liveUrl;
+    cta.target = "_blank";
+    cta.rel = "noopener noreferrer";
+    cta.textContent = currentLang === "es" ? "Abrir web en directo ↗" : "Open live site ↗";
+  } else {
+    cta.href = "#contact";
+    cta.removeAttribute("target");
+    cta.removeAttribute("rel");
+    cta.textContent = I18N[currentLang].m_ask;
+  }
   document.getElementById("projectModal").hidden = false;
   document.body.style.overflow = "hidden";
 }
