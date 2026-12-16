@@ -704,7 +704,7 @@ function renderContactView() {
 
 const LURVAL_CONTACT_CONFIG = {
   // Set web3formsKey (public UUID from web3forms.com) OR customEndpoint (AWS Lambda / Formspree URL)
-  web3formsKey: "",
+  web3formsKey: "eaa8645c-6ae2-4dab-8d9b-36dc39449294",
   customEndpoint: "",
 };
 
@@ -770,8 +770,8 @@ function wireContactForm() {
       status.style.color = "#fca5a5";
       status.innerHTML =
         currentLang === "en"
-          ? '⚠️ Could not send right now. Please try again or reach out on <a href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;">LinkedIn ↗</a>.'
-          : '⚠️ No se pudo enviar en este momento. Inténtalo de nuevo o escríbenos por <a href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;">LinkedIn ↗</a>.';
+          ? '⚠️ Could not be sent right now, please try again later.'
+          : '⚠️ No se ha podido mandar, inténtalo más tarde.';
     } finally {
       clearTimeout(timer);
     }
