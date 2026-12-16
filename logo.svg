@@ -9,13 +9,16 @@
       <stop offset="100%" stop-color="#cbd5e1" />
     </linearGradient>
     <linearGradient id="innerFloor" x1="20.75" y1="32" x2="43.25" y2="45" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#bae6fd" />
-      <stop offset="100%" stop-color="#93c5fd" />
+      <stop offset="0%" stop-color="#7dd3fc" />
+      <stop offset="100%" stop-color="#38bdf8" />
     </linearGradient>
   </defs>
+  <!-- Inner recessed shadow faces (deep architectural slate — solid on any background) -->
+  <polygon points="20.75,25.5 32,19 32,32 20.75,38.5" fill="#1e293b" />
+  <polygon points="32,45 43.25,38.5 43.25,51.5 32,58" fill="#334155" />
   <!-- Top roof -->
   <polygon points="32,6 54.5,19 43.25,25.5 32,19 20.75,25.5 9.5,19" fill="#ffffff" />
-  <!-- Left outer L-wall (Signature Lurval L!) -->
+  <!-- Left outer L-wall (Signature Lurval L) -->
   <polygon points="9.5,19 20.75,25.5 20.75,38.5 32,45 32,58 9.5,45" fill="url(#lurvalL)" />
   <!-- Inner top-right wall -->
   <polygon points="32,19 43.25,25.5 43.25,38.5 32,32" fill="#e2e8f0" />
