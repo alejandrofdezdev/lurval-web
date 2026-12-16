@@ -14,30 +14,29 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="/logo.svg?v=7" />
   <link rel="stylesheet" href="/styles.css?v=6" />
+  <link rel="stylesheet" href="/header.css?v=1" />
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
   <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
 
-  <header class="nav-wrap">
-    <nav class="container nav">
-      <a class="brand" href="/" data-spa-link="/">
-        <img class="brand-logo" src="/logo.svg?v=7" alt="Lurval logo" width="34" height="34" />
-        <span class="brand-text">lurval<span class="brand-dot">.com</span></span>
+  <header class="lurval-nav-wrap">
+    <nav class="lurval-nav">
+      <a class="lurval-brand" href="/" data-spa-link="/">
+        <img class="lurval-brand-logo" src="/logo.svg?v=7" alt="Lurval logo" width="34" height="34" />
+        <span>lurval<span class="lurval-brand-dot">.com</span></span>
       </a>
-      <div class="nav-links" id="navLinks">
-        <a href="/" data-scroll-home="live" data-i18n="nav_live">LIVE</a>
-        <a href="/" data-scroll-home="beta" data-i18n="nav_beta">Public Beta</a>
+      <div class="lurval-nav-links" id="navLinks">
         <a href="/me" data-spa-link="/me" data-i18n="nav_me">Sobre mí</a>
         <a href="/aviso-legal" data-spa-link="/aviso-legal" data-i18n="nav_legal">Aviso Legal</a>
         <a href="/privacidad" data-spa-link="/privacidad" data-i18n="nav_privacy">Privacidad</a>
         <a href="/terminos" data-spa-link="/terminos" data-i18n="nav_terms">Términos</a>
         <a href="/contacto" data-spa-link="/contacto" data-i18n="nav_contact">Contacto</a>
       </div>
-      <div class="nav-actions">
-        <button id="langToggle" class="btn-lang" type="button" aria-label="Switch language">EN</button>
-        <a class="btn-primary btn-sm" href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <div class="lurval-nav-actions">
+        <button id="langToggle" class="lurval-btn-lang" type="button" aria-label="Switch language">EN</button>
+        <a class="lurval-btn-linkedin" href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </div>
     </nav>
   </header>

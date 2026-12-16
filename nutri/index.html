@@ -162,22 +162,27 @@
     footer { padding: 28px 0 44px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.84rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
     footer a { color: var(--acc); text-decoration: none; }
   </style>
+  <link rel="stylesheet" href="/header.css?v=1" />
 </head>
 <body>
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="/"><img src="/logo.svg?v=7" alt="Lurval" width="30" height="30" /> lurval<span style="color:var(--accent);">.com</span> <span style="color:var(--muted);font-weight:500;font-size:0.84rem;">/ nutri</span></a>
-      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:0.84rem;">
-        <a href="/aviso-legal" style="color:var(--muted);text-decoration:none;">Aviso Legal</a>
-        <a href="/privacidad" style="color:var(--muted);text-decoration:none;">Privacidad</a>
-        <a href="/terminos" style="color:var(--muted);text-decoration:none;">Términos</a>
-        <a href="/contacto" style="color:var(--muted);text-decoration:none;">Contacto</a>
+  <header class="lurval-nav-wrap">
+    <nav class="lurval-nav">
+      <a class="lurval-brand" href="/">
+        <img class="lurval-brand-logo" src="/logo.svg?v=7" alt="Lurval logo" width="34" height="34" />
+        <span>lurval<span class="lurval-brand-dot">.com/nutri</span></span>
+      </a>
+      <div class="lurval-nav-links">
+        <a href="/me">Sobre mí</a>
+        <a href="/aviso-legal">Aviso Legal</a>
+        <a href="/privacidad">Privacidad</a>
+        <a href="/terminos">Términos</a>
+        <a href="/contacto">Contacto</a>
       </div>
-      <div style="display:flex;gap:10px;align-items:center;">
-        <button class="btn btn-ghost btn-sm" type="button" onclick="document.getElementById('beta').scrollIntoView({behavior:'smooth'})">Reservar (1 €)</button>
-        <a class="btn btn-primary btn-sm" href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <div class="lurval-nav-actions">
+        <a class="lurval-btn-linkedin" href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <button class="lurval-btn-reserve-nav" type="button" onclick="document.getElementById('beta').scrollIntoView({behavior:'smooth'})">Reservar (1 €)</button>
       </div>
-    </div>
+    </nav>
   </header>
 
   <main class="wrap">
