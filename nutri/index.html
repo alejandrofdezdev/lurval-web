@@ -322,34 +322,42 @@
       </div>
     </section>
 
-    <!-- BETA REGISTRATION -->
-    <section id="beta" class="card" style="border-color:rgba(34,197,94,0.4);">
-      <span class="pill">🚀 ACCESO PUBLIC BETA (SIN TARJETA HOY)</span>
-      <h2 style="margin:12px 0 8px;">Apúntate gratis y recibe tu 30 % de descuento al pasar a LIVE</h2>
-      <p style="color:var(--muted);font-size:0.9rem;margin:0 0 16px;">
-        Hoy es 0 € y sin tarjeta. Cuando activemos producción con todas las garantías RGPD (Art. 9 datos de salud + DPA B2B), recibirás un único correo con tu acceso y tu cupón <b>LURVAL30 (-30 %)</b>.
+    <!-- LAUNCH COMMITMENT (1 EUR REFUNDABLE) -->
+    <section id="beta" class="card" style="border-color:rgba(34,197,94,0.45);">
+      <div id="reservedBanner" hidden style="margin-bottom:16px;padding:14px 16px;border-radius:12px;background:rgba(34,197,94,0.14);border:1px solid rgba(34,197,94,0.45);color:#dcfce7;font-size:0.9rem;">
+        ✅ <b>¡Reserva de 1 € confirmada!</b> Si Nutri Platform nace al terminar la cuenta atrás, recibirás tu acceso y <b>ese euro se descontará automáticamente de tu primera cuota (X − 1 €)</b>. Si no nace, tu euro vuelve al 100 % a tu cuenta y te escribimos para avisarte &lt;3.
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <span class="pill">🚀 VENTANA DE LANZAMIENTO · 1 € REEMBOLSABLE + −30 % FOUNDING BETA</span>
+        <span id="sprintCountdown" style="font-family:var(--mono);font-size:0.84rem;font-weight:700;color:#7dd3fc;">⏳ Cargando cuenta atrás...</span>
+      </div>
+      <h2 style="margin:6px 0 8px;">Reserva tu acceso por 1 € reembolsable para que Nutri Platform nazca</h2>
+      <p style="color:var(--muted);font-size:0.9rem;margin:0 0 14px;line-height:1.58;">
+        La demo interactiva de arriba es <b>100 % gratis</b>. Para decidir si activamos producción completa con todas las garantías RGPD (Art. 9 datos de salud + DPA B2B + app paciente), abrimos esta ventana de compromiso con <b>1,00 € retenido en Stripe</b>:
       </p>
-      <form id="betaForm" style="display:grid;gap:12px;max-width:620px;">
-        <div class="grid-2" style="gap:12px;">
-          <input id="leadName" type="text" required placeholder="Tu nombre o clínica" />
-          <input id="leadEmail" type="email" required placeholder="tu@email.com" />
-        </div>
+      <ul style="color:#cbd5e1;font-size:0.88rem;margin:0 0 18px;padding-left:20px;line-height:1.6;">
+        <li><b>Si el proyecto nace:</b> recibes tu usuario al lanzar y <b>ese 1 € se descuenta íntegramente de tu primera cuota (X − 1 €)</b>, acumulable al −30 % Founding Beta durante 3 meses.</li>
+        <li><b>Si al llegar a 0 no nace:</b> liberamos/devolvemos <b>el 100 % de tu euro automáticamente</b> a tu tarjeta (cero cargos futuros) y te mandamos un correo de <i>«oye, lo sentimos, te queremos &lt;3»</i>.</li>
+        <li><b>Sin permanencia:</b> cancela en 1 clic cuando quieras.</li>
+      </ul>
+      <div style="display:grid;gap:12px;max-width:680px;">
         <label style="display:flex;gap:10px;align-items:flex-start;font-size:0.83rem;color:#cbd5e1;cursor:pointer;">
-          <input id="leadConsent" type="checkbox" required style="width:auto;margin-top:3px;" />
-          <span>Acepto recibir el aviso de lanzamiento de <b>Nutri Platform (Lurval)</b> con mi código del 30 % de descuento. Cero spam.</span>
+          <input id="legalConsent" type="checkbox" style="width:auto;margin-top:3px;" />
+          <span>Acepto los <a href="../terminos.html" target="_blank" rel="noopener" style="color:var(--accent);">Términos de Reserva (1 € descontable y reembolsable al 100 %)</a> y la <a href="../privacidad.html" target="_blank" rel="noopener" style="color:var(--accent);">Política de Privacidad</a> de Lurval.</span>
         </label>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-          <button class="btn btn-primary" type="submit">Reservar acceso Beta + 30 % descuento →</button>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+          <button id="reserveStripeBtn" class="btn btn-primary" type="button">Reservar lanzamiento por 1 € (reembolsable) →</button>
           <span id="formStatus" style="font-size:0.84rem;color:#86efac;"></span>
         </div>
-      </form>
+      </div>
     </section>
   </main>
 
   <footer class="wrap">
-    <span>© <span id="yr"></span> Nutri Platform · Parte de la suite <a href="https://www.lurval.com">www.lurval.com</a></span>
-    <span>Modo: <b>PUBLIC_BETA</b> (0 € · Datos simulados en navegador · Cero cookies de rastreo)</span>
+    <span>© <span id="yr"></span> Nutri Platform · <a href="https://www.lurval.com">www.lurval.com</a> · <a href="../aviso-legal.html">Aviso Legal</a> · <a href="../privacidad.html">Privacidad</a> · <a href="../terminos.html">Términos y Reembolsos</a></span>
+    <span>Modo: <b>PUBLIC_BETA</b> (Demo 0 € · Reserva 1 € reembolsable · Datos simulados · Cero cookies de rastreo)</span>
   </footer>
+  <script src="../sprints-config.js?v=2"></script>
 
   <script>
     document.getElementById("yr").textContent = new Date().getFullYear();
@@ -648,15 +656,92 @@
     updatePrice();
     renderAll();
 
-    document.getElementById("betaForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = document.getElementById("leadName").value.trim();
-      const email = document.getElementById("leadEmail").value.trim();
-      const subject = encodeURIComponent(`[PUBLIC_BETA][nutri-platform][30%] Registro ${name}`);
-      const body = encodeURIComponent(`Hola Alejandro,\n\nQuiero apuntarme a la Public Beta de Nutri Platform y reservar mi 30% de descuento (código LURVAL30) al pasar a LIVE.\n\nNombre/Clínica: ${name}\nEmail: ${email}\nPacientes estimados: ${range.value}\nConsentimiento de aviso de lanzamiento: SÍ\n`);
-      document.getElementById("formStatus").innerHTML = '✅ ¡Plaza reservada! Se abrirá tu correo para confirmar tu código <b>LURVAL30 (-30 %)</b>.';
-      window.location.href = `mailto:alejandrofdez.dev@gmail.com?subject=${subject}&body=${body}`;
-    });
+
+    (function initSprintReserve(projectKey, productTitle) {
+      const sp = (window.LURVAL_SPRINTS || {})[projectKey];
+      const badgeEl = document.getElementById("sprintCountdown");
+      const btnEl = document.getElementById("reserveStripeBtn");
+      const chkEl = document.getElementById("legalConsent");
+      const statusEl = document.getElementById("formStatus");
+      const okBanner = document.getElementById("reservedBanner");
+
+      if (okBanner && new URLSearchParams(window.location.search).get("reserved") === "1") {
+        okBanner.hidden = false;
+      }
+
+      function computeState() {
+        if (!sp || !sp.deadlineIso) {
+          return { text: "⏳ Ventana de validación abierta próximamente", closed: false, cls: "" };
+        }
+        if (sp.status === "LAUNCHED") {
+          return { text: "🚀 ¡Este proyecto nace oficialmente y pasa a LIVE!", closed: false, cls: "launched" };
+        }
+        if (sp.status === "CANCELLED") {
+          return { text: "💤 Este proyecto no se lanzó — Reservas de 1 € devueltas al 100 %", closed: true, cls: "expired" };
+        }
+        const diffMs = new Date(sp.deadlineIso).getTime() - Date.now();
+        if (diffMs <= 0) {
+          return { text: "⏰ Cuenta atrás en 0 — Evaluando lanzamiento (si no nace, tu 1 € vuelve al 100 %)", closed: true, cls: "expired" };
+        }
+        const totalMins = Math.floor(diffMs / 60000);
+        const days = Math.floor(totalMins / 1440);
+        const hours = Math.floor((totalMins % 1440) / 60);
+        const mins = totalMins % 60;
+        let t = "";
+        if (days > 0) {
+          t = `${days} ${days === 1 ? "día" : "días"} y ${hours} ${hours === 1 ? "hora" : "horas"}`;
+        } else if (hours > 0) {
+          t = `${hours} ${hours === 1 ? "hora" : "horas"} y ${mins} min`;
+        } else {
+          t = `${Math.max(1, mins)} min`;
+        }
+        return { text: `⏳ Quedan ${t} para saber si ${productTitle} nace`, closed: false, cls: "" };
+      }
+
+      function renderState() {
+        const st = computeState();
+        if (badgeEl) {
+          badgeEl.textContent = st.text;
+          badgeEl.style.color = st.cls === "expired" ? "#fca5a5" : (st.cls === "launched" ? "#86efac" : "#7dd3fc");
+        }
+        if (btnEl) {
+          if (st.closed) {
+            btnEl.disabled = true;
+            btnEl.textContent = "Ventana de reserva cerrada";
+            btnEl.style.opacity = "0.55";
+            btnEl.style.cursor = "not-allowed";
+          } else {
+            btnEl.disabled = false;
+            btnEl.textContent = (sp && sp.paymentLinkUrl)
+              ? "Reservar lanzamiento por 1 € (reembolsable) →"
+              : "Reservar lanzamiento por 1 € (activando pasarela Stripe...)";
+          }
+        }
+      }
+
+      if (btnEl) {
+        btnEl.addEventListener("click", () => {
+          const st = computeState();
+          if (st.closed) return;
+          if (chkEl && !chkEl.checked) {
+            statusEl.style.color = "#fca5a5";
+            statusEl.innerHTML = "⚠️ Marca la casilla de aceptación de términos y privacidad antes de continuar.";
+            return;
+          }
+          if (sp && sp.paymentLinkUrl) {
+            statusEl.style.color = "#86efac";
+            statusEl.innerHTML = "🔒 Abriendo pasarela segura de Stripe (retención reembolsable de 1,00 €)...";
+            window.location.href = sp.paymentLinkUrl;
+          } else {
+            statusEl.style.color = "#fde68a";
+            statusEl.innerHTML = '⏳ Pasarela Stripe en activación final. Si quieres entrar ya en esta ventana, escríbenos a <a href="mailto:alejandrofdez.dev@gmail.com" style="color:#7dd3fc;">alejandrofdez.dev@gmail.com</a>.';
+          }
+        });
+      }
+
+      renderState();
+      setInterval(renderState, 30000);
+    })("nutri", "Nutri Platform");
   </script>
 </body>
 </html>
