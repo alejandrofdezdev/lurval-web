@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Proyecto — Lurval Engineering Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="logo.svg?v=7" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .proj-hero { padding: 54px 22px 26px; }
+    .back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); text-decoration: none; font-size: 0.88rem; font-weight: 600; margin-bottom: 18px; }
+    .back-link:hover { text-decoration: underline; }
+    .flow-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 22px 0; }
+    .flow-step { background: rgba(15,23,42,0.85); border: 1px solid var(--border); border-top: 2px solid var(--accent); border-radius: 12px; padding: 14px; font-size: 0.86rem; font-weight: 600; }
+    .flow-step small { display: block; font-family: var(--mono); color: var(--accent); font-size: 0.72rem; margin-bottom: 5px; }
+    .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 18px; }
+    .detail-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+    .detail-card h3 { margin: 0 0 12px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-family: var(--mono); }
+    .detail-card p { margin: 0; color: #cbd5e1; font-size: 0.94rem; }
+    .detail-card ul { margin: 0; padding-left: 18px; color: #cbd5e1; font-size: 0.92rem; }
+    .detail-card li { margin-bottom: 8px; }
+    .other-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 14px; }
+    .other-card { display: block; text-decoration: none; color: var(--text); background: rgba(15,23,42,0.65); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; transition: border-color 0.15s; }
+    .other-card:hover { border-color: var(--border-hi); }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+
+  <header class="nav-wrap">
+    <nav class="container nav">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="logo.svg?v=7" alt="Lurval logo" width="34" height="34" />
+        <span class="brand-text">lurval<span class="brand-dot">.com</span></span>
+      </a>
+      <div class="nav-actions">
+        <button id="langToggle" class="btn-lang" type="button">EN</button>
+        <a class="btn-primary btn-sm" href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container proj-hero" id="projectRoot"></main>
+
+  <footer class="container footer">
+    <span>© <span id="year"></span> Lurval · Alejandro Fernández San Román · Madrid, Spain</span>
+    <span class="footer-links">
+      <a href="index.html">Inicio</a>
+      <a href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/alejandrofdezdev" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </span>
+  </footer>
+
+  <script src="projects-data.js"></script>
+  <script>
+    document.getElementById("year").textContent = String(new Date().getFullYear());
+    let lang = sessionStorage.getItem("lurval_lang") || "es";
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+    const projects = window.LURVAL_PROJECTS || [];
+    const proj = projects.find((p) => p.id === id) || projects[0];
+
+    const UI = {
+      es: {
+        back: "← Volver a la Suite Lurval",
+        problem: "El Problema",
+        solution: "La Solución",
+        flow: "Flujo & Arquitectura de Alto Nivel",
+        arch: "Decisiones de Ingeniería & Seguridad",
+        impact: "Impacto & Capacidades",
+        live: "Abrir Public Beta en directo ↗",
+        talk: "Hablar sobre este proyecto en LinkedIn ↗",
+        others: "Otros proyectos en Lurval",
+      },
+      en: {
+        back: "← Back to Lurval Suite",
+        problem: "The Problem",
+        solution: "The Solution",
+        flow: "High-Level Architecture Flow",
+        arch: "Engineering & Security Decisions",
+        impact: "Impact & Capabilities",
+        live: "Open Live Public Beta ↗",
+        talk: "Discuss this project on LinkedIn ↗",
+        others: "More projects in Lurval",
+      },
+    };
+
+    function render() {
+      const t = UI[lang];
+      document.documentElement.lang = lang;
+      document.title = `${proj.title[lang]} — Lurval`;
+      document.getElementById("langToggle").textContent = lang === "es" ? "EN" : "ES";
+
+      const others = projects.filter((p) => p.id !== proj.id).slice(0, 3);
+      document.getElementById("projectRoot").innerHTML = `
+        <a class="back-link" href="index.html#suite">${t.back}</a>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;">
+          <span class="mono-badge">${proj.domain}</span>
+          <span class="state-badge ${proj.statusClass}">${proj.status[lang]}</span>
+        </div>
+        <h1 class="hero-title" style="font-size:clamp(1.75rem,3.4vw,2.6rem);margin-bottom:14px;">${proj.title[lang]}</h1>
+        <p class="hero-lead" style="max-width:72ch;margin-bottom:20px;">${proj.summary[lang]}</p>
+        <div class="chips" style="margin-bottom:24px;">${proj.tags.map((x) => `<span>${x}</span>`).join("")}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:32px;">
+          ${proj.liveUrl ? `<a class="btn-primary" href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer">${t.live}</a>` : ""}
+          <a class="btn-ghost" href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer">${t.talk}</a>
+        </div>
+
+        <div class="detail-card" style="margin-bottom:18px;">
+          <h3>${t.flow}</h3>
+          <div class="flow-row">
+            ${(proj.flow[lang] || []).map((step, i) => `<div class="flow-step"><small>0${i + 1}</small>${step}</div>`).join("")}
+          </div>
+        </div>
+
+        <div class="detail-grid">
+          <div class="detail-card"><h3>${t.problem}</h3><p>${proj.problem[lang]}</p></div>
+          <div class="detail-card"><h3>${t.solution}</h3><p>${proj.solution[lang]}</p></div>
+          <div class="detail-card"><h3>${t.arch}</h3><ul>${proj.arch[lang].map((li) => `<li>${li}</li>`).join("")}</ul></div>
+          <div class="detail-card"><h3>${t.impact}</h3><ul>${proj.highlights[lang].map((li) => `<li>${li}</li>`).join("")}</ul></div>
+        </div>
+
+        <section style="margin-top:44px;">
+          <span class="eyebrow">${t.others}</span>
+          <div class="other-grid">
+            ${others.map((o) => `
+              <a class="other-card" href="project.html?id=${encodeURIComponent(o.id)}">
+                <div style="font-family:var(--mono);font-size:0.73rem;color:var(--accent);margin-bottom:5px;">${o.domain}</div>
+                <div style="font-weight:700;font-size:0.94rem;">${o.title[lang]}</div>
+              </a>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      lang = lang === "es" ? "en" : "es";
+      sessionStorage.setItem("lurval_lang", lang);
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
