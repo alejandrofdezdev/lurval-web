@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Lurval — Productos Digitales en LIVE y Public Beta</title>
-  <meta name="description" content="Lurval: suite de productos digitales validados con usuarios reales. Prueba las demos en Public Beta y reserva por 1 € reembolsable." />
+  <meta name="description" content="Lurval: suite de productos digitales validados en abierto. Prueba las demos en Public Beta y reserva por 1 € reembolsable." />
   <meta property="og:title" content="Lurval — Productos Digitales en LIVE y Public Beta" />
   <meta property="og:description" content="Prueba nuestras demos en Public Beta y apoya los proyectos que quieres ver en LIVE con 1 € reembolsable." />
   <meta property="og:type" content="website" />
@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="logo.svg?v=7" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg?v=7" />
+  <link rel="stylesheet" href="/styles.css?v=6" />
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
@@ -22,14 +22,18 @@
 
   <header class="nav-wrap">
     <nav class="container nav">
-      <a class="brand" href="#top">
-        <img class="brand-logo" src="logo.svg?v=7" alt="Lurval logo" width="34" height="34" />
+      <a class="brand" href="/" data-spa-link="/">
+        <img class="brand-logo" src="/logo.svg?v=7" alt="Lurval logo" width="34" height="34" />
         <span class="brand-text">lurval<span class="brand-dot">.com</span></span>
       </a>
-      <div class="nav-links">
-        <a href="#live" data-i18n="nav_live">LIVE</a>
-        <a href="#beta" data-i18n="nav_beta">Public Beta</a>
-        <a href="me/" data-i18n="nav_me">Sobre mí</a>
+      <div class="nav-links" id="navLinks">
+        <a href="/" data-scroll-home="live" data-i18n="nav_live">LIVE</a>
+        <a href="/" data-scroll-home="beta" data-i18n="nav_beta">Public Beta</a>
+        <a href="/me" data-spa-link="/me" data-i18n="nav_me">Sobre mí</a>
+        <a href="/aviso-legal" data-spa-link="/aviso-legal" data-i18n="nav_legal">Aviso Legal</a>
+        <a href="/privacidad" data-spa-link="/privacidad" data-i18n="nav_privacy">Privacidad</a>
+        <a href="/terminos" data-spa-link="/terminos" data-i18n="nav_terms">Términos</a>
+        <a href="/contacto" data-spa-link="/contacto" data-i18n="nav_contact">Contacto</a>
       </div>
       <div class="nav-actions">
         <button id="langToggle" class="btn-lang" type="button" aria-label="Switch language">EN</button>
@@ -38,103 +42,25 @@
     </nav>
   </header>
 
-  <main id="top">
-    <!-- PRODUCT SUITE HERO -->
-    <section class="container hero-suite">
-      <div class="status-pill">
-        <span class="pulse-dot"></span>
-        <span data-i18n="home_pill">Lurval · Product Suite · Public Beta → LIVE</span>
-      </div>
-      <h1 class="hero-title" data-i18n-html="home_title">
-        Software real validado en abierto.<br />
-        <span class="gradient-text">Si recibe suficiente amor, nace.</span>
-      </h1>
-      <p class="hero-lead" style="max-width:68ch;" data-i18n="home_lead">
-        Publicamos cada producto con una demo interactiva gratuita y una ventana de validación con reserva reembolsable de 1 €. Si el proyecto nace, ese euro se descuenta automáticamente de tu primera cuota (X − 1 €); si la cuenta atrás llega a 0 sin lanzarse, vuelve al 100 % a tu cuenta.
-      </p>
-      <div class="hero-cta">
-        <a class="btn-primary" href="#beta" data-i18n="home_cta_beta">Ver proyectos en Public Beta →</a>
-        <a class="btn-ghost" href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer" data-i18n="home_cta_linkedin">Conectar en LinkedIn ↗</a>
-      </div>
-    </section>
-
-    <!-- SECTION 1: LIVE COMMERCIAL PRODUCTS -->
-    <section id="live" class="container section">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow" data-i18n="live_eyebrow">PRODUCCIÓN · CLIENTES REALES</span>
-          <h2 data-i18n="live_title">Productos en LIVE</h2>
-          <p class="section-sub" data-i18n="live_sub">
-            Aquí aparecen únicamente los productos que ya operan en producción con clientes activos y valoraciones verificadas.
-          </p>
-        </div>
-      </div>
-
-      <div class="live-empty-card">
-        <div class="live-empty-icon">🚀</div>
-        <div>
-          <h3 data-i18n="live_empty_title">Primeros lanzamientos a LIVE en camino</h3>
-          <p data-i18n="live_empty_desc">
-            Publicamos cada proyecto con demo interactiva y una ventana de validación con reserva reembolsable de 1 €. Cuando un proyecto recibe suficiente impulso nace y pasa a LIVE (descontando ese 1 € de tu primera cuota). Si llega a 0 sin nacer, el euro vuelve al 100 % a tu cuenta.
-          </p>
-        </div>
-        <a class="btn-primary btn-sm" href="#beta" data-i18n="live_empty_cta">Ver betas y reservar (1 € reembolsable) ↓</a>
-      </div>
-    </section>
-
-    <!-- SECTION 2: PUBLIC BETA SUITE -->
-    <section id="beta" class="container section">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow" data-i18n="beta_eyebrow">SUITE COMERCIAL · DEMOS EN VIVO</span>
-          <h2 data-i18n="beta_title">Proyectos en Public Beta</h2>
-          <p class="section-sub" data-i18n="beta_sub">
-            Prueba la demo gratis y, si quieres que el proyecto nazca, resérvalo por 1 € reembolsable (se descuenta de tu primera cuota X − 1 € si se lanza; si la cuenta atrás llega a 0 y no nace, te devolvemos el euro al 100 %).
-          </p>
-        </div>
-      </div>
-
-      <div id="reservedBanner" class="reserved-banner" hidden></div>
-      <div class="projects-grid" id="betaGrid"></div>
-    </section>
-
-    <!-- NETWORKING / LINKEDIN CTA -->
-    <section id="contact" class="container section">
-      <div class="contact-card">
-        <div>
-          <span class="eyebrow" data-i18n="net_eyebrow">NETWORKING</span>
-          <h2 data-i18n="net_title">¿Charlamos sobre producto o tecnología?</h2>
-          <p class="section-sub" data-i18n="net_sub">
-            Si te interesa alguno de los productos, quieres proponer una idea o simplemente hacer networking, nos vemos en LinkedIn.
-          </p>
-        </div>
-        <div class="contact-actions">
-          <a class="btn-primary" href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer">
-            <span data-i18n="c_linkedin">Conectar en LinkedIn</span> ↗
-          </a>
-          <a class="btn-ghost" href="me/" data-i18n="net_me">Ver portfolio técnico (/me) →</a>
-        </div>
-      </div>
-    </section>
-  </main>
+  <main id="spaRoot"></main>
 
   <footer class="container footer">
-    <span>© <span id="year"></span> Lurval · Alejandro Fernández San Román · Madrid, Spain</span>
+    <span>© <span id="year"></span> Lurval · Madrid, Spain</span>
     <span class="footer-links">
-      <a href="me/">Sobre mí (/me)</a>
-      <a href="aviso-legal.html">Aviso Legal</a>
-      <a href="privacidad.html">Privacidad</a>
-      <a href="terminos.html">Términos y Reembolsos</a>
+      <a href="/me" data-spa-link="/me" data-i18n="nav_me">Sobre mí</a>
+      <a href="/aviso-legal" data-spa-link="/aviso-legal" data-i18n="nav_legal">Aviso Legal</a>
+      <a href="/privacidad" data-spa-link="/privacidad" data-i18n="nav_privacy">Privacidad</a>
+      <a href="/terminos" data-spa-link="/terminos" data-i18n="nav_terms">Términos</a>
+      <a href="/contacto" data-spa-link="/contacto" data-i18n="nav_contact">Contacto</a>
       <a href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="https://github.com/alejandrofdezdev" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="mailto:alejandrofdez.dev@gmail.com">Email</a>
     </span>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="sprints-config.js?v=4"></script>
-  <script src="projects-data.js?v=4"></script>
-  <script src="app.js?v=7"></script>
+  <script src="/sprints-config.js?v=4"></script>
+  <script src="/projects-data.js?v=4"></script>
+  <script src="/app.js?v=8"></script>
 </body>
 </html>
