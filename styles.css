@@ -91,19 +91,14 @@ body {
   font-size: 1.08rem;
 }
 
-.brand-mark {
+.brand-logo {
   width: 34px;
   height: 34px;
-  border-radius: 9px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, var(--accent), var(--accent2));
-  color: #070b14;
-  font-weight: 800;
-  font-size: 1rem;
-  box-shadow: 0 4px 18px rgba(56, 189, 248, 0.32);
+  display: block;
+  filter: drop-shadow(0 4px 14px rgba(56, 189, 248, 0.35));
+  transition: transform 0.2s ease;
 }
+.brand:hover .brand-logo { transform: scale(1.06); }
 
 .brand-dot { color: var(--accent); font-weight: 600; }
 

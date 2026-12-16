@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="lurvalGradA" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="55%" stop-color="#818cf8" />
+      <stop offset="100%" stop-color="#c084fc" />
+    </linearGradient>
+    <linearGradient id="lurvalGradB" x1="56" y1="12" x2="12" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e0f2fe" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+  </defs>
+  <!-- Abstract interlocking geometric facets + orbital precision ring -->
+  <path d="M16 14C16 10.686 18.686 8 22 8H26.5C28.433 8 30 9.567 30 11.5V34.5C30 37.538 32.462 40 35.5 40H52.5C54.433 40 56 41.567 56 43.5V48C56 51.314 53.314 54 50 54H28C21.373 54 16 48.627 16 42V14Z" fill="url(#lurvalGradA)" opacity="0.22"/>
+  <path d="M14 40L32 10L50 40L32 54L14 40Z" stroke="url(#lurvalGradA)" stroke-width="3.6" stroke-linejoin="round"/>
+  <path d="M23 36.5L32 21.5L47 36.5" stroke="url(#lurvalGradB)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 10V21.5" stroke="url(#lurvalGradB)" stroke-width="2.6" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="32" cy="39" r="4.2" fill="url(#lurvalGradB)"/>
+</svg>
