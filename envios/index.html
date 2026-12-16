@@ -51,10 +51,16 @@
 <body>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="../"><img src="https://www.lurval.com/logo.svg" alt="Lurval" width="30" height="30" /> Woo Shipping Audit <span style="color:var(--muted);font-weight:500;">by Lurval</span></a>
+      <a class="brand" href="/"><img src="/logo.svg?v=7" alt="Lurval" width="30" height="30" /> lurval<span style="color:var(--accent);">.com</span> <span style="color:var(--muted);font-weight:500;font-size:0.84rem;">/ envios</span></a>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:0.84rem;">
+        <a href="/aviso-legal" style="color:var(--muted);text-decoration:none;">Aviso Legal</a>
+        <a href="/privacidad" style="color:var(--muted);text-decoration:none;">Privacidad</a>
+        <a href="/terminos" style="color:var(--muted);text-decoration:none;">Términos</a>
+        <a href="/contacto" style="color:var(--muted);text-decoration:none;">Contacto</a>
+      </div>
       <div style="display:flex;gap:10px;align-items:center;">
-        <a class="btn btn-ghost" style="padding:8px 13px;font-size:0.84rem;" href="../">← Suite Lurval</a>
-        <a class="btn btn-primary" style="padding:8px 14px;font-size:0.84rem;" href="#beta">Reservar -30 %</a>
+        <button class="btn btn-ghost" style="padding:8px 13px;font-size:0.84rem;" type="button" onclick="document.getElementById('beta').scrollIntoView({behavior:'smooth'})">Reservar (1 €)</button>
+        <a class="btn btn-primary" style="padding:8px 14px;font-size:0.84rem;" href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </div>
     </div>
   </header>
@@ -128,7 +134,7 @@
       <div style="display:grid;gap:12px;max-width:680px;">
         <label style="display:flex;gap:10px;align-items:flex-start;font-size:0.83rem;color:#cbd5e1;cursor:pointer;">
           <input id="legalConsent" type="checkbox" style="width:auto;margin-top:3px;" />
-          <span>Acepto los <a href="../terminos.html" target="_blank" rel="noopener" style="color:var(--accent);">Términos de Reserva (1 € descontable y reembolsable al 100 %)</a> y la <a href="../privacidad.html" target="_blank" rel="noopener" style="color:var(--accent);">Política de Privacidad</a> de Lurval.</span>
+          <span>Acepto los <a href="/terminos" target="_blank" rel="noopener" style="color:var(--accent);">Términos de Reserva (1 € descontable y reembolsable al 100 %)</a> y la <a href="/privacidad" target="_blank" rel="noopener" style="color:var(--accent);">Política de Privacidad</a> de Lurval.</span>
         </label>
         <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
           <button id="reserveStripeBtn" class="btn btn-primary" type="button">Reservar lanzamiento por 1 € (reembolsable) →</button>
@@ -139,10 +145,10 @@
   </main>
 
   <footer class="wrap">
-    <span>© <span id="yr"></span> Woo Shipping Audit · <a href="../">www.lurval.com</a> · <a href="../aviso-legal.html">Aviso Legal</a> · <a href="../privacidad.html">Privacidad</a> · <a href="../terminos.html">Términos y Reembolsos</a></span>
+    <span>© <span id="yr"></span> Woo Shipping Audit · <a href="/">www.lurval.com</a> · <a href="/aviso-legal">Aviso Legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/terminos">Términos</a> · <a href="/contacto">Contacto</a></span>
     <span>Modo: <b>PUBLIC_BETA</b> (Demo 0 € · Reserva 1 € reembolsable · Zero-Storage CSV · Cero cookies de rastreo)</span>
   </footer>
-  <script src="../sprints-config.js?v=4"></script>
+  <script src="/sprints-config.js?v=4"></script>
 
   <script>
     document.getElementById("yr").textContent = new Date().getFullYear();
@@ -324,7 +330,7 @@ CORR8821,Correos Express,7.60,Doble intento no solicitado`;
             window.location.href = sp.paymentLinkUrl;
           } else {
             statusEl.style.color = "#fde68a";
-            statusEl.innerHTML = '⏳ Pasarela Stripe en activación final. Si quieres entrar ya en esta ventana, escríbenos a <a href="mailto:alejandrofdez.dev@gmail.com" style="color:#7dd3fc;">alejandrofdez.dev@gmail.com</a>.';
+            statusEl.innerHTML = '⏳ Pasarela Stripe en activación final. Si quieres entrar ya en esta ventana, escríbenos desde <a href="/contacto" style="color:#7dd3fc;">lurval.com/contacto</a>.';
           }
         });
       }
