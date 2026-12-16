@@ -1,3 +1,5 @@
+@view-transition { navigation: auto; }
+
 :root {
   --bg: #070b14;
   --bg-elev: #0d1424;
@@ -803,3 +805,5 @@ body {
 .hero-suite .hero-title {
   margin: 16px 0 14px;
 }
+
+.beta-card-link { cursor: pointer; }

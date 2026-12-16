@@ -29,7 +29,7 @@ const I18N = {
     eng_eyebrow: "INGENIERÍA & SISTEMAS PROPIOS",
     eng_title: "Arquitectura, IA & Proyectos Técnicos",
     eng_sub: "Sistemas de producción, motores multi-agente e infraestructura que diseño y opero más allá de los productos comerciales de Lurval.",
-    cta_demo: "Probar Demo ↗",
+    cta_demo: "Probar Demo →",
     cta_details: "Ver ficha →",
     cta_reserve: "Reservar (1 €) →",
     cta_reserve_soon: "Ver demo y reservar (1 €) ↗",
@@ -283,13 +283,9 @@ function renderProjects() {
       .map((p) => {
         const sp = sprints[p.id];
         const info = formatSprintState(sp, currentLang);
-        const reserveBtn = info.expired || info.cancelled
-          ? `<span class="btn-reserve disabled">${dict.cta_closed}</span>`
-          : (sp && sp.paymentLinkUrl
-              ? `<a class="btn-reserve" href="${sp.paymentLinkUrl}" target="_blank" rel="noopener noreferrer">${dict.cta_reserve}</a>`
-              : `<a class="btn-reserve" href="${p.liveUrl}#beta" target="_blank" rel="noopener noreferrer">${dict.cta_reserve_soon}</a>`);
+        const demoHref = p.liveUrl.replace(/^https?:\/\/www\.lurval\.com\//i, "");
         return `
-      <article class="proj-card" style="cursor:default;">
+      <article class="proj-card beta-card-link" onclick="if(!event.target.closest('a,button')){window.location.href='${demoHref}';}">
         <div>
           <div class="proj-top">
             <span class="mono-badge">${p.domain}</span>
@@ -304,9 +300,7 @@ function renderProjects() {
           <div class="chips">${p.tags.map((t) => `<span>${t}</span>`).join("")}</div>
         </div>
         <div class="proj-actions-row">
-          <a class="btn-primary btn-sm" href="${p.liveUrl}" target="_blank" rel="noopener noreferrer">${dict.cta_demo}</a>
-          ${reserveBtn}
-          <a class="btn-ghost btn-sm" href="project.html?id=${encodeURIComponent(p.id)}">${dict.cta_details}</a>
+          <a class="btn-primary btn-sm" style="width:100%;justify-content:center;" href="${demoHref}">${dict.cta_demo}</a>
         </div>
       </article>
     `;

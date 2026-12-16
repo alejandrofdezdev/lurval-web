@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="https://www.lurval.com/logo.svg" />
   <style>
+    @view-transition { navigation: auto; }
     :root {
       --bg: #070b14; --card: rgba(15,23,42,0.8); --border: rgba(148,163,184,0.18);
       --text: #f1f5f9; --muted: #94a3b8; --acc: #38bdf8; --ok: #22c55e; --err: #f87171;
@@ -50,9 +51,9 @@
 <body>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="https://www.lurval.com"><img src="https://www.lurval.com/logo.svg" alt="Lurval" width="30" height="30" /> Woo Shipping Audit <span style="color:var(--muted);font-weight:500;">by Lurval</span></a>
+      <a class="brand" href="../"><img src="https://www.lurval.com/logo.svg" alt="Lurval" width="30" height="30" /> Woo Shipping Audit <span style="color:var(--muted);font-weight:500;">by Lurval</span></a>
       <div style="display:flex;gap:10px;align-items:center;">
-        <a class="btn btn-ghost" style="padding:8px 13px;font-size:0.84rem;" href="https://www.lurval.com">← Suite Lurval</a>
+        <a class="btn btn-ghost" style="padding:8px 13px;font-size:0.84rem;" href="../">← Suite Lurval</a>
         <a class="btn btn-primary" style="padding:8px 14px;font-size:0.84rem;" href="#beta">Reservar -30 %</a>
       </div>
     </div>
@@ -138,7 +139,7 @@
   </main>
 
   <footer class="wrap">
-    <span>© <span id="yr"></span> Woo Shipping Audit · <a href="https://www.lurval.com">www.lurval.com</a> · <a href="../aviso-legal.html">Aviso Legal</a> · <a href="../privacidad.html">Privacidad</a> · <a href="../terminos.html">Términos y Reembolsos</a></span>
+    <span>© <span id="yr"></span> Woo Shipping Audit · <a href="../">www.lurval.com</a> · <a href="../aviso-legal.html">Aviso Legal</a> · <a href="../privacidad.html">Privacidad</a> · <a href="../terminos.html">Términos y Reembolsos</a></span>
     <span>Modo: <b>PUBLIC_BETA</b> (Demo 0 € · Reserva 1 € reembolsable · Zero-Storage CSV · Cero cookies de rastreo)</span>
   </footer>
   <script src="../sprints-config.js?v=4"></script>
