@@ -296,11 +296,9 @@ function renderHomeView(dict) {
 
   return `
     <section class="container hero-suite">
-      <h1 class="hero-title">${dict.home_title}</h1>
-      <p class="hero-lead" style="max-width:62ch;">${dict.home_lead}</p>
-      <div class="hero-cta">
-        <button class="btn-primary" type="button" onclick="scrollSectionClean('beta')">${dict.home_cta_beta}</button>
-        <a class="btn-ghost" href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer">${dict.home_cta_linkedin}</a>
+      <div class="hero-suite-top">
+        <h1 class="hero-title">${dict.home_title}</h1>
+        <p class="hero-lead">${dict.home_lead}</p>
       </div>
 
       <div class="pillars-grid hero-how-grid">

@@ -12,8 +12,8 @@ window.LURVAL_PROJECTS = [
   },
   "liveUrl": "https://www.lurval.com/obra-entregada/",
   "title": {
-    "es": "ObraEntregada — Dossier final de reforma",
-    "en": "ObraEntregada — Final Renovation Dossier"
+    "es": "ObraEntregada",
+    "en": "ObraEntregada"
   },
   "summary": {
     "es": "Reúne fotos, facturas, garantías, manuales y certificados de cada reforma y entrégalos al cliente en un enlace privado ordenado.",
@@ -127,8 +127,8 @@ window.LURVAL_PROJECTS = [
     status: { es: "PUBLIC BETA", en: "PUBLIC BETA" },
     liveUrl: "https://www.lurval.com/nutri/",
     title: {
-      es: "Nutri Platform — Nutrición y Fitness",
-      en: "Nutri Platform — Nutrition & Fitness",
+      es: "NutriSync",
+      en: "NutriSync",
     },
     summary: {
       es: "Panel web para nutricionistas y app móvil minimalista para pacientes con sincronización en vivo de recetas, macros y entrenamientos.",
@@ -286,8 +286,8 @@ window.LURVAL_PROJECTS = [
     status: { es: "PUBLIC BETA", en: "PUBLIC BETA" },
     liveUrl: "https://www.lurval.com/envios/",
     title: {
-      es: "Woo Shipping Audit — Auditoría de Envíos",
-      en: "Woo Shipping Audit — Carrier Invoice Auditor",
+      es: "CazaRecargos",
+      en: "CazaRecargos",
     },
     summary: {
       es: "Cruza tus pedidos de WooCommerce con las facturas de SEUR, MRW, Correos Express o GLS para detectar sobrecargos y pesos volumétricos indebidos.",

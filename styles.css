@@ -300,7 +300,7 @@ body {
 .c-str { color: #86efac; }
 
 /* Sections */
-.section { padding: 64px 22px; }
+.section { padding: 48px 22px; }
 
 .section-head {
   display: flex;
@@ -799,14 +799,25 @@ body {
 
 /* Compact Product Suite Hero on www.lurval.com */
 .hero-suite {
-  padding: 58px 22px 20px;
+  padding: 46px 22px 16px;
+}
+.hero-suite-top {
+  text-align: center;
+  max-width: 920px;
+  margin: 0 auto 30px;
 }
 .hero-suite .hero-title {
   margin: 0 0 14px;
-  max-width: 18ch;
+  font-size: clamp(2.15rem, 4.3vw, 3.4rem);
+  line-height: 1.08;
+}
+.hero-suite .hero-lead {
+  max-width: 58ch;
+  margin: 0 auto;
+  font-size: 1.06rem;
 }
 .hero-how-grid {
-  margin-top: 8px;
+  margin-top: 0;
 }
 .hero-terms-row {
   margin-top: 14px;
