@@ -35,6 +35,8 @@ const I18N = {
     beta_title: "Proyectos en Public Beta",
     beta_sub: "Entra y prueba cada demo interactiva directamente en tu navegador.",
     cta_demo: "Probar Demo →",
+    cta_open_live: "Abrir app →",
+    cta_try_demo_sm: "Probar Demo",
     net_eyebrow: "NETWORKING",
     net_title: "¿Charlamos sobre producto o tecnología?",
     net_sub: "Si te interesa alguno de los productos, quieres proponer una idea o hacer networking, nos vemos en LinkedIn o escríbenos desde el formulario de contacto.",
@@ -132,6 +134,8 @@ const I18N = {
     beta_title: "Public Beta Projects",
     beta_sub: "Jump in and try each interactive demo right in your browser.",
     cta_demo: "Try Demo →",
+    cta_open_live: "Open app →",
+    cta_try_demo_sm: "Try Demo",
     net_eyebrow: "NETWORKING",
     net_title: "Want to talk product or engineering?",
     net_sub: "Interested in one of our products, have an idea to share, or want to network? Let's connect on LinkedIn or drop us a message via the contact page.",
@@ -267,8 +271,43 @@ function formatSprintState(sp, lang) {
 function renderHomeView(dict) {
   const projects = window.LURVAL_PROJECTS || [];
   const sprints = window.LURVAL_SPRINTS || {};
-  const betaProducts = projects.filter((p) => Boolean(p.liveUrl));
+  const liveProducts = projects.filter((p) => Boolean(p.isLive && p.prodUrl));
+  const betaProducts = projects.filter((p) => Boolean(p.liveUrl) && !p.isLive);
   const reservedOk = new URLSearchParams(window.location.search).get("reserved") === "1";
+
+  const liveHtml =
+    liveProducts.length > 0
+      ? `<div class="projects-grid">${liveProducts
+          .map((p) => {
+            const demoPath = p.liveUrl
+              ? "/" + p.liveUrl.replace(/^https?:\/\/www\.lurval\.com\//i, "").replace(/\/+$/, "") + "/"
+              : "";
+            return `
+            <article class="proj-card live-prod-card">
+              <div>
+                <div class="live-card-head">
+                  ${p.logoUrl ? `<img class="live-card-logo" src="${p.logoUrl}" alt="${p.title[currentLang]}" width="42" height="42" />` : ""}
+                  <div>
+                    <h3 style="margin:0;">${p.title[currentLang]}</h3>
+                  </div>
+                </div>
+                <p style="margin-top:12px;">${p.summary[currentLang]}</p>
+              </div>
+              <div class="proj-actions-row">
+                <a class="btn-primary btn-sm" style="flex:1;justify-content:center;" href="${p.prodUrl}" target="_blank" rel="noopener noreferrer">${dict.cta_open_live}</a>
+                ${demoPath ? `<a class="btn-ghost btn-sm" href="${demoPath}">${dict.cta_try_demo_sm}</a>` : ""}
+              </div>
+            </article>`;
+          })
+          .join("")}</div>`
+      : `<div class="live-empty-card">
+          <div class="live-empty-icon">🚀</div>
+          <div>
+            <h3>${dict.live_empty_title}</h3>
+            <p>${dict.live_empty_desc}</p>
+          </div>
+          <button class="btn-primary btn-sm" type="button" onclick="scrollSectionClean('beta')">${dict.live_empty_cta}</button>
+        </div>`;
 
   const cardsHtml = betaProducts
     .map((p) => {
@@ -331,14 +370,7 @@ function renderHomeView(dict) {
           <p class="section-sub">${dict.live_sub}</p>
         </div>
       </div>
-      <div class="live-empty-card">
-        <div class="live-empty-icon">🚀</div>
-        <div>
-          <h3>${dict.live_empty_title}</h3>
-          <p>${dict.live_empty_desc}</p>
-        </div>
-        <button class="btn-primary btn-sm" type="button" onclick="scrollSectionClean('beta')">${dict.live_empty_cta}</button>
-      </div>
+      ${liveHtml}
     </section>
 
     <section id="beta" class="container section">

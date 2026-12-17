@@ -844,6 +844,26 @@ body {
 }
 
 .beta-card-link { cursor: pointer; }
+.live-prod-card {
+  cursor: default;
+  border-color: rgba(34, 197, 94, 0.34);
+  background: linear-gradient(155deg, rgba(15, 23, 42, 0.88), rgba(14, 42, 56, 0.72));
+}
+.live-prod-card:hover {
+  border-color: rgba(34, 197, 94, 0.62);
+}
+.live-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.live-card-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: block;
+  flex-shrink: 0;
+}
 
 
 /* SPA active nav, contact form & project detail styles */

@@ -122,9 +122,12 @@ window.LURVAL_PROJECTS = [
   {
     id: "nutri",
     categories: ["saas", "ai"],
-    domain: "www.lurval.com/nutri",
-    statusClass: "state-beta",
-    status: { es: "PUBLIC BETA", en: "PUBLIC BETA" },
+    domain: "nutri.lurval.com",
+    statusClass: "state-live",
+    status: { es: "LIVE", en: "LIVE" },
+    isLive: true,
+    prodUrl: "https://nutri.lurval.com",
+    logoUrl: "/nutri-logo.svg",
     liveUrl: "https://www.lurval.com/nutri/",
     title: {
       es: "NutriSync",
