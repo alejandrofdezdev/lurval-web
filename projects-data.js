@@ -1,5 +1,75 @@
 window.LURVAL_PROJECTS = [
   {
+  "id": "obra-entregada",
+  "categories": [
+    "saas"
+  ],
+  "domain": "www.lurval.com/obra-entregada",
+  "statusClass": "state-beta",
+  "status": {
+    "es": "PUBLIC BETA",
+    "en": "PUBLIC BETA"
+  },
+  "liveUrl": "https://www.lurval.com/obra-entregada/",
+  "title": {
+    "es": "ObraEntregada — dossier final de reforma — Entrega cada reforma con garantías, fotos y manuales en un solo enlace.",
+    "en": "ObraEntregada — dossier final de reforma — Entrega cada reforma con garantías, fotos y manuales en un solo enlace."
+  },
+  "summary": {
+    "es": "Un espacio por obra para reunir fotos, facturas, garantías, manuales y certificados, con una lista de elementos pendientes. Genera un enlace privado y un dossier de entrega ordenado, sin sustituir el software de gestión de obra.",
+    "en": "Un espacio por obra para reunir fotos, facturas, garantías, manuales y certificados, con una lista de elementos pendientes. Genera un enlace privado y un dossier de entrega ordenado, sin sustituir el software de gestión de obra."
+  },
+  "problem": {
+    "es": "Al terminar una reforma, fotos, garantías, manuales y certificados suelen quedar dispersos entre WhatsApp, correo y carpetas. Preparar el dossier para el cliente consume horas y aumenta el riesgo de olvidar documentos importantes.",
+    "en": "Al terminar una reforma, fotos, garantías, manuales y certificados suelen quedar dispersos entre WhatsApp, correo y carpetas. Preparar el dossier para el cliente consume horas y aumenta el riesgo de olvidar documentos importantes."
+  },
+  "solution": {
+    "es": "Un espacio por obra para reunir fotos, facturas, garantías, manuales y certificados, con una lista de elementos pendientes. Genera un enlace privado y un dossier de entrega ordenado, sin sustituir el software de gestión de obra.",
+    "en": "Un espacio por obra para reunir fotos, facturas, garantías, manuales y certificados, con una lista de elementos pendientes. Genera un enlace privado y un dossier de entrega ordenado, sin sustituir el software de gestión de obra."
+  },
+  "flow": {
+    "es": [
+      "Demo Interactiva Gratis",
+      "Reserva 1 € Reembolsable",
+      "Desarrollo Automático + QA",
+      "Lanzamiento obra-entregada.lurval.com"
+    ],
+    "en": [
+      "Free Interactive Demo",
+      "€1 Refundable Hold",
+      "Auto Dev + QA",
+      "Launch obra-entregada.lurval.com"
+    ]
+  },
+  "arch": {
+    "es": [
+      "Demo 100 % en navegador con datos interactivos y cero cookies de rastreo.",
+      "Reserva reembolsable de 1 € en Stripe (X − 1 € si nace, 100 % devuelto si no se lanza)."
+    ],
+    "en": [
+      "100% in-browser interactive demo with zero tracking cookies.",
+      "€1 refundable Stripe reservation (X − €1 if launched, 100% returned otherwise)."
+    ]
+  },
+  "highlights": {
+    "es": [
+      "Identificado y lanzado por la fábrica diaria de Lurval para el nicho: Pequeñas empresas de reformas e instaladores en España que entregan obras residenciales..",
+      "Precio Founding Beta estimado: 20.30 €/mes (−30 % sobre 29.00 €/mes)."
+    ],
+    "en": [
+      "Discovered and launched by Lurval's daily venture pipeline for: Pequeñas empresas de reformas e instaladores en España que entregan obras residenciales..",
+      "Founding Beta pricing: €20.30/mo (-30% off €29.00/mo)."
+    ]
+  },
+  "tags": [
+    "Public Beta",
+    "SaaS",
+    "Stripe",
+    "Zero-Cookies"
+  ]
+},
+
+  {
     id: "iberia-ai",
     categories: ["ai", "infra"],
     domain: "iberia · ai-engineering",
