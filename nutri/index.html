@@ -151,6 +151,8 @@
       background: #0f172a; border: 1px solid rgba(245,158,11,0.4); border-radius: 12px;
       padding: 11px; margin-top: 10px; display: grid; gap: 8px;
     }
+    .cheat-drawer[hidden] { display: none !important; }
+    button:disabled { opacity: 0.48 !important; cursor: not-allowed !important; filter: grayscale(0.45); }
 
     /* Bottom Pricing & Beta */
     .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 22px; }
@@ -449,18 +451,25 @@
       if (toggleCheatBtn) {
         const capped = cheatCount >= 2;
         toggleCheatBtn.disabled = capped;
-        toggleCheatBtn.style.opacity = capped ? "0.5" : "1";
         toggleCheatBtn.textContent = capped
-          ? "Máximo 2 comidas extra en la demo (borra una con ×)"
+          ? "Máximo de añadidos en demo superado (borra una con ×)"
           : "📸 Añadir comida fuera de plan (Cheat meal)";
         if (capped) document.getElementById("cheatDrawer").hidden = true;
       }
-      if (saveCheatBtn) saveCheatBtn.disabled = cheatCount >= 2;
+      if (saveCheatBtn) {
+        const capped = cheatCount >= 2;
+        saveCheatBtn.disabled = capped;
+        saveCheatBtn.textContent = capped
+          ? "Máximo de añadidos en demo superado"
+          : "Guardar comida extra";
+      }
+      document.querySelectorAll("#cheatDrawer button").forEach((b) => {
+        b.disabled = cheatCount >= 2;
+      });
       if (addRecBtn) {
         const recCapped = customCount >= 3;
         addRecBtn.disabled = recCapped;
-        addRecBtn.style.opacity = recCapped ? "0.5" : "1";
-        addRecBtn.textContent = recCapped ? "Máx. 3" : "+ Enviar";
+        addRecBtn.textContent = recCapped ? "Máximo en demo" : "+ Enviar";
       }
 
       // 2. Nutritionist macros
