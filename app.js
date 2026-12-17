@@ -9,10 +9,10 @@ const I18N = {
     nav_privacy: "Privacidad",
     nav_terms: "Términos",
     nav_contact: "Contacto",
-    home_pill: "Lurval · Product Suite · Public Beta → LIVE",
-    home_title: 'Software real validado en abierto.<br /><span class="gradient-text">Si recibe suficiente amor, nace.</span>',
+    home_pill: "Lurval · Democratizamos el software · Public Beta → LIVE",
+    home_title: 'Democratizamos el software.<br /><span class="gradient-text">Tú decides qué proyectos nacen.</span>',
     home_lead:
-      "Publicamos cada producto con una demo interactiva gratuita y una ventana de validación con reserva reembolsable de 1 €. Si el proyecto nace, ese euro se descuenta automáticamente de tu primera cuota (X − 1 €); si la cuenta atrás llega a 0 sin lanzarse, vuelve al 100 % a tu cuenta.",
+      "Publicamos ideas reales con demo interactiva gratuita y reserva reembolsable de 1 €. La comunidad decide qué software se desarrolla: si nace, te llevas −30 % PARA SIEMPRE (y X − 1 € el primer mes); si no sale, tu euro vuelve al 100 %.",
     home_cta_beta: "Ver proyectos en Public Beta →",
     home_cta_linkedin: "Conectar en LinkedIn ↗",
     live_eyebrow: "PRODUCCIÓN · CLIENTES REALES",
@@ -28,7 +28,7 @@ const I18N = {
       "Entra a probar la demo interactiva gratis. Si te convence y quieres que el proyecto nazca, dentro podrás reservarlo por 1 € reembolsable (descontable X − 1 € al lanzar o devuelto al 100 % si no sale).",
     cta_demo: "Probar Demo →",
     sprint_note_html:
-      '1 € reembolsable dentro de la demo · Se descuenta de tu 1.ª cuota (<b>X − 1 €</b>) si nace · Devuelto al 100 % si llega a 0. <a href="/terminos" data-spa-link="/terminos">Términos</a>',
+      'Reserva 1 € dentro de la demo · <b>−30 % PARA SIEMPRE</b> si nace (1.er mes X − 1 €) + <b>−50 % acumulable/mes</b> por cada amigo que invites. <a href="/terminos" data-spa-link="/terminos">Términos</a>',
     net_eyebrow: "NETWORKING",
     net_title: "¿Charlamos sobre producto o tecnología?",
     net_sub: "Si te interesa alguno de los productos, quieres proponer una idea o hacer networking, nos vemos en LinkedIn o escríbenos desde el formulario de contacto.",
@@ -100,10 +100,10 @@ const I18N = {
     nav_privacy: "Privacy",
     nav_terms: "Terms",
     nav_contact: "Contact",
-    home_pill: "Lurval · Product Suite · Public Beta → LIVE",
-    home_title: 'Real software validated in the open.<br /><span class="gradient-text">If it gets enough love, it ships.</span>',
+    home_pill: "Lurval · Democratizamos el software · Public Beta → LIVE",
+    home_title: 'Democratizing software.<br /><span class="gradient-text">You decide what gets built.</span>',
     home_lead:
-      "Every product ships with a free interactive demo and a refundable €1 validation window. If the project is born, that €1 is automatically deducted from your first invoice (X − €1); if the countdown hits 0 without launching, 100% returns to your card.",
+      "We publish real interactive demos with a €1 refundable reservation. People decide which software gets built: if it ships, you lock in −30% FOREVER (plus X − €1 first month); if not, 100% returns automatically.",
     home_cta_beta: "Explore Public Beta projects →",
     home_cta_linkedin: "Connect on LinkedIn ↗",
     live_eyebrow: "PRODUCTION · REAL CUSTOMERS",
@@ -119,7 +119,7 @@ const I18N = {
       "Jump into the live interactive demo for free. If you want the product to launch, you can reserve your spot inside for €1 refundable (deducted X − €1 on launch or 100% returned).",
     cta_demo: "Try Demo →",
     sprint_note_html:
-      '€1 refundable inside demo · Deducted from your 1st invoice (<b>X − €1</b>) if launched · 100% returned if timer hits 0. <a href="/terminos" data-spa-link="/terminos">Terms</a>',
+      '€1 refundable inside demo · <b>−30% FOREVER</b> if launched (1st mo X − €1) + <b>stackable −50%/mo</b> per invited friend. <a href="/terminos" data-spa-link="/terminos">Terms</a>',
     net_eyebrow: "NETWORKING",
     net_title: "Want to talk product or engineering?",
     net_sub: "Interested in one of our products, have an idea to share, or want to network? Let's connect on LinkedIn or drop us a message via the contact page.",
@@ -332,6 +332,39 @@ function renderHomeView(dict) {
           : ""
       }
       <div class="projects-grid">${cardsHtml}</div>
+    </section>
+
+
+    <section class="container section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">${currentLang === "en" ? "UNIFIED LURVAL RULES · EVERY APP" : "REGLAS UNIFICADAS EN TODO LURVAL"}</span>
+          <h2>${currentLang === "en" ? "Lifetime early-bird & viral invite rewards" : "Descuentos de por vida y árbol de invitación"}</h2>
+        </div>
+      </div>
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="pillar-icon">🚀</div>
+          <h3>${currentLang === "en" ? "−30% FOREVER for early backers" : "−30 % PARA SIEMPRE por apoyar primero"}</h3>
+          <p>${currentLang === "en"
+            ? "Reserve any Public Beta for €1 refundable. If the app ships, that €1 comes off your first month (X − €1) and your −30% Founding discount lasts forever."
+            : "Reserva cualquier Public Beta por 1 € reembolsable. Si la app nace, descontamos ese euro del primer mes (X − 1 €) y mantienes tu −30 % de por vida."}</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon">⚡</div>
+          <h3>${currentLang === "en" ? "−50% stacked for every friend you invite" : "−50 % acumulable tantos meses como invites"}</h3>
+          <p>${currentLang === "en"
+            ? "Every Lurval app includes your personal invite code. Each paying friend unlocks 1 month at an extra −50% stacked on top of any other discount you already have."
+            : "Todas las apps de Lurval incluyen tu código de invitación. Por cada persona que se suscriba con él ahorras un 50 % extra (acumulable sobre tu −30 % u otros descuentos) durante un mes."}</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon">🌱</div>
+          <h3>${currentLang === "en" ? "−10% FOREVER for everyone you invite" : "−10 % DE POR VIDA para tus invitados"}</h3>
+          <p>${currentLang === "en"
+            ? "Anyone joining with your invite code locks in an extra −10% lifetime discount (stackable too!) and gets their own code to keep growing the tree."
+            : "Quien entre usando tu código consigue un −10 % de por vida (también acumulable sobre cualquier otro descuento) y su propio código para seguir haciendo crecer el árbol."}</p>
+        </div>
+      </div>
     </section>
 
     <section class="container section">
@@ -631,11 +664,18 @@ function renderTermsView() {
           <li><strong>Cuenta atrás solo desde la primera reserva:</strong> La ventana de validación (habitualmente 5 días) comienza cuando el proyecto recibe interés real.</li>
           <li><strong>Decisión interna de lanzamiento:</strong> La decisión final recae exclusivamente en Lurval (el número de reservas no es público).</li>
         </ul>
-        <h2>2. Si el proyecto NACE (descuento X − 1 €)</h2>
+        <h2>2. Si el proyecto NACE (descuento −30 % para siempre y X − 1 €)</h2>
         <ol>
           <li>Confirmamos el cargo de tu reserva de <strong>1,00 €</strong> y abonamos un crédito automático de <strong>−1,00 €</strong> en tu cuenta de Stripe.</li>
-          <li>Al activar tu usuario y primera cuota mensual (<code>X €</code>, ya con el descuento Founding Beta aplicable), Stripe descuenta automáticamente ese euro: tu primer mes pagas <strong><code>X − 1 €</code></strong>.</li>
+          <li>Tu suscripción queda asociada de forma permanente al descuento <strong>Founding Beta del −30 % PARA SIEMPRE</strong> (sin caducidad mientras mantengas la suscripción activa).</li>
+          <li>En tu primera factura mensual (<code>X €</code> ya con tu −30 % aplicado), Stripe descuenta automáticamente el euro de tu reserva: el primer mes pagas <strong><code>X − 1 €</code></strong>.</li>
         </ol>
+        <h2>2b. Programa Unificado de Invitación y Árbol de Afiliados Lurval</h2>
+        <p>Todas las aplicaciones de Lurval comparten las mismas reglas de invitación acumulables sobre cualquier otro descuento:</p>
+        <ul>
+          <li><strong>Para quien invita (−50 % acumulable por meses):</strong> Cada usuario dispone de un código único (<code>LURV-XXXXXX</code>). Por cada nuevo usuario suscriptor que entre con tu código, ganas <strong>1 mes con un −50 % de descuento adicional acumulable</strong> sobre cualquier otro descuento que ya tengas (incluido el −30 % Founding Beta). Si invitas a <em>N</em> personas, disfrutas de <em>N</em> meses consecutivos con ese −50 % extra.</li>
+          <li><strong>Para el invitado (−10 % para siempre):</strong> Cualquier usuario que se suscriba usando un código de invitación obtiene un <strong>−10 % de descuento de por vida</strong>, acumulable sobre cualquier otro descuento vigente, más su propio código para invitar a otros usuarios.</li>
+        </ul>
         <h2>3. Política de Reembolso 100 % si el proyecto NO NACE</h2>
         <ul>
           <li><strong>Devolución íntegra automática:</strong> Si la cuenta atrás llega a 0 y el proyecto no se lanza, liberamos la retención de 1,00 € (o devolvemos el 100 % si ya se hubiese capturado) directamente a tu tarjeta, con <strong>cero cargos futuros</strong>.</li>
