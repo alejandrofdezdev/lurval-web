@@ -162,7 +162,7 @@
     footer { padding: 28px 0 44px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.84rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
     footer a { color: var(--acc); text-decoration: none; }
   </style>
-  <link rel="stylesheet" href="/header.css?v=2" />
+  <link rel="stylesheet" href="/header.css?v=3" />
 </head>
 <body>
   <header class="lurval-nav-wrap">
@@ -180,7 +180,7 @@
       </div>
       <div class="lurval-nav-actions">
         <a class="lurval-btn-linkedin" href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-        <button class="lurval-btn-reserve-nav" type="button" onclick="document.getElementById('beta').scrollIntoView({behavior:'smooth'})">Reservar (1 €)</button>
+        <a class="lurval-btn-reserve-nav" href="https://nutrisync.lurval.com" target="_blank" rel="noopener noreferrer">Abrir app →</a>
       </div>
     </nav>
   </header>
@@ -199,12 +199,12 @@
       <div>
         <div class="stage-label">
           <div>🖥️ Tú ves esto — Panel Web del Nutricionista</div>
-          <span>app.nutri.lurval.com</span>
+          <span>nutrisync.lurval.com</span>
         </div>
         <div class="browser-shell">
           <div class="browser-bar">
             <div class="b-dots"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#22c55e"></i></div>
-            <div class="b-url">https://app.nutri.lurval.com/pacientes/seguimiento</div>
+            <div class="b-url">https://nutrisync.lurval.com/pacientes/seguimiento</div>
           </div>
           <div class="browser-body">
             <!-- Top selector -->
@@ -309,13 +309,13 @@
       </div>
     </section>
 
-    <!-- SEAT PRICING CALCULATOR -->
+    <!-- LIVE SEAT PRICING CALCULATOR (NO FOUNDING -30%, NO RESERVATION) -->
     <section class="card">
       <div class="grid-2" style="align-items:center;">
         <div>
           <h2 style="margin:0 0 8px;">0 € si no tienes pacientes activos.</h2>
           <p style="color:var(--muted);font-size:0.9rem;margin:0 0 16px;">
-            Alta gratuita en la web y una sola factura mensual agrupada según tus pacientes activos.
+            Una sola factura mensual agrupada según tus pacientes activos.
           </p>
           <label for="clientsRange" style="display:flex;justify-content:space-between;font-size:0.9rem;margin-bottom:8px;">
             <span>Pacientes activos:</span>
@@ -324,34 +324,12 @@
           <input id="clientsRange" type="range" min="0" max="50" value="10" />
         </div>
         <div style="text-align:center;background:rgba(7,11,20,0.72);border:1px solid var(--border);border-radius:14px;padding:22px;">
-          <div style="color:var(--muted);font-size:0.82rem;margin-bottom:6px;">Cuota mensual estimada (con −30 % Founding Beta)</div>
-          <div><span id="basePrice" class="strike">26,50 €</span><span id="betaPrice" class="price-big grad">18,55 €</span><span style="color:var(--muted);">/mes</span></div>
+          <div style="color:var(--muted);font-size:0.82rem;margin-bottom:6px;">Cuota mensual estimada</div>
+          <div><span id="livePrice" class="price-big grad">26,50 €</span><span style="color:var(--muted);">/mes</span></div>
           <div style="margin-top:8px;font-size:0.75rem;color:var(--muted);">0 pac: 0 € · 1–3: 9 € · 4–15: +2,50 €/pac · 16+: +1,90 €/pac</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONCISE LAUNCH RESERVATION -->
-    <section id="beta" class="card" style="border-color:rgba(34,197,94,0.45);">
-      <div id="reservedBanner" hidden style="margin-bottom:16px;padding:14px 16px;border-radius:12px;background:rgba(34,197,94,0.14);border:1px solid rgba(34,197,94,0.45);color:#dcfce7;font-size:0.9rem;">
-        ✅ <b>¡Reserva de 1 € confirmada!</b> Te avisaremos por correo en cuanto finalice la ventana de validación.
-      </div>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px;">
-        <span class="pill">Tarifa por paciente activo · 0 € sin clientes</span>
-        <span id="sprintCountdown" style="font-family:var(--mono);font-size:0.84rem;font-weight:700;color:#7dd3fc;">⏳ Cargando cuenta atrás...</span>
-      </div>
-      <h2 style="margin:4px 0 8px;font-size:1.3rem;">¿Quieres que NutriSync nazca?</h2>
-      <p style="color:var(--muted);font-size:0.92rem;margin:0 0 16px;">
-        Reserva tu plaza con <b>1 € reembolsable en Stripe</b> para acceder al lanzamiento con app móvil para pacientes y garantías RGPD de salud. Consulta las condiciones en <a href="/terminos" style="color:var(--acc);">Términos</a>.
-      </p>
-      <div style="display:grid;gap:12px;max-width:680px;">
-        <label style="display:flex;gap:10px;align-items:flex-start;font-size:0.83rem;color:#cbd5e1;cursor:pointer;">
-          <input id="legalConsent" type="checkbox" style="width:auto;margin-top:3px;" />
-          <span>Acepto los <a href="/terminos" target="_blank" rel="noopener" style="color:var(--acc);">Términos</a> y la <a href="/privacidad" target="_blank" rel="noopener" style="color:var(--acc);">Política de Privacidad</a> de Lurval.</span>
-        </label>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-          <button id="reserveStripeBtn" class="btn btn-primary" type="button">Reservar lanzamiento por 1 € →</button>
-          <span id="formStatus" style="font-size:0.84rem;color:#86efac;"></span>
+          <div style="margin-top:14px;">
+            <a class="btn btn-primary" href="https://nutrisync.lurval.com" target="_blank" rel="noopener noreferrer">Abrir NutriSync →</a>
+          </div>
         </div>
       </div>
     </section>
@@ -359,9 +337,8 @@
 
   <footer class="wrap">
     <span>© <span id="yr"></span> NutriSync · <a href="/">lurval.com</a> · <a href="/aviso-legal">Aviso Legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/terminos">Términos</a> · <a href="/contacto">Contacto</a></span>
-    <span>Modo: <b>PUBLIC_BETA</b> (Demo 0 € · Reserva 1 € reembolsable · Datos simulados · Cero cookies de rastreo)</span>
+    <span>Producto en <b>LIVE</b> · <a href="https://nutrisync.lurval.com" target="_blank" rel="noopener noreferrer">nutrisync.lurval.com</a></span>
   </footer>
-  <script src="/sprints-config.js?v=4"></script>
 
   <script>
     document.getElementById("yr").textContent = new Date().getFullYear();
@@ -454,12 +431,37 @@
               <div class="phone-meal-sub">${m.prep}</div>
               <div class="phone-meal-sub" style="color:#7dd3fc;font-family:var(--mono);margin-top:4px;">${kcalOf(m)} kcal · P ${m.p}g · C ${m.c}g · G ${m.f}g</div>
             </div>
-            ${m.cheat
-              ? '<span style="font-size:0.7rem;color:#fde68a;font-weight:700;white-space:nowrap;">EXTRA</span>'
-              : `<button type="button" class="btn btn-sm ${m.done ? "btn-primary" : "btn-ghost"}" onclick="toggleDone(${m.id})">${m.done ? "✓" : "Marcar"}</button>`}
+            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+              ${m.cheat
+                ? '<span style="font-size:0.7rem;color:#fde68a;font-weight:700;white-space:nowrap;">EXTRA</span>'
+                : `<button type="button" class="btn btn-sm ${m.done ? "btn-primary" : "btn-ghost"}" onclick="toggleDone(${m.id})">${m.done ? "✓" : "Marcar"}</button>`}
+              ${m.removable ? `<button type="button" class="btn btn-sm btn-ghost" title="Eliminar" aria-label="Eliminar" onclick="removeMeal(${m.id})" style="padding:5px 8px;color:#fca5a5;">×</button>` : ""}
+            </div>
           </div>
         </div>
       `).join("");
+
+      const cheatCount = p.meals.filter((m) => m.cheat).length;
+      const customCount = p.meals.filter((m) => m.removable && !m.cheat).length;
+      const toggleCheatBtn = document.getElementById("toggleCheatBtn");
+      const saveCheatBtn = document.getElementById("saveCheatBtn");
+      const addRecBtn = document.querySelector("#addRecipeForm button[type='submit']");
+      if (toggleCheatBtn) {
+        const capped = cheatCount >= 2;
+        toggleCheatBtn.disabled = capped;
+        toggleCheatBtn.style.opacity = capped ? "0.5" : "1";
+        toggleCheatBtn.textContent = capped
+          ? "Máximo 2 comidas extra en la demo (borra una con ×)"
+          : "📸 Añadir comida fuera de plan (Cheat meal)";
+        if (capped) document.getElementById("cheatDrawer").hidden = true;
+      }
+      if (saveCheatBtn) saveCheatBtn.disabled = cheatCount >= 2;
+      if (addRecBtn) {
+        const recCapped = customCount >= 3;
+        addRecBtn.disabled = recCapped;
+        addRecBtn.style.opacity = recCapped ? "0.5" : "1";
+        addRecBtn.textContent = recCapped ? "Máx. 3" : "+ Enviar";
+      }
 
       // 2. Nutritionist macros
       const eaten = p.meals.filter((m) => m.done || m.cheat);
@@ -579,11 +581,36 @@
       renderAll();
     };
 
-    window.addPresetCheat = (name, pr, c, f) => {
+    window.removeMeal = (id) => {
       const p = PATIENTS[activePatientId];
-      p.meals.push({ id: Date.now(), icon: "🍕", name, prep: "Registrada fuera de plan desde nutri-mobile.", p: pr, c, f, done: true, cheat: true });
+      const idx = p.meals.findIndex((m) => m.id === id);
+      if (idx === -1) return;
+      const [removed] = p.meals.splice(idx, 1);
+      setBanner(`🗑️ Eliminado de hoy: "${removed.name}"`);
+      renderAll();
+    };
+
+    function sanitizeMacro(val) {
+      const n = Number(val);
+      return Number.isFinite(n) ? Math.max(0, Math.min(300, Math.round(n))) : 0;
+    }
+
+    function currentDayKcal(p) {
+      return p.meals
+        .filter((m) => m.done || m.cheat)
+        .reduce((sum, m) => sum + kcalOf(m), 0);
+    }
+
+    window.addPresetCheat = (name, prRaw, cRaw, fRaw) => {
+      const p = PATIENTS[activePatientId];
+      if (p.meals.filter((m) => m.cheat).length >= 2) return;
+      const pr = sanitizeMacro(prRaw);
+      const c = sanitizeMacro(cRaw);
+      const f = sanitizeMacro(fRaw);
+      const meal = { id: Date.now() + Math.floor(Math.random() * 1000), icon: "🍕", name, prep: "Registrada fuera de plan desde la app móvil.", p: pr, c, f, done: true, cheat: true, removable: true };
+      p.meals.push(meal);
       document.getElementById("cheatDrawer").hidden = true;
-      setBanner(`⚠️ ${p.firstName} registró una comida fuera de plan: "${name}" (+${pr*4+c*4+f*9} kcal)`, true);
+      setBanner(`⚠️ ${p.firstName} registró "${name}" (+${kcalOf(meal)} kcal · Total hoy: ${currentDayKcal(p)} kcal)`, true);
       renderAll();
     };
 
@@ -596,27 +623,31 @@
     document.getElementById("addRecipeForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const p = PATIENTS[activePatientId];
+      if (p.meals.filter((m) => m.removable && !m.cheat).length >= 3) return;
       const name = document.getElementById("recName").value.trim();
-      const pr = Number(document.getElementById("recP").value) || 0;
-      const c = Number(document.getElementById("recC").value) || 0;
-      const f = Number(document.getElementById("recF").value) || 0;
+      const pr = sanitizeMacro(document.getElementById("recP").value);
+      const c = sanitizeMacro(document.getElementById("recC").value);
+      const f = sanitizeMacro(document.getElementById("recF").value);
       if (!name) return;
-      p.meals.push({ id: Date.now(), icon: "🥗", name, prep: "Nueva receta añadida por tu nutricionista.", p: pr, c, f, done: false, cheat: false });
+      const meal = { id: Date.now() + Math.floor(Math.random() * 1000), icon: "🥗", name, prep: "Nueva receta añadida por tu nutricionista.", p: pr, c, f, done: false, cheat: false, removable: true };
+      p.meals.push(meal);
       document.getElementById("recName").value = "";
-      setBanner(`✅ Receta "${name}" enviada al móvil de ${p.firstName}. ¡Márcala en el teléfono →!`);
+      setBanner(`✅ Receta "${name}" (${kcalOf(meal)} kcal) enviada al móvil de ${p.firstName}.`);
       renderAll();
     });
 
     document.getElementById("toggleCheatBtn").addEventListener("click", () => {
+      const p = PATIENTS[activePatientId];
+      if (p.meals.filter((m) => m.cheat).length >= 2) return;
       const d = document.getElementById("cheatDrawer");
       d.hidden = !d.hidden;
     });
 
     document.getElementById("saveCheatBtn").addEventListener("click", () => {
       const name = document.getElementById("cheatName").value.trim() || "Comida extra manual";
-      const pr = Number(document.getElementById("cheatP").value) || 0;
-      const c = Number(document.getElementById("cheatC").value) || 0;
-      const f = Number(document.getElementById("cheatF").value) || 0;
+      const pr = sanitizeMacro(document.getElementById("cheatP").value);
+      const c = sanitizeMacro(document.getElementById("cheatC").value);
+      const f = sanitizeMacro(document.getElementById("cheatF").value);
       document.getElementById("cheatName").value = "";
       window.addPresetCheat(name, pr, c, f);
     });
@@ -641,7 +672,7 @@
       });
     });
 
-    // Seat pricing calculator
+    // Live seat pricing calculator (no Beta -30% discount)
     function calcPrice(n) {
       if (n <= 0) return 0;
       if (n <= 3) return 9;
@@ -653,99 +684,11 @@
       const n = Number(range.value);
       const base = calcPrice(n);
       document.getElementById("clientsVal").textContent = `${n} paciente${n === 1 ? "" : "s"}`;
-      document.getElementById("basePrice").textContent = `${base.toFixed(2).replace(".", ",")} €`;
-      document.getElementById("betaPrice").textContent = `${(base * 0.7).toFixed(2).replace(".", ",")} €`;
+      document.getElementById("livePrice").textContent = `${base.toFixed(2).replace(".", ",")} €`;
     }
     range.addEventListener("input", updatePrice);
     updatePrice();
     renderAll();
-
-
-    (function initSprintReserve(projectKey, productTitle) {
-      const sp = (window.LURVAL_SPRINTS || {})[projectKey];
-      const badgeEl = document.getElementById("sprintCountdown");
-      const btnEl = document.getElementById("reserveStripeBtn");
-      const chkEl = document.getElementById("legalConsent");
-      const statusEl = document.getElementById("formStatus");
-      const okBanner = document.getElementById("reservedBanner");
-
-      if (okBanner && new URLSearchParams(window.location.search).get("reserved") === "1") {
-        okBanner.hidden = false;
-      }
-
-      function computeState() {
-        if (!sp || (sp.status === "OPEN" && !sp.deadlineIso)) {
-          return { text: "✨ Public Beta abierta · Reserva de 1 €", closed: false, cls: "" };
-        }
-        if (sp.status === "LAUNCHED") {
-          return { text: "🚀 ¡Este proyecto nace oficialmente y pasa a LIVE!", closed: false, cls: "launched" };
-        }
-        if (sp.status === "CANCELLED") {
-          return { text: "💤 Este proyecto no se lanzó — Reservas de 1 € devueltas al 100 %", closed: true, cls: "expired" };
-        }
-        const diffMs = new Date(sp.deadlineIso).getTime() - Date.now();
-        if (diffMs <= 0) {
-          return { text: "⏰ Cuenta atrás en 0 — Evaluando lanzamiento (si no nace, tu 1 € vuelve al 100 %)", closed: true, cls: "expired" };
-        }
-        const totalMins = Math.floor(diffMs / 60000);
-        const days = Math.floor(totalMins / 1440);
-        const hours = Math.floor((totalMins % 1440) / 60);
-        const mins = totalMins % 60;
-        let t = "";
-        if (days > 0) {
-          t = `${days} ${days === 1 ? "día" : "días"} y ${hours} ${hours === 1 ? "hora" : "horas"}`;
-        } else if (hours > 0) {
-          t = `${hours} ${hours === 1 ? "hora" : "horas"} y ${mins} min`;
-        } else {
-          t = `${Math.max(1, mins)} min`;
-        }
-        return { text: `⏳ Quedan ${t} para saber si ${productTitle} nace`, closed: false, cls: "" };
-      }
-
-      function renderState() {
-        const st = computeState();
-        if (badgeEl) {
-          badgeEl.textContent = st.text;
-          badgeEl.style.color = st.cls === "expired" ? "#fca5a5" : (st.cls === "launched" ? "#86efac" : "#7dd3fc");
-        }
-        if (btnEl) {
-          if (st.closed) {
-            btnEl.disabled = true;
-            btnEl.textContent = "Ventana de reserva cerrada";
-            btnEl.style.opacity = "0.55";
-            btnEl.style.cursor = "not-allowed";
-          } else {
-            btnEl.disabled = false;
-            btnEl.textContent = (sp && sp.paymentLinkUrl)
-              ? "Reservar lanzamiento por 1 € (reembolsable) →"
-              : "Reservar lanzamiento por 1 € (activando pasarela Stripe...)";
-          }
-        }
-      }
-
-      if (btnEl) {
-        btnEl.addEventListener("click", () => {
-          const st = computeState();
-          if (st.closed) return;
-          if (chkEl && !chkEl.checked) {
-            statusEl.style.color = "#fca5a5";
-            statusEl.innerHTML = "⚠️ Marca la casilla de aceptación de términos y privacidad antes de continuar.";
-            return;
-          }
-          if (sp && sp.paymentLinkUrl) {
-            statusEl.style.color = "#86efac";
-            statusEl.innerHTML = "🔒 Abriendo pasarela segura de Stripe (retención reembolsable de 1,00 €)...";
-            window.location.href = sp.paymentLinkUrl;
-          } else {
-            statusEl.style.color = "#fde68a";
-            statusEl.innerHTML = '⏳ Pasarela Stripe en activación final. Si quieres entrar ya en esta ventana, escríbenos desde <a href="/contacto" style="color:#7dd3fc;">lurval.com/contacto</a>.';
-          }
-        });
-      }
-
-      renderState();
-      setInterval(renderState, 30000);
-    })("nutri", "Nutri Platform");
   </script>
 </body>
 </html>

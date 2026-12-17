@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="/logo.svg?v=7" />
-  <link rel="stylesheet" href="/header.css?v=2" />
+  <link rel="stylesheet" href="/header.css?v=3" />
   <style>
     @view-transition { navigation: auto; }
     :root {
@@ -125,6 +125,12 @@
     }
     .oe-toggle-btn.done { background: rgba(34,197,94,0.16); border-color: rgba(34,197,94,0.45); color: #86efac; }
     .oe-toggle-btn.pending { background: rgba(245,158,11,0.14); border-color: rgba(245,158,11,0.4); color: #fde68a; }
+    .oe-del-btn {
+      padding: 6px 9px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+      background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.35); color: #fca5a5; line-height: 1;
+    }
+    .oe-del-btn:hover { background: rgba(239,68,68,0.24); }
+    .oe-doc-actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
     .oe-progress-row { display: flex; align-items: center; gap: 14px; margin: 12px 0; }
     .oe-ring {
@@ -193,7 +199,7 @@
       </div>
       <div class="lurval-nav-actions">
         <a class="lurval-btn-linkedin" href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-        <button class="lurval-btn-reserve-nav" type="button" onclick="document.getElementById('beta').scrollIntoView({behavior:'smooth'})">Reservar (1 €)</button>
+        <button class="lurval-btn-reserve-nav" type="button" onclick="document.getElementById('beta').scrollIntoView({behavior:'smooth'})">Reservar</button>
       </div>
     </nav>
   </header>
@@ -341,11 +347,10 @@
     ];
 
     const EXTRA_SAMPLES = [
-      { icon: "🪟", title: "Garantía carpintería PVC y vidrios Climalit", meta: "Garantía 10 años · PDF" },
-      { icon: "❄️", title: "Manual aire acondicionado por conductos", meta: "Manual usuario · PDF" },
-      { icon: "🔑", title: "Acta de entrega de llaves firmada", meta: "Documento firmado · PDF" },
+      { key: "pvc", icon: "🪟", title: "Garantía carpintería PVC y vidrios Climalit", meta: "Garantía 10 años · PDF" },
+      { key: "ac", icon: "❄️", title: "Manual aire acondicionado por conductos", meta: "Manual usuario · PDF" },
+      { key: "keys", icon: "🔑", title: "Acta de entrega de llaves firmada", meta: "Documento firmado · PDF" },
     ];
-    let sampleCursor = 0;
     let activeStage = 4;
 
     function renderStage() {
@@ -361,7 +366,7 @@
 
     function renderDocs() {
       const doneCount = DOCS.filter((d) => d.done).length;
-      const pct = Math.round((doneCount / DOCS.length) * 100);
+      const pct = DOCS.length > 0 ? Math.round((doneCount / DOCS.length) * 100) : 0;
 
       document.getElementById("oeDocCount").textContent = String(DOCS.length);
       document.getElementById("oeSummaryCount").textContent = `${doneCount} de ${DOCS.length} listos`;
@@ -370,6 +375,19 @@
       document.getElementById("oeProgressBar").style.width = `${pct}%`;
       document.getElementById("oeSideHeadline").textContent =
         pct === 100 ? "¡Dossier 100 % completo!" : "Casi listo para entregar";
+
+      const usedKeys = new Set(DOCS.map((d) => d.sampleKey).filter(Boolean));
+      const remaining = EXTRA_SAMPLES.filter((s) => !usedKeys.has(s.key));
+      const addBtn = document.getElementById("oeAddSampleBtn");
+      if (addBtn) {
+        addBtn.disabled = remaining.length === 0;
+        addBtn.style.opacity = remaining.length === 0 ? "0.5" : "1";
+        addBtn.style.cursor = remaining.length === 0 ? "not-allowed" : "pointer";
+        addBtn.textContent =
+          remaining.length === 0
+            ? `✓ Muestras añadidas (${EXTRA_SAMPLES.length}/${EXTRA_SAMPLES.length})`
+            : `＋ Añadir muestra (${EXTRA_SAMPLES.length - remaining.length}/${EXTRA_SAMPLES.length})`;
+      }
 
       document.getElementById("oeDocList").innerHTML = DOCS.map(
         (d) => `
@@ -381,9 +399,12 @@
               <div class="oe-doc-meta">${d.meta}</div>
             </div>
           </div>
-          <button type="button" class="oe-toggle-btn ${d.done ? "done" : "pending"}" data-doc-id="${d.id}">
-            ${d.done ? "✓ Listo" : "Marcar listo"}
-          </button>
+          <div class="oe-doc-actions">
+            <button type="button" class="oe-toggle-btn ${d.done ? "done" : "pending"}" data-doc-id="${d.id}">
+              ${d.done ? "✓ Listo" : "Marcar listo"}
+            </button>
+            ${d.removable ? `<button type="button" class="oe-del-btn" title="Eliminar documento" aria-label="Eliminar documento" data-del-id="${d.id}">×</button>` : ""}
+          </div>
         </div>`
       ).join("");
 
@@ -393,6 +414,17 @@
           const item = DOCS.find((x) => x.id === id);
           if (item) {
             item.done = !item.done;
+            renderDocs();
+          }
+        });
+      });
+
+      document.querySelectorAll("[data-del-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.getAttribute("data-del-id"));
+          const idx = DOCS.findIndex((x) => x.id === id);
+          if (idx !== -1) {
+            DOCS.splice(idx, 1);
             renderDocs();
           }
         });
@@ -407,9 +439,10 @@
     });
 
     document.getElementById("oeAddSampleBtn").addEventListener("click", () => {
-      const tpl = EXTRA_SAMPLES[sampleCursor % EXTRA_SAMPLES.length];
-      sampleCursor += 1;
-      DOCS.push({ id: Date.now(), icon: tpl.icon, title: tpl.title, meta: tpl.meta, done: true });
+      const usedKeys = new Set(DOCS.map((d) => d.sampleKey).filter(Boolean));
+      const next = EXTRA_SAMPLES.find((s) => !usedKeys.has(s.key));
+      if (!next) return;
+      DOCS.push({ id: Date.now() + Math.floor(Math.random() * 1000), sampleKey: next.key, removable: true, icon: next.icon, title: next.title, meta: next.meta, done: true });
       renderDocs();
     });
 
