@@ -799,11 +799,37 @@ body {
 
 /* Compact Product Suite Hero on www.lurval.com */
 .hero-suite {
-  padding: 58px 22px 24px;
-  max-width: 920px;
+  padding: 58px 22px 20px;
 }
 .hero-suite .hero-title {
-  margin: 16px 0 14px;
+  margin: 0 0 14px;
+  max-width: 18ch;
+}
+.hero-how-grid {
+  margin-top: 8px;
+}
+.hero-terms-row {
+  margin-top: 14px;
+  text-align: right;
+  font-size: 0.84rem;
+}
+.hero-terms-row a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+.hero-terms-row a:hover {
+  text-decoration: underline;
+}
+.sprint-mini {
+  margin-top: 12px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+}
+.sprint-mini .sprint-countdown {
+  margin-bottom: 0;
 }
 
 .beta-card-link { cursor: pointer; }

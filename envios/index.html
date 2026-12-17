@@ -3,51 +3,68 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Woo Shipping Audit by Lurval — Public Beta Auditoría de Envíos</title>
-  <meta name="description" content="Cruza gratis tus pedidos CSV de WooCommerce con la factura CSV de SEUR, MRW, Correos Express o GLS para detectar sobrecargos de envío al instante. 100% en tu navegador." />
+  <title>Woo Shipping Audit — Demo Interactiva | Lurval</title>
+  <meta name="description" content="Demo interactiva de Woo Shipping Audit: edita pedidos simulados de WooCommerce y líneas de factura de transportista y mira los sobrecargos en tiempo real." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="https://www.lurval.com/logo.svg" />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg?v=7" />
+  <link rel="stylesheet" href="/header.css?v=1" />
   <style>
     @view-transition { navigation: auto; }
     :root {
-      --bg: #070b14; --card: rgba(15,23,42,0.8); --border: rgba(148,163,184,0.18);
+      --bg: #070b14; --card: rgba(15,23,42,0.82); --border: rgba(148,163,184,0.18);
       --text: #f1f5f9; --muted: #94a3b8; --acc: #38bdf8; --ok: #22c55e; --err: #f87171;
-      --radius: 16px;
+      --radius: 16px; --mono: "JetBrains Mono", monospace;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: "Inter", system-ui, sans-serif; background: radial-gradient(circle at top left, #172554 0%, var(--bg) 50%); color: var(--text); line-height: 1.55; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-    header { position: sticky; top: 0; z-index: 30; backdrop-filter: blur(14px); background: rgba(7,11,20,0.82); border-bottom: 1px solid var(--border); }
-    .nav { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 800; }
-    .logo { width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg, #38bdf8, #6366f1); display: inline-flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; }
-    .pill { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-family: "JetBrains Mono", monospace; background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.35); color: #7dd3fc; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: 0.9rem; text-decoration: none; cursor: pointer; border: 0; transition: all 0.16s; font-family: inherit; }
+    body { margin: 0; font-family: "Inter", system-ui, sans-serif; background: radial-gradient(circle at top left, #172554 0%, var(--bg) 50%); color: var(--text); line-height: 1.55; overflow-x: hidden; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 0.88rem; text-decoration: none; cursor: pointer; border: 0; transition: all 0.16s; font-family: inherit; }
     .btn-primary { background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; font-weight: 700; }
     .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
     .btn-ghost { background: rgba(15,23,42,0.85); color: var(--text); border: 1px solid var(--border); }
     .btn-ghost:hover { border-color: var(--acc); }
-    .hero { padding: 56px 0 34px; text-align: center; max-width: 840px; margin: 0 auto; }
-    h1 { font-size: clamp(1.95rem, 3.8vw, 3rem); line-height: 1.1; letter-spacing: -0.03em; margin: 16px 0; }
+    .btn-sm { padding: 7px 12px; font-size: 0.8rem; }
+    .hero { padding: 48px 0 28px; text-align: center; max-width: 820px; margin: 0 auto; }
+    h1 { font-size: clamp(1.9rem, 3.6vw, 2.85rem); line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 14px; }
     .grad { background: linear-gradient(90deg, #38bdf8, #818cf8); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .lead { color: var(--muted); font-size: 1.03rem; margin: 0 auto 24px; max-width: 64ch; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 20px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 18px 0; }
-    .kpi { background: rgba(7,11,20,0.72); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
-    .kpi b { display: block; font-size: 1.35rem; font-family: "JetBrains Mono", monospace; margin-top: 4px; }
-    .kpi small { color: var(--muted); font-size: 0.78rem; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 12px; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
-    th { color: var(--acc); font-family: "JetBrains Mono", monospace; font-size: 0.76rem; text-transform: uppercase; }
-    input[type="file"], input[type="text"], input[type="email"] { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: #070b14; color: var(--text); font-family: inherit; }
-    .code-box { display: inline-block; font-family: "JetBrains Mono", monospace; background: rgba(34,197,94,0.16); border: 1px dashed #22c55e; color: #86efac; padding: 4px 10px; border-radius: 8px; font-weight: 700; }
-    footer { padding: 34px 0 48px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.84rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .lead { color: var(--muted); font-size: 1rem; margin: 0 auto; max-width: 62ch; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 22px; }
+    .sim-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    @media (max-width: 920px) { .sim-grid { grid-template-columns: 1fr; } }
+    .csv-panel { background: rgba(7,11,20,0.72); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .csv-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .csv-panel-title { font-size: 0.9rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .csv-badge { font-family: var(--mono); font-size: 0.7rem; padding: 3px 8px; border-radius: 999px; background: rgba(56,189,248,0.12); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.3); }
+    .csv-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    .csv-table th { text-align: left; padding: 6px 6px 8px; color: var(--muted); font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; border-bottom: 1px solid var(--border); }
+    .csv-table td { padding: 6px 4px; border-bottom: 1px solid rgba(148,163,184,0.1); }
+    .cell-input {
+      width: 100%; padding: 7px 8px; border-radius: 8px;
+      border: 1px solid rgba(148,163,184,0.22); background: #0b1222; color: var(--text);
+      font-family: var(--mono); font-size: 0.8rem; transition: border-color 0.15s;
+    }
+    .cell-input:focus { outline: none; border-color: var(--acc); background: #0f1a30; }
+    .cell-input.num { text-align: right; }
+    .cell-input.text-col { font-family: inherit; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 20px 0 18px; }
+    .kpi { background: rgba(7,11,20,0.78); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .kpi small { color: var(--muted); font-size: 0.78rem; display: block; }
+    .kpi b { display: block; font-size: 1.4rem; font-family: var(--mono); margin-top: 4px; }
+    .res-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .res-table th, .res-table td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--border); }
+    .res-table th { color: var(--acc); font-family: var(--mono); font-size: 0.74rem; text-transform: uppercase; }
+    .status-pill { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-family: var(--mono); font-size: 0.72rem; font-weight: 700; }
+    .status-ok { background: rgba(34,197,94,0.14); color: #86efac; }
+    .status-err { background: rgba(248,113,113,0.15); color: #fca5a5; }
+    .status-warn { background: rgba(245,158,11,0.15); color: #fde68a; }
+    .beta-compact-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .price-pill { font-family: var(--mono); font-size: 0.78rem; padding: 5px 11px; border-radius: 999px; background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.32); color: #7dd3fc; }
+    footer { padding: 28px 0 44px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.84rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
     footer a { color: var(--acc); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
   </style>
-  <link rel="stylesheet" href="/header.css?v=1" />
 </head>
 <body>
   <header class="lurval-nav-wrap">
@@ -72,78 +89,106 @@
 
   <main class="wrap">
     <section class="hero">
-      <span class="pill">● PUBLIC BETA GRATUITA · PROCESAMIENTO 100 % EN NAVEGADOR (RGPD)</span>
-      <h1>Detecta <span class="grad">sobrecargos ocultos</span> de tu transportista en 10 segundos.</h1>
+      <h1>Detecta <span class="grad">sobrecargos ocultos</span> de tu transportista al instante.</h1>
       <p class="lead">
-        Sube tu CSV de pedidos de WooCommerce y la factura CSV de SEUR, MRW, Correos Express o GLS. Cruzamos por número de seguimiento con aritmética exacta para que reclames cada euro cobrado de más. Tus CSV <b>no salen de tu navegador</b>.
+        Edita cualquiera de las celdas simuladas de WooCommerce o de la factura del transportista y comprueba en tiempo real cómo se recalcula cada sobrecargo.
       </p>
     </section>
 
-    <!-- REAL IN-BROWSER CSV AUDITOR -->
-    <section class="card">
+    <!-- INTERACTIVE EDITABLE SAMPLE CSV SANDBOX (NO FILE UPLOAD) -->
+    <section id="demo" class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
         <div>
-          <h2 style="margin:0;font-size:1.25rem;">🔍 Auditor CSV en directo</h2>
-          <small style="color:var(--muted);">Columnas esperadas: <code>tracking,order_id,expected_eur</code> (Woo) y <code>tracking,carrier,billed_eur,surcharge_reason</code> (Transportista)</small>
+          <h2 style="margin:0;font-size:1.18rem;">⚡ Simulador interactivo de cruce CSV (en vivo)</h2>
+          <small style="color:var(--muted);">Cambia importes, trackings o motivos en cualquiera de las dos tablas: los resultados de abajo se actualizan al escribir.</small>
         </div>
-        <button id="demoBtn" class="btn btn-primary" type="button">▶ Cargar factura de ejemplo</button>
+        <button id="resetDemoBtn" class="btn btn-ghost btn-sm" type="button">↺ Restaurar ejemplo</button>
       </div>
 
-      <div class="grid-2">
-        <div>
-          <label style="display:block;font-size:0.84rem;margin-bottom:6px;color:#cbd5e1;">1. CSV Pedidos WooCommerce</label>
-          <input id="wooFile" type="file" accept=".csv,text/csv" />
+      <div class="sim-grid">
+        <!-- Table 1: WooCommerce Orders CSV simulation -->
+        <div class="csv-panel">
+          <div class="csv-panel-head">
+            <span class="csv-panel-title">🛒 Pedidos WooCommerce</span>
+            <span class="csv-badge">pedidos_woo.csv</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="csv-table">
+              <thead>
+                <tr>
+                  <th style="width:36%;">Tracking</th>
+                  <th style="width:32%;">Pedido</th>
+                  <th style="width:32%;text-align:right;">Esperado (€)</th>
+                </tr>
+              </thead>
+              <tbody id="wooInputBody"></tbody>
+            </table>
+          </div>
         </div>
-        <div>
-          <label style="display:block;font-size:0.84rem;margin-bottom:6px;color:#cbd5e1;">2. CSV Factura Transportista</label>
-          <input id="carrierFile" type="file" accept=".csv,text/csv" />
+
+        <!-- Table 2: Carrier Invoice CSV simulation -->
+        <div class="csv-panel">
+          <div class="csv-panel-head">
+            <span class="csv-panel-title">🚚 Factura Transportista</span>
+            <span class="csv-badge">factura_transportista.csv</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="csv-table">
+              <thead>
+                <tr>
+                  <th style="width:24%;">Tracking</th>
+                  <th style="width:20%;">Agencia</th>
+                  <th style="width:22%;text-align:right;">Facturado (€)</th>
+                  <th style="width:34%;">Motivo / Recargo</th>
+                </tr>
+              </thead>
+              <tbody id="carrierInputBody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
-      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
-        <button id="auditBtn" class="btn btn-ghost" type="button">Cruzar CSVs subidos</button>
-        <button id="exportBtn" class="btn btn-ghost" type="button" hidden>⬇ Exportar informe de reclamación (.csv)</button>
-      </div>
+      <!-- Real-time Audit Results -->
+      <div class="kpi-grid" id="kpiGrid"></div>
 
-      <div id="resultsBox" hidden>
-        <div class="kpi-grid" id="kpiGrid"></div>
-        <div style="overflow-x:auto;">
-          <table>
-            <thead>
-              <tr><th>Tracking</th><th>Pedido</th><th>Transportista</th><th>Esperado</th><th>Facturado</th><th>Sobrecargo</th><th>Motivo</th></tr>
-            </thead>
-            <tbody id="rowsBody"></tbody>
-          </table>
-        </div>
+      <div style="overflow-x:auto;">
+        <table class="res-table">
+          <thead>
+            <tr>
+              <th>Tracking</th>
+              <th>Pedido</th>
+              <th>Transportista</th>
+              <th>Esperado</th>
+              <th>Facturado</th>
+              <th>Sobrecargo</th>
+              <th>Estado / Motivo</th>
+            </tr>
+          </thead>
+          <tbody id="rowsBody"></tbody>
+        </table>
       </div>
     </section>
 
-    <!-- LAUNCH COMMITMENT (1 EUR REFUNDABLE) -->
-    <section id="beta" class="card" style="border-color:rgba(56,189,248,0.45);">
+    <!-- CONCISE RESERVATION CARD -->
+    <section id="beta" class="card" style="border-color:rgba(56,189,248,0.42);">
       <div id="reservedBanner" hidden style="margin-bottom:16px;padding:14px 16px;border-radius:12px;background:rgba(34,197,94,0.14);border:1px solid rgba(34,197,94,0.45);color:#dcfce7;font-size:0.9rem;">
-        ✅ <b>¡Reserva de 1 € confirmada!</b> Si Woo Shipping Audit nace al acabar la cuenta atrás, ese euro se descontará automáticamente de tu primera cuota (pagarás <b>26,30 €</b> el 1.er mes). Si no nace, tu euro vuelve al 100 % a tu cuenta y te escribimos para avisarte &lt;3.
+        ✅ <b>¡Reserva de 1 € confirmada!</b> Te avisaremos por correo en cuanto finalice la ventana de validación.
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px;">
-        <span class="pill">💶 PLAN PRO AL LANZAR: <s>39 €/mes</s> → 27,30 €/mes (−30 % PARA SIEMPRE (FOUNDING BETA))</span>
-        <span id="sprintCountdown" style="font-family:var(--mono);font-size:0.84rem;font-weight:700;color:#7dd3fc;">⏳ Cargando cuenta atrás...</span>
+      <div class="beta-compact-top">
+        <span class="price-pill">Plan Pro al lanzar: <s>39 €/mes</s> → 27,30 €/mes</span>
+        <span id="sprintCountdown" style="font-family:var(--mono);font-size:0.84rem;font-weight:700;color:#7dd3fc;">✨ Public Beta abierta · Reserva de 1 €</span>
       </div>
-      <h2 style="margin:6px 0 8px;">Reserva tu plaza por 1 € reembolsable para que este proyecto nazca</h2>
-      <p style="color:var(--muted);font-size:0.92rem;margin:0 0 14px;line-height:1.58;">
-        La demo de arriba es <b>100 % gratis</b>. Para decidir si desplegamos la versión completa en producción (plantillas automáticas SEUR/MRW/GLS/Correos Express, histórico mensual y carta de reclamación en 1 clic), abrimos esta ventana de compromiso con <b>1,00 € retenido en Stripe</b>:
+      <h2 style="margin:4px 0 8px;font-size:1.3rem;">¿Quieres que Woo Shipping Audit nazca?</h2>
+      <p style="color:var(--muted);font-size:0.92rem;margin:0 0 16px;">
+        Reserva tu plaza con <b>1 € reembolsable en Stripe</b> para desbloquear la versión completa con subida real de CSVs, plantillas automáticas de SEUR/MRW/GLS/Correos Express e informes de reclamación en 1 clic. Consulta todas las condiciones y descuentos en <a href="/terminos" style="color:var(--acc);">Términos</a>.
       </p>
-      <ul style="color:#cbd5e1;font-size:0.88rem;margin:0 0 18px;padding-left:20px;line-height:1.6;">
-        <li><b>Si el proyecto nace:</b> recibes tu usuario al lanzar y <b>ese 1 € se descuenta de tu primera cuota</b> (pagarás <b>26,30 €</b> en vez de 27,30 €, con el −30 % Founding Beta <b>para siempre</b>).</li>
-        <li><b>Si al llegar a 0 no nace:</b> liberamos/devolvemos <b>el 100 % de tu euro automáticamente</b> a tu tarjeta (cero cargos futuros) y te mandamos un correo de <i>«oye, lo sentimos, te queremos &lt;3»</i>.</li>
-        <li><b>Árbol de invitación Lurval (acumulable):</b> comparte tu código y ahórrate un <b>−50 % extra</b> sobre cualquier descuento tantos meses como personas invites (y cada invitado se lleva <b>−10 % de por vida</b>).</li>
-        <li><b>Sin permanencia:</b> cancela en 1 clic cuando quieras.</li>
-      </ul>
       <div style="display:grid;gap:12px;max-width:680px;">
         <label style="display:flex;gap:10px;align-items:flex-start;font-size:0.83rem;color:#cbd5e1;cursor:pointer;">
           <input id="legalConsent" type="checkbox" style="width:auto;margin-top:3px;" />
-          <span>Acepto los <a href="/terminos" target="_blank" rel="noopener" style="color:var(--accent);">Términos de Reserva (1 € descontable y reembolsable al 100 %)</a> y la <a href="/privacidad" target="_blank" rel="noopener" style="color:var(--accent);">Política de Privacidad</a> de Lurval.</span>
+          <span>Acepto los <a href="/terminos" target="_blank" rel="noopener" style="color:var(--acc);">Términos</a> y la <a href="/privacidad" target="_blank" rel="noopener" style="color:var(--acc);">Política de Privacidad</a> de Lurval.</span>
         </label>
         <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-          <button id="reserveStripeBtn" class="btn btn-primary" type="button">Reservar lanzamiento por 1 € (reembolsable) →</button>
+          <button id="reserveStripeBtn" class="btn btn-primary" type="button">Reservar lanzamiento por 1 € →</button>
           <span id="formStatus" style="font-size:0.85rem;color:#86efac;"></span>
         </div>
       </div>
@@ -151,113 +196,161 @@
   </main>
 
   <footer class="wrap">
-    <span>© <span id="yr"></span> Woo Shipping Audit · <a href="/">www.lurval.com</a> · <a href="/aviso-legal">Aviso Legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/terminos">Términos</a> · <a href="/contacto">Contacto</a></span>
-    <span>Modo: <b>PUBLIC_BETA</b> (Demo 0 € · Reserva 1 € reembolsable · Zero-Storage CSV · Cero cookies de rastreo)</span>
+    <span>© <span id="yr"></span> Woo Shipping Audit · <a href="/">lurval.com</a> · <a href="/aviso-legal">Aviso Legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/terminos">Términos</a> · <a href="/contacto">Contacto</a></span>
+    <span>Demo interactiva en navegador</span>
   </footer>
+
   <script src="/sprints-config.js?v=4"></script>
-
   <script>
-    document.getElementById("yr").textContent = new Date().getFullYear();
+    document.getElementById("yr").textContent = String(new Date().getFullYear());
 
-    const DEMO_WOO = `tracking,order_id,expected_eur
-SEUR9001,WC-4101,4.85
-SEUR9002,WC-4102,4.85
-MRW7710,WC-4103,5.20
-GLS3304,WC-4104,4.50
-CORR8821,WC-4105,4.90`;
+    const INITIAL_WOO = [
+      { tracking: "SEUR9001", order_id: "WC-4101", expected_eur: "4.85" },
+      { tracking: "SEUR9002", order_id: "WC-4102", expected_eur: "4.85" },
+      { tracking: "MRW7710", order_id: "WC-4103", expected_eur: "5.20" },
+      { tracking: "CORR8821", order_id: "WC-4104", expected_eur: "4.90" },
+    ];
 
-    const DEMO_CARRIER = `tracking,carrier,billed_eur,surcharge_reason
-SEUR9001,SEUR,4.85,Tarifa base OK
-SEUR9002,SEUR,9.40,Peso volumétrico mal aplicado
-MRW7710,MRW,8.95,Recargo zona remota indebido
-GLS3304,GLS,4.50,Tarifa base OK
-CORR8821,Correos Express,7.60,Doble intento no solicitado`;
+    const INITIAL_CARRIER = [
+      { tracking: "SEUR9001", carrier: "SEUR", billed_eur: "4.85", reason: "Tarifa base OK" },
+      { tracking: "SEUR9002", carrier: "SEUR", billed_eur: "9.40", reason: "Peso volumétrico mal aplicado" },
+      { tracking: "MRW7710", carrier: "MRW", billed_eur: "8.95", reason: "Recargo zona remota indebido" },
+      { tracking: "CORR8821", carrier: "Correos Exp", billed_eur: "7.60", reason: "Doble intento no solicitado" },
+    ];
 
-    let lastDiffs = [];
+    let wooRows = INITIAL_WOO.map((r) => ({ ...r }));
+    let carrierRows = INITIAL_CARRIER.map((r) => ({ ...r }));
 
-    function parseCsv(text) {
-      const lines = text.trim().split(/\r?\n/).filter(Boolean);
-      if (lines.length < 2) return [];
-      const sep = lines[0].includes(";") ? ";" : ",";
-      const headers = lines[0].split(sep).map((h) => h.trim().toLowerCase());
-      return lines.slice(1).map((line) => {
-        const vals = line.split(sep).map((v) => v.trim());
-        const obj = {};
-        headers.forEach((h, i) => { obj[h] = vals[i] || ""; });
-        return obj;
-      });
+    function esc(s) {
+      return String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
 
     function toCents(val) {
       const n = Number(String(val || "0").replace(",", ".").replace(/[^0-9.-]/g, ""));
       return Number.isFinite(n) ? Math.round(n * 100) : 0;
     }
+
     function fmtEur(cents) {
       return (cents / 100).toFixed(2).replace(".", ",") + " €";
     }
 
-    function runAudit(wooText, carrierText) {
-      const wooRows = parseCsv(wooText);
-      const carrierRows = parseCsv(carrierText);
-      const wooMap = new Map(wooRows.map((r) => [r.tracking, r]));
+    function renderEditableTables() {
+      document.getElementById("wooInputBody").innerHTML = wooRows
+        .map(
+          (r, i) => `
+          <tr>
+            <td><input class="cell-input" data-src="woo" data-idx="${i}" data-field="tracking" value="${esc(r.tracking)}" aria-label="Tracking WooCommerce fila ${i + 1}" /></td>
+            <td><input class="cell-input" data-src="woo" data-idx="${i}" data-field="order_id" value="${esc(r.order_id)}" aria-label="Pedido fila ${i + 1}" /></td>
+            <td><input class="cell-input num" data-src="woo" data-idx="${i}" data-field="expected_eur" type="number" step="0.05" min="0" value="${esc(r.expected_eur)}" aria-label="Tarifa esperada fila ${i + 1}" /></td>
+          </tr>`
+        )
+        .join("");
 
-      let totalExpected = 0, totalBilled = 0, totalOvercharge = 0, overchargeCount = 0;
-      const results = carrierRows.map((c) => {
-        const w = wooMap.get(c.tracking);
-        const expC = w ? toCents(w.expected_eur) : 0;
-        const billC = toCents(c.billed_eur);
-        const diffC = billC - expC;
-        totalExpected += expC;
-        totalBilled += billC;
-        if (diffC > 0) { totalOvercharge += diffC; overchargeCount += 1; }
-        return {
-          tracking: c.tracking,
-          order_id: w ? w.order_id : "NO ENCONTRADO",
-          carrier: c.carrier || "-",
-          expC, billC, diffC,
-          reason: c.surcharge_reason || (diffC > 0 ? "Diferencia de tarifa" : "OK"),
-        };
+      document.getElementById("carrierInputBody").innerHTML = carrierRows
+        .map(
+          (r, i) => `
+          <tr>
+            <td><input class="cell-input" data-src="carrier" data-idx="${i}" data-field="tracking" value="${esc(r.tracking)}" aria-label="Tracking transportista fila ${i + 1}" /></td>
+            <td><input class="cell-input text-col" data-src="carrier" data-idx="${i}" data-field="carrier" value="${esc(r.carrier)}" aria-label="Agencia fila ${i + 1}" /></td>
+            <td><input class="cell-input num" data-src="carrier" data-idx="${i}" data-field="billed_eur" type="number" step="0.05" min="0" value="${esc(r.billed_eur)}" aria-label="Facturado fila ${i + 1}" /></td>
+            <td><input class="cell-input text-col" data-src="carrier" data-idx="${i}" data-field="reason" value="${esc(r.reason)}" aria-label="Motivo fila ${i + 1}" /></td>
+          </tr>`
+        )
+        .join("");
+
+      document.querySelectorAll(".cell-input").forEach((inp) => {
+        inp.addEventListener("input", (e) => {
+          const el = e.target;
+          const src = el.getAttribute("data-src");
+          const idx = Number(el.getAttribute("data-idx"));
+          const field = el.getAttribute("data-field");
+          if (src === "woo") wooRows[idx][field] = el.value;
+          else carrierRows[idx][field] = el.value;
+          recalculateAudit();
+        });
       });
-
-      lastDiffs = results.filter((r) => r.diffC > 0);
-      document.getElementById("resultsBox").hidden = false;
-      document.getElementById("exportBtn").hidden = lastDiffs.length === 0;
-      document.getElementById("kpiGrid").innerHTML = `
-        <div class="kpi"><small>Envíos cruzados</small><b>${results.length}</b></div>
-        <div class="kpi"><small>Esperado (Woo)</small><b>${fmtEur(totalExpected)}</b></div>
-        <div class="kpi"><small>Facturado transportista</small><b>${fmtEur(totalBilled)}</b></div>
-        <div class="kpi" style="border-color:rgba(248,113,113,0.45);"><small>Sobrecargo reclamable (${overchargeCount})</small><b style="color:#f87171;">+${fmtEur(totalOvercharge)}</b></div>
-      `;
-      document.getElementById("rowsBody").innerHTML = results.map((r) => `
-        <tr>
-          <td><code>${r.tracking}</code></td>
-          <td>${r.order_id}</td>
-          <td>${r.carrier}</td>
-          <td>${fmtEur(r.expC)}</td>
-          <td>${fmtEur(r.billC)}</td>
-          <td style="font-weight:700;color:${r.diffC > 0 ? "#f87171" : "#4ade80"};">${r.diffC > 0 ? "+" : ""}${fmtEur(r.diffC)}</td>
-          <td style="color:var(--muted);">${r.reason}</td>
-        </tr>
-      `).join("");
     }
 
-    document.getElementById("demoBtn").addEventListener("click", () => runAudit(DEMO_WOO, DEMO_CARRIER));
-    document.getElementById("auditBtn").addEventListener("click", async () => {
-      const wf = document.getElementById("wooFile").files[0];
-      const cf = document.getElementById("carrierFile").files[0];
-      if (!wf || !cf) { runAudit(DEMO_WOO, DEMO_CARRIER); return; }
-      runAudit(await wf.text(), await cf.text());
-    });
-    document.getElementById("exportBtn").addEventListener("click", () => {
-      const lines = ["tracking,order_id,carrier,expected_eur,billed_eur,overcharge_eur,reason"];
-      lastDiffs.forEach((r) => lines.push(`${r.tracking},${r.order_id},${r.carrier},${(r.expC/100).toFixed(2)},${(r.billC/100).toFixed(2)},${(r.diffC/100).toFixed(2)},"${r.reason}"`));
-      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "reclamacion-sobrecargos-lurval.csv";
-      a.click();
+    function recalculateAudit() {
+      const wooMap = new Map(
+        wooRows
+          .filter((r) => r.tracking.trim())
+          .map((r) => [r.tracking.trim().toUpperCase(), r])
+      );
+
+      let matchedCount = 0;
+      let totalExpected = 0;
+      let totalBilled = 0;
+      let totalOvercharge = 0;
+      let overchargeCount = 0;
+
+      const results = carrierRows
+        .filter((c) => c.tracking.trim())
+        .map((c) => {
+          const key = c.tracking.trim().toUpperCase();
+          const w = wooMap.get(key);
+          const expC = w ? toCents(w.expected_eur) : 0;
+          const billC = toCents(c.billed_eur);
+          const diffC = billC - expC;
+          if (w) matchedCount += 1;
+          totalExpected += expC;
+          totalBilled += billC;
+          if (diffC > 0) {
+            totalOvercharge += diffC;
+            overchargeCount += 1;
+          }
+          return {
+            tracking: c.tracking.trim(),
+            matched: Boolean(w),
+            order_id: w ? w.order_id : "Sin pedido Woo",
+            carrier: c.carrier || "-",
+            expC,
+            billC,
+            diffC,
+            reason: c.reason || (diffC > 0 ? "Diferencia de tarifa" : "OK"),
+          };
+        });
+
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi"><small>Envíos cruzados</small><b>${matchedCount} / ${results.length}</b></div>
+        <div class="kpi"><small>Esperado (Woo)</small><b>${fmtEur(totalExpected)}</b></div>
+        <div class="kpi"><small>Facturado transportista</small><b>${fmtEur(totalBilled)}</b></div>
+        <div class="kpi" style="border-color:${totalOvercharge > 0 ? "rgba(248,113,113,0.5)" : "rgba(34,197,94,0.45)"};">
+          <small>Sobrecargo detectado (${overchargeCount})</small>
+          <b style="color:${totalOvercharge > 0 ? "#f87171" : "#4ade80"};">${totalOvercharge > 0 ? "+" : ""}${fmtEur(totalOvercharge)}</b>
+        </div>
+      `;
+
+      document.getElementById("rowsBody").innerHTML = results
+        .map((r) => {
+          const pill = !r.matched
+            ? `<span class="status-pill status-warn">No encontrado</span>`
+            : r.diffC > 0
+            ? `<span class="status-pill status-err">Sobrecargo</span>`
+            : `<span class="status-pill status-ok">Correcto</span>`;
+          return `
+          <tr>
+            <td><code>${esc(r.tracking)}</code></td>
+            <td>${esc(r.order_id)}</td>
+            <td>${esc(r.carrier)}</td>
+            <td>${fmtEur(r.expC)}</td>
+            <td>${fmtEur(r.billC)}</td>
+            <td style="font-weight:700;color:${r.diffC > 0 ? "#f87171" : "#4ade80"};">${r.diffC > 0 ? "+" : ""}${fmtEur(r.diffC)}</td>
+            <td>${pill} <span style="color:var(--muted);margin-left:6px;">${esc(r.reason)}</span></td>
+          </tr>`;
+        })
+        .join("");
+    }
+
+    document.getElementById("resetDemoBtn").addEventListener("click", () => {
+      wooRows = INITIAL_WOO.map((r) => ({ ...r }));
+      carrierRows = INITIAL_CARRIER.map((r) => ({ ...r }));
+      renderEditableTables();
+      recalculateAudit();
     });
 
+    renderEditableTables();
+    recalculateAudit();
 
     (function initSprintReserve(projectKey, productTitle) {
       const sp = (window.LURVAL_SPRINTS || {})[projectKey];
@@ -276,27 +369,22 @@ CORR8821,Correos Express,7.60,Doble intento no solicitado`;
           return { text: "✨ Public Beta abierta · Reserva de 1 €", closed: false, cls: "" };
         }
         if (sp.status === "LAUNCHED") {
-          return { text: "🚀 ¡Este proyecto nace oficialmente y pasa a LIVE!", closed: false, cls: "launched" };
+          return { text: "🚀 ¡Este proyecto nace y pasa a LIVE!", closed: false, cls: "launched" };
         }
         if (sp.status === "CANCELLED") {
-          return { text: "💤 Este proyecto no se lanzó — Reservas de 1 € devueltas al 100 %", closed: true, cls: "expired" };
+          return { text: "💤 No se lanzó — Reservas devueltas al 100 %", closed: true, cls: "expired" };
         }
         const diffMs = new Date(sp.deadlineIso).getTime() - Date.now();
         if (diffMs <= 0) {
-          return { text: "⏰ Cuenta atrás en 0 — Evaluando lanzamiento (si no nace, tu 1 € vuelve al 100 %)", closed: true, cls: "expired" };
+          return { text: "⏰ Cuenta atrás en 0 — Evaluando lanzamiento", closed: true, cls: "expired" };
         }
         const totalMins = Math.floor(diffMs / 60000);
         const days = Math.floor(totalMins / 1440);
         const hours = Math.floor((totalMins % 1440) / 60);
         const mins = totalMins % 60;
-        let t = "";
-        if (days > 0) {
-          t = `${days} ${days === 1 ? "día" : "días"} y ${hours} ${hours === 1 ? "hora" : "horas"}`;
-        } else if (hours > 0) {
-          t = `${hours} ${hours === 1 ? "hora" : "horas"} y ${mins} min`;
-        } else {
-          t = `${Math.max(1, mins)} min`;
-        }
+        const t = days > 0
+          ? `${days} ${days === 1 ? "día" : "días"} y ${hours} ${hours === 1 ? "hora" : "horas"}`
+          : (hours > 0 ? `${hours} ${hours === 1 ? "hora" : "horas"} y ${mins} min` : `${Math.max(1, mins)} min`);
         return { text: `⏳ Quedan ${t} para saber si ${productTitle} nace`, closed: false, cls: "" };
       }
 
@@ -315,8 +403,8 @@ CORR8821,Correos Express,7.60,Doble intento no solicitado`;
           } else {
             btnEl.disabled = false;
             btnEl.textContent = (sp && sp.paymentLinkUrl)
-              ? "Reservar lanzamiento por 1 € (reembolsable) →"
-              : "Reservar lanzamiento por 1 € (activando pasarela Stripe...)";
+              ? "Reservar lanzamiento por 1 € →"
+              : "Reservar lanzamiento por 1 € (activando pasarela...)";
           }
         }
       }
@@ -327,16 +415,16 @@ CORR8821,Correos Express,7.60,Doble intento no solicitado`;
           if (st.closed) return;
           if (chkEl && !chkEl.checked) {
             statusEl.style.color = "#fca5a5";
-            statusEl.innerHTML = "⚠️ Marca la casilla de aceptación de términos y privacidad antes de continuar.";
+            statusEl.textContent = "⚠️ Marca la casilla de aceptación de términos y privacidad antes de continuar.";
             return;
           }
           if (sp && sp.paymentLinkUrl) {
             statusEl.style.color = "#86efac";
-            statusEl.innerHTML = "🔒 Abriendo pasarela segura de Stripe (retención reembolsable de 1,00 €)...";
+            statusEl.textContent = "🔒 Abriendo pasarela segura de Stripe...";
             window.location.href = sp.paymentLinkUrl;
           } else {
             statusEl.style.color = "#fde68a";
-            statusEl.innerHTML = '⏳ Pasarela Stripe en activación final. Si quieres entrar ya en esta ventana, escríbenos desde <a href="/contacto" style="color:#7dd3fc;">lurval.com/contacto</a>.';
+            statusEl.innerHTML = '⏳ Pasarela en activación. Escríbenos desde <a href="/contacto" style="color:#7dd3fc;">lurval.com/contacto</a>.';
           }
         });
       }
@@ -344,8 +432,6 @@ CORR8821,Correos Express,7.60,Doble intento no solicitado`;
       renderState();
       setInterval(renderState, 30000);
     })("woo-audit", "Woo Shipping Audit");
-
-    runAudit(DEMO_WOO, DEMO_CARRIER);
   </script>
 </body>
 </html>

@@ -9,26 +9,32 @@ const I18N = {
     nav_privacy: "Privacidad",
     nav_terms: "Términos",
     nav_contact: "Contacto",
-    home_pill: "Lurval · Democratizamos el software · Public Beta → LIVE",
     home_title: 'Democratizamos el software.<br /><span class="gradient-text">Tú decides qué proyectos nacen.</span>',
     home_lead:
-      "Publicamos ideas reales con demo interactiva gratuita y reserva reembolsable de 1 €. La comunidad decide qué software se desarrolla: si nace, te llevas −30 % PARA SIEMPRE (y X − 1 € el primer mes); si no sale, tu euro vuelve al 100 %.",
+      "Prueba gratis nuestras demos interactivas y apoya con 1 € reembolsable las ideas que quieres ver hechas realidad.",
     home_cta_beta: "Ver proyectos en Public Beta →",
     home_cta_linkedin: "Conectar en LinkedIn ↗",
+    how_1_title: "Prueba gratis · Reserva 1 €",
+    how_1_desc:
+      "Entra en cualquier demo y pruébala sin registro. Si quieres que nazca, reservas con 1 €: si sale, ese euro se descuenta de tu primer mes y mantienes −30 % de por vida; si no sale, vuelve al 100 %.",
+    how_2_title: "−50 % acumulable por cada invitado",
+    how_2_desc:
+      "Todas las apps incluyen tu código de invitación. Por cada amigo que se suscriba con él ahorras un 50 % extra (acumulable sobre tu −30 % u otros descuentos) durante un mes.",
+    how_3_title: "−10 % de por vida para tus invitados",
+    how_3_desc:
+      "Quien entre con tu código consigue un −10 % para siempre (también acumulable) y su propio código para seguir haciendo crecer el árbol.",
+    how_terms_link: "Ver detalle técnico y condiciones en Términos →",
     live_eyebrow: "PRODUCCIÓN · CLIENTES REALES",
     live_title: "Productos en LIVE",
-    live_sub: "Aquí aparecen únicamente los productos que ya operan en producción con clientes activos y valoraciones verificadas.",
+    live_sub: "Aquí aparecen únicamente los productos que ya operan en producción con clientes activos.",
     live_empty_title: "Primeros lanzamientos a LIVE en camino",
     live_empty_desc:
-      "Publicamos cada proyecto con demo interactiva y una ventana de validación con reserva reembolsable de 1 €. Cuando un proyecto recibe suficiente impulso nace y pasa a LIVE (descontando ese 1 € de tu primera cuota). Si llega a 0 sin nacer, el euro vuelve al 100 % a tu cuenta.",
+      "Todavía estamos preparando los primeros lanzamientos. Mientras tanto, explora las demos interactivas en Public Beta.",
     live_empty_cta: "Ver Public Betas ↓",
-    beta_eyebrow: "SUITE COMERCIAL · DEMOS EN VIVO",
+    beta_eyebrow: "DEMOS EN VIVO",
     beta_title: "Proyectos en Public Beta",
-    beta_sub:
-      "Entra a probar la demo interactiva gratis. Si te convence y quieres que el proyecto nazca, dentro podrás reservarlo por 1 € reembolsable (descontable X − 1 € al lanzar o devuelto al 100 % si no sale).",
+    beta_sub: "Entra y prueba cada demo interactiva directamente en tu navegador.",
     cta_demo: "Probar Demo →",
-    sprint_note_html:
-      'Reserva 1 € dentro de la demo · <b>−30 % PARA SIEMPRE</b> si nace (1.er mes X − 1 €) + <b>−50 % acumulable/mes</b> por cada amigo que invites. <a href="/terminos" data-spa-link="/terminos">Términos</a>',
     net_eyebrow: "NETWORKING",
     net_title: "¿Charlamos sobre producto o tecnología?",
     net_sub: "Si te interesa alguno de los productos, quieres proponer una idea o hacer networking, nos vemos en LinkedIn o escríbenos desde el formulario de contacto.",
@@ -100,26 +106,32 @@ const I18N = {
     nav_privacy: "Privacy",
     nav_terms: "Terms",
     nav_contact: "Contact",
-    home_pill: "Lurval · Democratizamos el software · Public Beta → LIVE",
     home_title: 'Democratizing software.<br /><span class="gradient-text">You decide what gets built.</span>',
     home_lead:
-      "We publish real interactive demos with a €1 refundable reservation. People decide which software gets built: if it ships, you lock in −30% FOREVER (plus X − €1 first month); if not, 100% returns automatically.",
+      "Try our interactive demos for free and back the ideas you want to see built with a refundable €1.",
     home_cta_beta: "Explore Public Beta projects →",
     home_cta_linkedin: "Connect on LinkedIn ↗",
+    how_1_title: "Try free · Reserve €1",
+    how_1_desc:
+      "Test any interactive demo with zero sign-up. Back it with €1: if it ships, that €1 comes off your first month and you lock in −30% forever; if not, 100% returns automatically.",
+    how_2_title: "−50% stacked per invited friend",
+    how_2_desc:
+      "Every Lurval app includes your personal invite code. Each paying friend unlocks 1 month at an extra −50% stacked on top of any discount you already have.",
+    how_3_title: "−10% forever for your invitees",
+    how_3_desc:
+      "Anyone joining with your code locks in an extra −10% lifetime discount (stackable too) and gets their own code to keep growing the tree.",
+    how_terms_link: "Read full technical details in Terms →",
     live_eyebrow: "PRODUCTION · REAL CUSTOMERS",
     live_title: "LIVE Products",
-    live_sub: "Only products actively serving paying customers with verified user feedback appear here.",
+    live_sub: "Only products actively serving paying customers appear here.",
     live_empty_title: "First LIVE launches coming soon",
     live_empty_desc:
-      "Each project launches with a live interactive demo and a refundable €1 validation window. If Lurval greenlights the launch, that €1 is deducted from your first month (X − €1). If the countdown hits 0 without launching, 100% is returned to your card.",
+      "Our first production launches are on the way. Meanwhile, explore our interactive Public Beta demos below.",
     live_empty_cta: "Explore Public Betas ↓",
-    beta_eyebrow: "COMMERCIAL SUITE · LIVE DEMOS",
+    beta_eyebrow: "LIVE DEMOS",
     beta_title: "Public Beta Projects",
-    beta_sub:
-      "Jump into the live interactive demo for free. If you want the product to launch, you can reserve your spot inside for €1 refundable (deducted X − €1 on launch or 100% returned).",
+    beta_sub: "Jump in and try each interactive demo right in your browser.",
     cta_demo: "Try Demo →",
-    sprint_note_html:
-      '€1 refundable inside demo · <b>−30% FOREVER</b> if launched (1st mo X − €1) + <b>stackable −50%/mo</b> per invited friend. <a href="/terminos" data-spa-link="/terminos">Terms</a>',
     net_eyebrow: "NETWORKING",
     net_title: "Want to talk product or engineering?",
     net_sub: "Interested in one of our products, have an idea to share, or want to network? Let's connect on LinkedIn or drop us a message via the contact page.",
@@ -261,22 +273,19 @@ function renderHomeView(dict) {
   const cardsHtml = betaProducts
     .map((p) => {
       const sp = sprints[p.id];
-      const info = formatSprintState(sp, currentLang);
+      const hasActiveCountdown = Boolean(sp && (sp.deadlineIso || sp.status === "LAUNCHED" || sp.status === "CANCELLED"));
+      const info = hasActiveCountdown ? formatSprintState(sp, currentLang) : null;
       const demoPath = "/" + p.liveUrl.replace(/^https?:\/\/www\.lurval\.com\//i, "").replace(/\/+$/, "") + "/";
       return `
       <article class="proj-card beta-card-link" onclick="if(!event.target.closest('a,button')){window.location.href='${demoPath}';}">
         <div>
-          <div class="proj-top">
-            <span class="mono-badge">${p.domain}</span>
-            <span class="state-badge ${p.statusClass}">${p.status[currentLang]}</span>
-          </div>
           <h3>${p.title[currentLang]}</h3>
           <p>${p.summary[currentLang]}</p>
-          <div class="sprint-box" data-sprint-project="${p.id}">
-            <div class="sprint-countdown ${info.cls}">${info.label}</div>
-            <p class="sprint-note">${dict.sprint_note_html}</p>
-          </div>
-          <div class="chips">${p.tags.map((t) => `<span>${t}</span>`).join("")}</div>
+          ${
+            info
+              ? `<div class="sprint-mini" data-sprint-project="${p.id}"><div class="sprint-countdown ${info.cls}">${info.label}</div></div>`
+              : ""
+          }
         </div>
         <div class="proj-actions-row">
           <a class="btn-primary btn-sm" style="width:100%;justify-content:center;" href="${demoPath}">${dict.cta_demo}</a>
@@ -287,12 +296,32 @@ function renderHomeView(dict) {
 
   return `
     <section class="container hero-suite">
-      <div class="status-pill"><span class="pulse-dot"></span><span>${dict.home_pill}</span></div>
       <h1 class="hero-title">${dict.home_title}</h1>
-      <p class="hero-lead" style="max-width:68ch;">${dict.home_lead}</p>
+      <p class="hero-lead" style="max-width:62ch;">${dict.home_lead}</p>
       <div class="hero-cta">
         <button class="btn-primary" type="button" onclick="scrollSectionClean('beta')">${dict.home_cta_beta}</button>
         <a class="btn-ghost" href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer">${dict.home_cta_linkedin}</a>
+      </div>
+
+      <div class="pillars-grid hero-how-grid">
+        <div class="pillar-card">
+          <div class="pillar-icon">🚀</div>
+          <h3>${dict.how_1_title}</h3>
+          <p>${dict.how_1_desc}</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon">⚡</div>
+          <h3>${dict.how_2_title}</h3>
+          <p>${dict.how_2_desc}</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon">🌱</div>
+          <h3>${dict.how_3_title}</h3>
+          <p>${dict.how_3_desc}</p>
+        </div>
+      </div>
+      <div class="hero-terms-row">
+        <a href="/terminos" data-spa-link="/terminos">${dict.how_terms_link}</a>
       </div>
     </section>
 
@@ -326,45 +355,12 @@ function renderHomeView(dict) {
         reservedOk
           ? `<div class="reserved-banner">${
               currentLang === "en"
-                ? "✅ <b>€1 reservation confirmed!</b> If the project launches, €1 is deducted from your first month (X − €1). If not, 100% returns automatically."
-                : "✅ <b>¡Reserva de 1 € confirmada!</b> Si el proyecto nace, ese euro se descontará automáticamente de tu primera cuota (X − 1 €). Si al llegar a 0 no sale adelante, te devolvemos el 100 % y te avisamos por correo <3."
+                ? "✅ <b>€1 reservation confirmed!</b> See full launch and refund conditions in <a href=\"/terminos\" data-spa-link=\"/terminos\" style=\"color:#86efac;\">Terms</a>."
+                : "✅ <b>¡Reserva de 1 € confirmada!</b> Gracias por apoyar este proyecto. Te avisaremos por correo en cuanto termine la ventana de validación."
             }</div>`
           : ""
       }
       <div class="projects-grid">${cardsHtml}</div>
-    </section>
-
-
-    <section class="container section">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">${currentLang === "en" ? "UNIFIED LURVAL RULES · EVERY APP" : "REGLAS UNIFICADAS EN TODO LURVAL"}</span>
-          <h2>${currentLang === "en" ? "Lifetime early-bird & viral invite rewards" : "Descuentos de por vida y árbol de invitación"}</h2>
-        </div>
-      </div>
-      <div class="pillars-grid">
-        <div class="pillar-card">
-          <div class="pillar-icon">🚀</div>
-          <h3>${currentLang === "en" ? "−30% FOREVER for early backers" : "−30 % PARA SIEMPRE por apoyar primero"}</h3>
-          <p>${currentLang === "en"
-            ? "Reserve any Public Beta for €1 refundable. If the app ships, that €1 comes off your first month (X − €1) and your −30% Founding discount lasts forever."
-            : "Reserva cualquier Public Beta por 1 € reembolsable. Si la app nace, descontamos ese euro del primer mes (X − 1 €) y mantienes tu −30 % de por vida."}</p>
-        </div>
-        <div class="pillar-card">
-          <div class="pillar-icon">⚡</div>
-          <h3>${currentLang === "en" ? "−50% stacked for every friend you invite" : "−50 % acumulable tantos meses como invites"}</h3>
-          <p>${currentLang === "en"
-            ? "Every Lurval app includes your personal invite code. Each paying friend unlocks 1 month at an extra −50% stacked on top of any other discount you already have."
-            : "Todas las apps de Lurval incluyen tu código de invitación. Por cada persona que se suscriba con él ahorras un 50 % extra (acumulable sobre tu −30 % u otros descuentos) durante un mes."}</p>
-        </div>
-        <div class="pillar-card">
-          <div class="pillar-icon">🌱</div>
-          <h3>${currentLang === "en" ? "−10% FOREVER for everyone you invite" : "−10 % DE POR VIDA para tus invitados"}</h3>
-          <p>${currentLang === "en"
-            ? "Anyone joining with your invite code locks in an extra −10% lifetime discount (stackable too!) and gets their own code to keep growing the tree."
-            : "Quien entre usando tu código consigue un −10 % de por vida (también acumulable sobre cualquier otro descuento) y su propio código para seguir haciendo crecer el árbol."}</p>
-        </div>
-      </div>
     </section>
 
     <section class="container section">
@@ -632,7 +628,7 @@ function renderPrivacyView() {
         </ul>
         <h2>2. Qué datos recopilamos y para qué</h2>
         <ul>
-          <li><strong>Demos gratuitas:</strong> Cero registro obligatorio y cero cookies publicitarias. En <code>lurval.com/envios</code> los archivos CSV se procesan 100 % en memoria de tu navegador (<em>Zero-Storage</em>). En <code>lurval.com/nutri</code> la beta usa datos ficticios en navegador (no introduzcas datos reales de salud en la demo).</li>
+          <li><strong>Demos gratuitas:</strong> Cero registro obligatorio y cero cookies publicitarias. Las demos interactivas (<code>/envios</code>, <code>/nutri</code>, <code>/obra-entregada</code> y futuras Public Betas) funcionan 100 % en memoria de tu navegador con datos de ejemplo editables (no subas archivos reales ni datos reales de salud en las demos).</li>
           <li><strong>Reservas reembolsables de 1,00 €:</strong> Al reservar mediante Stripe tratamos tu nombre, email e identificador de reserva de Stripe únicamente para gestionar la retención de 1,00 €, notificarte si el proyecto nace aplicando el descuento <code>X − 1 €</code> o liberar/devolver al 100 % tu euro si el proyecto no se lanza.</li>
           <li><strong>Formulario de contacto:</strong> Tratamos los datos que envíes en <a href="/contacto" data-spa-link="/contacto">/contacto</a> solo para responder a tu consulta.</li>
         </ul>

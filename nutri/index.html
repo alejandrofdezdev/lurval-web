@@ -187,7 +187,6 @@
 
   <main class="wrap">
     <section class="hero">
-      <span class="pill">● PUBLIC BETA · DEMO INTERACTIVA A PANTALLA PARTIDA</span>
       <h1>Tú gestionas desde la <span class="grad">Web</span>. Tu paciente entra en el <span class="grad">Móvil</span>.</h1>
       <p class="lead">
         Prueba todo en tiempo real aquí mismo: añade una receta con sus macros a la izquierda y mira cómo aparece al instante en el móvil del paciente a la derecha; marca comidas, registra un <em>cheat meal</em> y simula conectar <b>Garmin</b>, <b>Hevy</b> o <b>Google Fit</b>.
@@ -314,10 +313,9 @@
     <section class="card">
       <div class="grid-2" style="align-items:center;">
         <div>
-          <span class="pill">💶 TARIFA POR PACIENTE ACTIVO</span>
-          <h2 style="margin:12px 0 8px;">0 € si no tienes pacientes activos.</h2>
+          <h2 style="margin:0 0 8px;">0 € si no tienes pacientes activos.</h2>
           <p style="color:var(--muted);font-size:0.9rem;margin:0 0 16px;">
-            Alta gratuita en la web. Una sola factura mensual agrupada en Stripe. Al registrarte en <b>Public Beta</b> aseguras un <b>30 % de descuento</b> automático <b>para siempre</b> al lanzar a LIVE.
+            Alta gratuita en la web y una sola factura mensual agrupada según tus pacientes activos.
           </p>
           <label for="clientsRange" style="display:flex;justify-content:space-between;font-size:0.9rem;margin-bottom:8px;">
             <span>Pacientes activos:</span>
@@ -326,40 +324,33 @@
           <input id="clientsRange" type="range" min="0" max="50" value="10" />
         </div>
         <div style="text-align:center;background:rgba(7,11,20,0.72);border:1px solid var(--border);border-radius:14px;padding:22px;">
-          <div style="color:var(--muted);font-size:0.82rem;margin-bottom:6px;">Cuota mensual estimada (antes de IVA)</div>
+          <div style="color:var(--muted);font-size:0.82rem;margin-bottom:6px;">Cuota mensual estimada (con −30 % Founding Beta)</div>
           <div><span id="basePrice" class="strike">26,50 €</span><span id="betaPrice" class="price-big grad">18,55 €</span><span style="color:var(--muted);">/mes</span></div>
-          <div style="margin-top:8px;font-size:0.82rem;color:#86efac;">Descuento Founding Beta (-30 %) · Código <span class="code-box">LURVAL30</span></div>
-          <div style="margin-top:6px;font-size:0.75rem;color:var(--muted);">0 pac: 0 € · 1–3: 9 € · 4–15: +2,50 €/pac · 16+: +1,90 €/pac</div>
+          <div style="margin-top:8px;font-size:0.75rem;color:var(--muted);">0 pac: 0 € · 1–3: 9 € · 4–15: +2,50 €/pac · 16+: +1,90 €/pac</div>
         </div>
       </div>
     </section>
 
-    <!-- LAUNCH COMMITMENT (1 EUR REFUNDABLE) -->
+    <!-- CONCISE LAUNCH RESERVATION -->
     <section id="beta" class="card" style="border-color:rgba(34,197,94,0.45);">
       <div id="reservedBanner" hidden style="margin-bottom:16px;padding:14px 16px;border-radius:12px;background:rgba(34,197,94,0.14);border:1px solid rgba(34,197,94,0.45);color:#dcfce7;font-size:0.9rem;">
-        ✅ <b>¡Reserva de 1 € confirmada!</b> Si Nutri Platform nace al terminar la cuenta atrás, recibirás tu acceso y <b>ese euro se descontará automáticamente de tu primera cuota (X − 1 €)</b>. Si no nace, tu euro vuelve al 100 % a tu cuenta y te escribimos para avisarte &lt;3.
+        ✅ <b>¡Reserva de 1 € confirmada!</b> Te avisaremos por correo en cuanto finalice la ventana de validación.
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px;">
-        <span class="pill">🚀 VENTANA DE LANZAMIENTO · 1 € REEMBOLSABLE + −30 % PARA SIEMPRE (FOUNDING BETA)</span>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <span class="pill">Tarifa por paciente activo · 0 € sin clientes</span>
         <span id="sprintCountdown" style="font-family:var(--mono);font-size:0.84rem;font-weight:700;color:#7dd3fc;">⏳ Cargando cuenta atrás...</span>
       </div>
-      <h2 style="margin:6px 0 8px;">Reserva tu acceso por 1 € reembolsable para que Nutri Platform nazca</h2>
-      <p style="color:var(--muted);font-size:0.9rem;margin:0 0 14px;line-height:1.58;">
-        La demo interactiva de arriba es <b>100 % gratis</b>. Para decidir si activamos producción completa con todas las garantías RGPD (Art. 9 datos de salud + DPA B2B + app paciente), abrimos esta ventana de compromiso con <b>1,00 € retenido en Stripe</b>:
+      <h2 style="margin:4px 0 8px;font-size:1.3rem;">¿Quieres que Nutri Platform nazca?</h2>
+      <p style="color:var(--muted);font-size:0.92rem;margin:0 0 16px;">
+        Reserva tu plaza con <b>1 € reembolsable en Stripe</b> para acceder al lanzamiento con app móvil para pacientes y garantías RGPD de salud. Consulta las condiciones en <a href="/terminos" style="color:var(--acc);">Términos</a>.
       </p>
-      <ul style="color:#cbd5e1;font-size:0.88rem;margin:0 0 18px;padding-left:20px;line-height:1.6;">
-        <li><b>Si el proyecto nace:</b> recibes tu usuario al lanzar y <b>ese 1 € se descuenta íntegramente de tu primera cuota (X − 1 €)</b>, acumulable al −30 % Founding Beta <b>para siempre</b>.</li>
-        <li><b>Si al llegar a 0 no nace:</b> liberamos/devolvemos <b>el 100 % de tu euro automáticamente</b> a tu tarjeta (cero cargos futuros) y te mandamos un correo de <i>«oye, lo sentimos, te queremos &lt;3»</i>.</li>
-        <li><b>Árbol de invitación Lurval (acumulable):</b> comparte tu código y ahórrate un <b>−50 % extra</b> sobre cualquier descuento tantos meses como personas invites (y cada invitado se lleva <b>−10 % de por vida</b>).</li>
-        <li><b>Sin permanencia:</b> cancela en 1 clic cuando quieras.</li>
-      </ul>
       <div style="display:grid;gap:12px;max-width:680px;">
         <label style="display:flex;gap:10px;align-items:flex-start;font-size:0.83rem;color:#cbd5e1;cursor:pointer;">
           <input id="legalConsent" type="checkbox" style="width:auto;margin-top:3px;" />
-          <span>Acepto los <a href="/terminos" target="_blank" rel="noopener" style="color:var(--accent);">Términos de Reserva (1 € descontable y reembolsable al 100 %)</a> y la <a href="/privacidad" target="_blank" rel="noopener" style="color:var(--accent);">Política de Privacidad</a> de Lurval.</span>
+          <span>Acepto los <a href="/terminos" target="_blank" rel="noopener" style="color:var(--acc);">Términos</a> y la <a href="/privacidad" target="_blank" rel="noopener" style="color:var(--acc);">Política de Privacidad</a> de Lurval.</span>
         </label>
         <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-          <button id="reserveStripeBtn" class="btn btn-primary" type="button">Reservar lanzamiento por 1 € (reembolsable) →</button>
+          <button id="reserveStripeBtn" class="btn btn-primary" type="button">Reservar lanzamiento por 1 € →</button>
           <span id="formStatus" style="font-size:0.84rem;color:#86efac;"></span>
         </div>
       </div>

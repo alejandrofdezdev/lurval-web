@@ -12,12 +12,12 @@ window.LURVAL_PROJECTS = [
   },
   "liveUrl": "https://www.lurval.com/obra-entregada/",
   "title": {
-    "es": "ObraEntregada — dossier final de reforma — Entrega cada reforma con garantías, fotos y manuales en un solo enlace.",
-    "en": "ObraEntregada — dossier final de reforma — Entrega cada reforma con garantías, fotos y manuales en un solo enlace."
+    "es": "ObraEntregada — Dossier final de reforma",
+    "en": "ObraEntregada — Final Renovation Dossier"
   },
   "summary": {
-    "es": "Un espacio por obra para reunir fotos, facturas, garantías, manuales y certificados, con una lista de elementos pendientes. Genera un enlace privado y un dossier de entrega ordenado, sin sustituir el software de gestión de obra.",
-    "en": "Un espacio por obra para reunir fotos, facturas, garantías, manuales y certificados, con una lista de elementos pendientes. Genera un enlace privado y un dossier de entrega ordenado, sin sustituir el software de gestión de obra."
+    "es": "Reúne fotos, facturas, garantías, manuales y certificados de cada reforma y entrégalos al cliente en un enlace privado ordenado.",
+    "en": "Gather photos, invoices, warranties, manuals, and certificates for each renovation and share them in one clean private client link."
   },
   "problem": {
     "es": "Al terminar una reforma, fotos, garantías, manuales y certificados suelen quedar dispersos entre WhatsApp, correo y carpetas. Preparar el dossier para el cliente consume horas y aumenta el riesgo de olvidar documentos importantes.",
@@ -127,12 +127,12 @@ window.LURVAL_PROJECTS = [
     status: { es: "PUBLIC BETA", en: "PUBLIC BETA" },
     liveUrl: "https://www.lurval.com/nutri/",
     title: {
-      es: "Nutri Platform — SaaS B2B2C de Nutrición y Fitness",
-      en: "Nutri Platform — B2B2C Nutrition & Fitness SaaS",
+      es: "Nutri Platform — Nutrición y Fitness",
+      en: "Nutri Platform — Nutrition & Fitness",
     },
     summary: {
-      es: "Plataforma multi-tenant para nutricionistas con alta gratuita, cobro por asiento activo y app móvil minimalista para pacientes con enlaces únicos y seguimiento real de dieta + entrenamientos.",
-      en: "Multi-tenant platform for nutritionists with free onboarding, active-seat billing, and a minimalist patient mobile app featuring one-time access links, meal tracking, and workout sync.",
+      es: "Panel web para nutricionistas y app móvil minimalista para pacientes con sincronización en vivo de recetas, macros y entrenamientos.",
+      en: "Web console for nutritionists paired with a minimalist patient mobile app syncing recipes, macros, and workouts in real time.",
     },
     problem: {
       es: "Los nutricionistas pagan cuotas fijas altas desde el día 1 y persiguen a sus pacientes por WhatsApp/PDFs, mientras las apps genéricas de calorías abruman al paciente.",
@@ -286,12 +286,12 @@ window.LURVAL_PROJECTS = [
     status: { es: "PUBLIC BETA", en: "PUBLIC BETA" },
     liveUrl: "https://www.lurval.com/envios/",
     title: {
-      es: "Woo Shipping Audit — Auditoría Determinista de Transportistas",
-      en: "Woo Shipping Audit — Deterministic Carrier Invoice Auditor",
+      es: "Woo Shipping Audit — Auditoría de Envíos",
+      en: "Woo Shipping Audit — Carrier Invoice Auditor",
     },
     summary: {
-      es: "Herramienta B2B para tiendas WooCommerce que cruza pedidos con facturas de transportistas (SEUR, MRW, Correos Express, GLS) para detectar sobrecargos y pesos volumétricos indebidos.",
-      en: "B2B tool for WooCommerce merchants reconciling order exports against carrier invoices (SEUR, MRW, Correos Express, GLS) to catch overcharges and volumetric weight errors.",
+      es: "Cruza tus pedidos de WooCommerce con las facturas de SEUR, MRW, Correos Express o GLS para detectar sobrecargos y pesos volumétricos indebidos.",
+      en: "Reconcile WooCommerce orders against SEUR, MRW, Correos Express, or GLS invoices to catch overcharges and volumetric weight errors.",
     },
     problem: {
       es: "Las tiendas online pierden cientos de euros al mes por recargos volumétricos o zonas mal facturadas por el transportista porque cruzar CSVs a mano en Excel lleva horas.",

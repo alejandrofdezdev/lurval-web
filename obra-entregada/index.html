@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ObraEntregada — dossier final de reforma by Lurval — Public Beta Interactiva</title>
-  <meta name="description" content="Entrega cada reforma con garantías, fotos y manuales en un solo enlace." />
+  <title>ObraEntregada — Demo Interactiva | Lurval</title>
+  <meta name="description" content="Entrega cada reforma con garantías, fotos y manuales en un solo enlace privado." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
@@ -13,58 +13,168 @@
   <style>
     @view-transition { navigation: auto; }
     :root {
-      --bg: #050816; --card: rgba(15,23,42,0.78); --border: rgba(148,163,184,0.2);
+      --bg: #050816; --card: rgba(15,23,42,0.82); --border: rgba(148,163,184,0.2);
       --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --accent2: #22c55e;
-      --mono: 'JetBrains Mono', monospace;
+      --mono: "JetBrains Mono", monospace;
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0; font-family: 'Inter', system-ui, sans-serif; color: var(--text);
+      margin: 0; font-family: "Inter", system-ui, sans-serif; color: var(--text);
       background: radial-gradient(circle at 12% 10%, rgba(56,189,248,0.14), transparent 38%),
                   radial-gradient(circle at 88% 18%, rgba(99,102,241,0.14), transparent 42%), var(--bg);
-      min-height: 100vh; line-height: 1.55;
+      min-height: 100vh; line-height: 1.55; overflow-x: hidden;
     }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
-    header {
-      position: sticky; top: 0; z-index: 40; backdrop-filter: blur(14px);
-      background: rgba(5,8,22,0.82); border-bottom: 1px solid var(--border);
-    }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 14px; }
-    .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
-      font-family: var(--mono); font-size: 0.74rem; font-weight: 600;
-      background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35); color: #7dd3fc;
-    }
-    .hero { padding: 48px 0 26px; }
-    .hero h1 { margin: 14px 0 12px; font-size: clamp(1.9rem, 3.8vw, 2.9rem); line-height: 1.12; letter-spacing: -0.02em; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+    .hero { padding: 48px 0 26px; text-align: center; max-width: 840px; margin: 0 auto; }
+    .hero h1 { margin: 0 0 12px; font-size: clamp(1.9rem, 3.6vw, 2.85rem); line-height: 1.12; letter-spacing: -0.02em; }
     .grad { background: linear-gradient(135deg, #38bdf8, #818cf8, #22c55e); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .lead { color: #cbd5e1; max-width: 70ch; font-size: 1.02rem; margin: 0 0 20px; }
+    .lead { color: var(--muted); max-width: 64ch; font-size: 1rem; margin: 0 auto; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 18px;
       padding: 24px; margin-bottom: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
     }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 11px 18px; border-radius: 11px; font-weight: 700; font-size: 0.92rem;
-      border: 0; cursor: pointer; text-decoration: none; transition: transform 0.15s ease, opacity 0.15s ease;
+      padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.88rem;
+      border: 0; cursor: pointer; text-decoration: none; transition: transform 0.15s ease, opacity 0.15s ease; font-family: inherit;
     }
     .btn:hover { transform: translateY(-1px); opacity: 0.95; }
-    .btn-primary { background: linear-gradient(135deg, #22c55e, #0ea5e9); color: #04131c; }
+    .btn-primary { background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; }
     .btn-ghost { background: rgba(15,23,42,0.85); color: var(--text); border: 1px solid var(--border); }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-    input, select, textarea {
-      width: 100%; background: rgba(2,6,23,0.8); color: var(--text);
-      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-family: inherit;
+    .btn-sm { padding: 7px 12px; font-size: 0.8rem; }
+
+    /* Defensive SVG guard so no icon can ever blow up */
+    #demo svg { width: 18px; height: 18px; max-width: 100%; flex-shrink: 0; }
+    #demo img { max-width: 100%; height: auto; }
+
+    /* Scoped ObraEntregada Interactive Workspace */
+    .oe-app-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+      padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 18px;
     }
+    .oe-project-heading { display: flex; align-items: center; gap: 12px; }
+    .oe-project-icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.32);
+      display: inline-flex; align-items: center; justify-content: center; color: #7dd3fc; flex-shrink: 0;
+    }
+    .oe-project-kicker { font-family: var(--mono); font-size: 0.72rem; color: #7dd3fc; letter-spacing: 0.05em; }
+    .oe-project-heading h2 { margin: 2px 0; font-size: 1.18rem; }
+    .oe-project-meta { font-size: 0.82rem; color: var(--muted); }
+    .oe-app-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .oe-status {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px;
+      background: rgba(34,197,94,0.14); border: 1px solid rgba(34,197,94,0.35); color: #86efac; font-size: 0.78rem; font-weight: 600;
+    }
+    .oe-status i { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; display: inline-block; }
+
+    .oe-timeline-wrap {
+      background: rgba(7,11,20,0.65); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 16px; margin-bottom: 18px;
+    }
+    .oe-section-label {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      font-family: var(--mono); font-size: 0.72rem; color: var(--accent); margin-bottom: 10px; letter-spacing: 0.05em;
+    }
+    .oe-timeline { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 720px) { .oe-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .oe-stage {
+      display: flex; align-items: center; gap: 9px; padding: 10px 11px; border-radius: 11px;
+      background: rgba(15,23,42,0.85); border: 1px solid var(--border); color: var(--text);
+      cursor: pointer; text-align: left; font-family: inherit; transition: all 0.15s;
+    }
+    .oe-stage:hover { border-color: rgba(56,189,248,0.5); }
+    .oe-stage.is-active { background: rgba(56,189,248,0.16); border-color: #38bdf8; }
+    .oe-stage-icon {
+      width: 28px; height: 28px; border-radius: 8px; background: rgba(56,189,248,0.12);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0;
+    }
+    .oe-stage-copy b { display: block; font-size: 0.82rem; }
+    .oe-stage-copy small { display: block; font-size: 0.72rem; color: var(--muted); }
+    .oe-stage-detail {
+      margin-top: 12px; padding: 10px 12px; border-radius: 10px;
+      background: rgba(15,23,42,0.75); border: 1px solid rgba(56,189,248,0.25);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 0.85rem; color: #cbd5e1;
+    }
+    .oe-stage-date { font-family: var(--mono); font-size: 0.74rem; color: #7dd3fc; }
+
+    .oe-workspace { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.9fr); gap: 18px; align-items: start; }
+    @media (max-width: 900px) { .oe-workspace { grid-template-columns: 1fr; } }
+
+    .oe-main-panel, .oe-side-card {
+      background: rgba(7,11,20,0.68); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+    }
+    .oe-panel-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .oe-panel-head h3 { margin: 2px 0 0; font-size: 1.02rem; }
+    .oe-doc-list { display: grid; gap: 8px; }
+    .oe-doc-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 11px 12px; border-radius: 11px; background: rgba(15,23,42,0.82); border: 1px solid var(--border);
+    }
+    .oe-doc-item.is-done { border-color: rgba(34,197,94,0.38); }
+    .oe-doc-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .oe-doc-badge {
+      width: 32px; height: 32px; border-radius: 9px; background: rgba(56,189,248,0.12);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.95rem; flex-shrink: 0;
+    }
+    .oe-doc-title { font-weight: 600; font-size: 0.88rem; }
+    .oe-doc-meta { font-size: 0.75rem; color: var(--muted); font-family: var(--mono); }
+    .oe-toggle-btn {
+      padding: 6px 11px; border-radius: 8px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+      border: 1px solid var(--border); font-family: inherit; white-space: nowrap;
+    }
+    .oe-toggle-btn.done { background: rgba(34,197,94,0.16); border-color: rgba(34,197,94,0.45); color: #86efac; }
+    .oe-toggle-btn.pending { background: rgba(245,158,11,0.14); border-color: rgba(245,158,11,0.4); color: #fde68a; }
+
+    .oe-progress-row { display: flex; align-items: center; gap: 14px; margin: 12px 0; }
+    .oe-ring {
+      width: 68px; height: 68px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: conic-gradient(#22c55e var(--pct, 71%), rgba(148,163,184,0.18) 0);
+    }
+    .oe-ring-inner {
+      width: 54px; height: 54px; border-radius: 50%; background: #0a101f;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .oe-ring-inner strong { font-family: var(--mono); font-size: 0.95rem; line-height: 1; }
+    .oe-progress-track { height: 7px; border-radius: 999px; background: rgba(148,163,184,0.16); overflow: hidden; margin-bottom: 14px; }
+    .oe-progress-track > span { display: block; height: 100%; background: linear-gradient(90deg, #38bdf8, #22c55e); border-radius: 999px; transition: width 0.25s ease; }
+
+    .oe-share-toast {
+      margin-top: 10px; padding: 9px 11px; border-radius: 9px;
+      background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.35);
+      color: #bbf7d0; font-family: var(--mono); font-size: 0.76rem; word-break: break-all;
+    }
+
+    /* Client Preview Modal */
+    .oe-modal-backdrop {
+      position: fixed; inset: 0; z-index: 90; background: rgba(2,6,23,0.78); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center; padding: 18px;
+    }
+    .oe-modal-backdrop[hidden] { display: none; }
+    .oe-modal {
+      width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+      background: #0d1424; border: 1px solid rgba(56,189,248,0.4); border-radius: 18px; padding: 24px;
+    }
+    .oe-modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .oe-modal-close {
+      width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border);
+      background: rgba(15,23,42,0.85); color: var(--text); cursor: pointer; font-size: 1rem;
+    }
+    .oe-client-file {
+      display: flex; justify-content: space-between; align-items: center; padding: 9px 11px;
+      border-radius: 10px; background: rgba(15,23,42,0.8); border: 1px solid var(--border); margin-bottom: 7px; font-size: 0.85rem;
+    }
+
+    .beta-compact-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .price-pill { font-family: var(--mono); font-size: 0.78rem; padding: 5px 11px; border-radius: 999px; background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.32); color: #7dd3fc; }
     footer {
       padding: 28px 0 42px; color: var(--muted); font-size: 0.82rem;
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
-      border-top: 1px solid var(--border); margin-top: 30px;
+      border-top: 1px solid var(--border); margin-top: 24px;
     }
     footer a { color: var(--accent); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
-    
   </style>
 </head>
 <body>
@@ -90,70 +200,30 @@
 
   <main class="wrap">
     <section class="hero">
-      <span class="pill">✨ PUBLIC BETA INTERACTIVA · Pequeñas empresas de reformas e instaladores en España que entregan obras residenciales.</span>
-      <h1>ObraEntregada — dossier final de reforma<br /><span class="grad">Entrega cada reforma con garantías, fotos y manuales en un solo enlace.</span></h1>
-      <p class="lead">Un espacio por obra para reunir fotos, facturas, garantías, manuales y certificados, con una lista de elementos pendientes. Genera un enlace privado y un dossier de entrega ordenado, sin sustituir el software de gestión de obra.</p>
-      <div class="grid-2" style="margin-top:16px;">
-        <div class="card" style="margin:0;padding:16px 18px;">
-          <div style="font-family:var(--mono);font-size:0.74rem;color:#fca5a5;margin-bottom:6px;">EL PROBLEMA</div>
-          <div style="font-size:0.9rem;color:#cbd5e1;">Al terminar una reforma, fotos, garantías, manuales y certificados suelen quedar dispersos entre WhatsApp, correo y carpetas. Preparar el dossier para el cliente consume horas y aumenta el riesgo de olvidar documentos importantes.</div>
-        </div>
-        <div class="card" style="margin:0;padding:16px 18px;">
-          <div style="font-family:var(--mono);font-size:0.74rem;color:#86efac;margin-bottom:6px;">DEMO EN DIRECTO (100 % EN NAVEGADOR)</div>
-          <div style="font-size:0.9rem;color:#cbd5e1;">Prueba la herramienta interactiva aquí abajo gratis, sin registro y con cero cookies de rastreo.</div>
-        </div>
-      </div>
+      <h1>ObraEntregada · <span class="grad">Tu reforma lista en un solo enlace.</span></h1>
+      <p class="lead">
+        Explora el dossier interactivo de una obra real: recorre sus fases, marca garantías o manuales como listos y previsualiza lo que recibe tu cliente.
+      </p>
     </section>
 
-    <!-- INTERACTIVE VISUAL DEMO -->
+    <!-- INTERACTIVE VISUAL DEMO (100% STYLED & FUNCTIONAL, ZERO FILE UPLOADS) -->
     <section id="demo" class="card" style="border-color:rgba(56,189,248,0.38);">
-      <div id="oe-demo">
-  <section class="oe-shell" aria-label="Demo interactiva de ObraEntregada">
-    <header class="oe-header">
-      <a class="oe-brand" href="#demo" aria-label="ObraEntregada">
-        <span class="oe-brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5 10 17l9-10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2.8a9.2 9.2 0 1 0 9.2 9.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        </span>
-        <span>Obra<span class="oe-brand-light">Entregada</span></span>
-        <span class="oe-beta">BETA</span>
-      </a>
-      <div class="oe-header-right">
-        <span class="oe-live"><i></i> DEMO INTERACTIVA</span>
-        <span class="oe-header-divider"></span>
-        <span class="oe-avatar">MG</span>
-        <span class="oe-user">Marcos García<small>Reformas García</small></span>
-      </div>
-    </header>
-
-    <div class="oe-intro">
-      <div>
-        <div class="oe-eyebrow"><span></span> ENTREGA DE OBRA · EN TIEMPO REAL</div>
-        <h1>Una reforma terminada.<br><span>Todo listo para entregar.</span></h1>
-        <p>Explora el dossier de una obra realista. Completa documentos, recorre sus etapas y descubre qué recibirá tu cliente.</p>
-      </div>
-      <div class="oe-intro-note">
-        <span class="oe-note-icon">✦</span>
-        <span><strong>Sin instalar nada.</strong><br>Prueba todo aquí mismo.</span>
-      </div>
-    </div>
-
-    <div class="oe-app">
       <div class="oe-app-top">
         <div class="oe-project-heading">
           <div class="oe-project-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M3.5 20.5h17M5.5 20.5V9l6.5-5 6.5 5v11.5M9 20.5v-6h6v6M8.5 10.5h.01M15.5 10.5h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3.5 20.5h17M5.5 20.5V9l6.5-5 6.5 5v11.5M9 20.5v-6h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
           <div>
-            <div class="oe-project-kicker">DOSSIER DE ENTREGA <span class="oe-dot-sep">·</span> OE-0248</div>
+            <div class="oe-project-kicker">DOSSIER DE ENTREGA · OE-0248</div>
             <h2>Reforma integral · Calle Atocha 38</h2>
-            <div class="oe-project-meta"><span class="oe-location">⌖</span> Madrid, España <span class="oe-meta-sep">/</span> Cliente: Lucía Fernández</div>
+            <div class="oe-project-meta">Madrid, España · Cliente: Lucía Fernández · Reformas García</div>
           </div>
         </div>
         <div class="oe-app-actions">
           <span class="oe-status"><i></i> Obra finalizada</span>
-          <button class="oe-share-btn" id="oe-share" type="button">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span id="oe-share-label">Generar enlace privado</span>
+          <button class="btn btn-primary btn-sm" id="oeShareBtn" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="oeShareLabel">Generar enlace privado</span>
           </button>
         </div>
       </div>
@@ -161,149 +231,83 @@
       <div class="oe-timeline-wrap">
         <div class="oe-section-label">
           <span>RECORRIDO DE LA OBRA</span>
-          <span class="oe-timeline-hint">Selecciona una etapa para explorarla <b>↗</b></span>
+          <span style="color:var(--muted);">Pulsa una etapa para ver qué se documentó</span>
         </div>
-        <div class="oe-timeline" role="tablist" aria-label="Etapas de la obra">
-          <button class="oe-stage" type="button" role="tab" aria-selected="false" data-stage="0">
-            <span class="oe-stage-icon">⌂</span><span class="oe-stage-copy"><b>Inicio</b><small>12 feb</small></span>
-          </button>
-          <span class="oe-stage-line"></span>
-          <button class="oe-stage" type="button" role="tab" aria-selected="false" data-stage="1">
-            <span class="oe-stage-icon">▤</span><span class="oe-stage-copy"><b>Demolición</b><small>19 feb</small></span>
-          </button>
-          <span class="oe-stage-line"></span>
-          <button class="oe-stage" type="button" role="tab" aria-selected="false" data-stage="2">
-            <span class="oe-stage-icon">⌁</span><span class="oe-stage-copy"><b>Instalaciones</b><small>4 mar</small></span>
-          </button>
-          <span class="oe-stage-line"></span>
-          <button class="oe-stage" type="button" role="tab" aria-selected="false" data-stage="3">
-            <span class="oe-stage-icon">✳</span><span class="oe-stage-copy"><b>Acabados</b><small>21 mar</small></span>
-          </button>
-          <span class="oe-stage-line"></span>
-          <button class="oe-stage is-active" type="button" role="tab" aria-selected="true" data-stage="4">
-            <span class="oe-stage-icon">✓</span><span class="oe-stage-copy"><b>Entrega</b><small>Hoy</small></span>
-          </button>
+        <div class="oe-timeline" id="oeTimeline" role="tablist" aria-label="Etapas de la obra">
+          <button class="oe-stage" type="button" data-stage="0"><span class="oe-stage-icon">🏠</span><span class="oe-stage-copy"><b>Inicio</b><small>12 feb</small></span></button>
+          <button class="oe-stage" type="button" data-stage="1"><span class="oe-stage-icon">🧱</span><span class="oe-stage-copy"><b>Demolición</b><small>19 feb</small></span></button>
+          <button class="oe-stage" type="button" data-stage="2"><span class="oe-stage-icon">⚡</span><span class="oe-stage-copy"><b>Instalaciones</b><small>4 mar</small></span></button>
+          <button class="oe-stage" type="button" data-stage="3"><span class="oe-stage-icon">🎨</span><span class="oe-stage-copy"><b>Acabados</b><small>21 mar</small></span></button>
+          <button class="oe-stage is-active" type="button" data-stage="4"><span class="oe-stage-icon">✓</span><span class="oe-stage-copy"><b>Entrega</b><small>Hoy</small></span></button>
         </div>
-        <div class="oe-stage-detail" id="oe-stage-detail">
-          <span class="oe-stage-detail-icon">✦</span>
-          <span><strong>La obra está terminada.</strong> Revisa que cada garantía, manual y certificado esté en su sitio antes de compartir el dossier.</span>
-          <span class="oe-stage-date">ETAPA 05 / 05</span>
-        </div>
+        <div class="oe-stage-detail" id="oeStageDetail"></div>
       </div>
 
       <div class="oe-workspace">
-        <main class="oe-main-panel">
-          <div class="oe-panel-heading">
+        <div class="oe-main-panel">
+          <div class="oe-panel-head">
             <div>
-              <div class="oe-section-label">ARCHIVO DE LA OBRA</div>
-              <h3>Documentación de entrega <span class="oe-doc-count" id="oe-doc-count">7 elementos</span></h3>
+              <div class="oe-section-label" style="margin-bottom:2px;">DOCUMENTACIÓN DE ENTREGA</div>
+              <h3>Archivo de obra (<span id="oeDocCount">0</span> elementos)</h3>
             </div>
-            <button class="oe-add-btn" id="oe-add-sample" type="button"><span>＋</span> Añadir muestra</button>
+            <button class="btn btn-ghost btn-sm" id="oeAddSampleBtn" type="button">＋ Añadir documento de muestra</button>
           </div>
-          <div class="oe-file-notice">
-            <span class="oe-notice-spark">✦</span>
-            <span><strong>Un solo lugar para todo.</strong> Añade un archivo de muestra o sube uno desde tu dispositivo.</span>
-            <button id="oe-upload" type="button" class="oe-upload-link">Subir archivo <span>↗</span></button>
-            <input id="oe-file-input" type="file" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" multiple hidden>
-          </div>
-          <div class="oe-doc-list" id="oe-doc-list" aria-live="polite"></div>
-          <div class="oe-list-foot">
-            <span><span class="oe-lock">▣</span> Solo las personas con el enlace podrán verlo</span>
-            <span id="oe-list-foot-count">5 de 7 listos</span>
-          </div>
-        </main>
+          <div class="oe-doc-list" id="oeDocList"></div>
+        </div>
 
-        <aside class="oe-side-panel">
-          <div class="oe-completion-card">
-            <div class="oe-side-title">
-              <div><div class="oe-section-label">ESTADO DEL DOSSIER</div><h3>Vas por buen camino</h3></div>
-              <span class="oe-sparkle">✦</span>
+        <aside class="oe-side-card">
+          <div class="oe-section-label" style="margin-bottom:4px;">ESTADO DEL DOSSIER</div>
+          <h3 style="margin:0 0 8px;font-size:1.02rem;" id="oeSideHeadline">Casi listo para entregar</h3>
+          <div class="oe-progress-row">
+            <div class="oe-ring" id="oeRing"><div class="oe-ring-inner"><strong id="oePctNum">0%</strong></div></div>
+            <div>
+              <b id="oeSummaryCount" style="display:block;font-size:0.95rem;">0 de 0 listos</b>
+              <span style="font-size:0.82rem;color:var(--muted);">Pulsa cualquier elemento a la izquierda para completar el dossier.</span>
             </div>
-            <div class="oe-progress-row">
-              <div class="oe-progress-ring" id="oe-progress-ring">
-                <div><strong id="oe-progress-number">71%</strong><small>completo</small></div>
-              </div>
-              <div class="oe-progress-copy">
-                <strong id="oe-progress-summary">5 de 7 elementos</strong>
-                <span>Un par de cosas más y el dossier estará listo para compartir.</span>
-              </div>
-            </div>
-            <div class="oe-progress-track"><span id="oe-progress-bar"></span></div>
-            <div class="oe-checklist">
-              <div class="oe-check-item is-done"><span class="oe-checkmark">✓</span><span>Fotos del antes y después</span><b>Listo</b></div>
-              <div class="oe-check-item is-done"><span class="oe-checkmark">✓</span><span>Facturas de la reforma</span><b>Listo</b></div>
-              <div class="oe-check-item is-pending"><span class="oe-checkmark">·</span><span>Garantía de instalaciones</span><b>Pendiente</b></div>
-            </div>
-            <button class="oe-preview-btn" id="oe-preview" type="button">
-              <span>Ver dossier del cliente</span>
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            <div class="oe-private-note"><span>◉</span> Vista previa privada · sin publicar</div>
           </div>
-
-          <div class="oe-tip-card">
-            <span class="oe-tip-icon">✦</span>
-            <div><b>El detalle que da confianza</b><p>Un dossier ordenado hace que el último recuerdo de la obra sea tan bueno como el primero.</p></div>
-          </div>
+          <div class="oe-progress-track"><span id="oeProgressBar" style="width:0%;"></span></div>
+          <button class="btn btn-primary" id="oePreviewBtn" type="button" style="width:100%;">
+            Ver dossier como cliente →
+          </button>
+          <div id="oeShareToast" class="oe-share-toast" hidden></div>
         </aside>
       </div>
-
-      <footer class="oe-app-footer">
-        <span><span class="oe-footer-check">✓</span> Guardado automáticamente</span>
-        <span>Tu equipo y tu cliente, siempre en la misma página.</span>
-        <span class="oe-footer-brand">OBRA<span>ENTREGADA</span></span>
-      </footer>
-    </div>
-
-    <div class="oe-bottom-note"><span>✦</span> Esto es una demo: tus cambios se quedan en este navegador.</div>
-
-    <div class="oe-preview-overlay" id="oe-preview-overlay" hidden>
-      <div class="oe-preview-modal" role="dialog" aria-modal="true" aria-labelledby="oe-preview-title">
-        <div class="oe-preview-top">
-          <div class="oe-preview-brand"><span class="oe-brand-mark">✓</span> Obra<span>Entregada</span></div>
-          <button class="oe-close-preview" id="oe-close-preview" type="button" aria-label="Cerrar vista previa">×</button>
-        </div>
-        <div class="oe-client-kicker"><span></span> DOSSIER DE ENTREGA</div>
-        <h2 id="oe-preview-title">Tu nuevo hogar,<br><span>listo para disfrutar.</span></h2>
-        <p class="oe-client-intro">Hola, Lucía. Aquí tienes toda la documentación de tu reforma, reunida en un solo lugar.</p>
-        <div class="oe-client-project"><div class="oe-client-house">⌂</div><div><b>Reforma integral</b><span>Calle Atocha 38 · Madrid</span></div><span class="oe-client-done">✓ Finalizada</span></div>
-        <div class="oe-client-progress"><span>Tu dossier <b id="oe-client-percent">71%</b></span><div class="oe-progress-track"><span id="oe-client-bar"></span></div></div>
-        <div class="oe-client-files-heading"><b>Documentos de tu vivienda</b><span id="oe-client-file-count">5 documentos</span></div>
-        <div class="oe-client-files" id="oe-client-files"></div>
-        <div class="oe-client-footer"><span>Preparado con cuidado por</span><b>Reformas García</b></div>
-        <div class="oe-preview-private"><span>▣</span> Enlace privado · solo tú puedes acceder</div>
-      </div>
-    </div>
-  </section>
-</div>
     </section>
 
-    <!-- LAUNCH COMMITMENT (1 EUR REFUNDABLE) -->
+    <!-- CLIENT PREVIEW MODAL -->
+    <div class="oe-modal-backdrop" id="oePreviewOverlay" hidden>
+      <div class="oe-modal" role="dialog" aria-modal="true" aria-labelledby="oePreviewTitle">
+        <div class="oe-modal-head">
+          <span style="font-family:var(--mono);font-size:0.74rem;color:#7dd3fc;">VISTA PREVIA DEL CLIENTE</span>
+          <button class="oe-modal-close" id="oeClosePreview" type="button" aria-label="Cerrar">×</button>
+        </div>
+        <h2 id="oePreviewTitle" style="margin:0 0 6px;">Tu reforma en Calle Atocha 38</h2>
+        <p style="margin:0 0 14px;color:var(--muted);font-size:0.9rem;">Hola Lucía, aquí tienes toda la documentación verificada de tu vivienda preparada por Reformas García.</p>
+        <div style="margin-bottom:12px;font-size:0.84rem;color:#86efac;" id="oeClientSummary"></div>
+        <div id="oeClientFiles"></div>
+      </div>
+    </div>
+
+    <!-- CONCISE RESERVATION CARD -->
     <section id="beta" class="card" style="border-color:rgba(34,197,94,0.45);">
       <div id="reservedBanner" hidden style="margin-bottom:16px;padding:14px 16px;border-radius:12px;background:rgba(34,197,94,0.14);border:1px solid rgba(34,197,94,0.45);color:#dcfce7;font-size:0.9rem;">
-        ✅ <b>¡Reserva de 1 € confirmada!</b> Si ObraEntregada — dossier final de reforma nace al terminar la ventana de validación, recibirás tu acceso y <b>ese euro se descontará automáticamente de tu primera cuota (19,30 €)</b>. Si no nace, tu euro vuelve al 100 % a tu cuenta y te escribimos para avisarte &lt;3.
+        ✅ <b>¡Reserva de 1 € confirmada!</b> Te avisaremos por correo en cuanto finalice la ventana de validación.
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px;">
-        <span class="pill">💶 PLAN AL LANZAR: <s>29,00 €/mes</s> → 20,30 €/mes (−30 % PARA SIEMPRE (FOUNDING BETA))</span>
+      <div class="beta-compact-top">
+        <span class="price-pill">Plan al lanzar: <s>29,00 €/mes</s> → 20,30 €/mes</span>
         <span id="sprintCountdown" style="font-family:var(--mono);font-size:0.84rem;font-weight:700;color:#7dd3fc;">✨ Public Beta abierta · Reserva de 1 €</span>
       </div>
-      <h2 style="margin:6px 0 8px;">Reserva tu plaza por 1 € reembolsable para que ObraEntregada — dossier final de reforma nazca</h2>
-      <p style="color:var(--muted);font-size:0.91rem;margin:0 0 14px;">
-        La demo de arriba es <b>100 % gratis</b>. Para decidir si construimos y desplegamos la versión completa en producción, abrimos esta reserva de compromiso con <b>1,00 € retenido en Stripe</b>:
+      <h2 style="margin:4px 0 8px;font-size:1.3rem;">¿Quieres que ObraEntregada nazca?</h2>
+      <p style="color:var(--muted);font-size:0.92rem;margin:0 0 16px;">
+        Reserva tu plaza con <b>1 € reembolsable en Stripe</b> para que despleguemos la versión completa con subida real de fotos, PDFs, enlaces privados por cliente y exportación de dossier. Consulta las condiciones en <a href="/terminos" style="color:var(--accent);">Términos</a>.
       </p>
-      <ul style="color:#cbd5e1;font-size:0.88rem;margin:0 0 18px;padding-left:20px;line-height:1.6;">
-        <li><b>Si el proyecto nace:</b> recibes tu usuario al lanzar y <b>ese 1 € se descuenta de tu primera cuota</b> (pagarás <b>19,30 €</b> el 1.er mes en lugar de 20,30 €).</li>
-        <li><b>Si al llegar la cuenta atrás a 0 no nace:</b> liberamos/devolvemos <b>el 100 % de tu euro automáticamente</b> a tu tarjeta (cero cargos futuros) y te mandamos un correo de <i>«oye, lo sentimos, te queremos &lt;3»</i>.</li>
-        <li><b>Árbol de invitación Lurval (acumulable):</b> comparte tu código y ahórrate un <b>−50 % extra</b> sobre cualquier descuento tantos meses como personas invites (y cada invitado se lleva <b>−10 % de por vida</b>).</li>
-        <li><b>Sin permanencia:</b> cancela en 1 clic cuando quieras.</li>
-      </ul>
       <div style="display:grid;gap:12px;max-width:680px;">
         <label style="display:flex;gap:10px;align-items:flex-start;font-size:0.83rem;color:#cbd5e1;cursor:pointer;">
           <input id="legalConsent" type="checkbox" style="width:auto;margin-top:3px;" />
-          <span>Acepto los <a href="/terminos" target="_blank" rel="noopener" style="color:var(--accent);">Términos de Reserva (1 € descontable y reembolsable al 100 %)</a> y la <a href="/privacidad" target="_blank" rel="noopener" style="color:var(--accent);">Política de Privacidad</a> de Lurval.</span>
+          <span>Acepto los <a href="/terminos" target="_blank" rel="noopener" style="color:var(--accent);">Términos</a> y la <a href="/privacidad" target="_blank" rel="noopener" style="color:var(--accent);">Política de Privacidad</a> de Lurval.</span>
         </label>
         <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-          <button id="reserveStripeBtn" class="btn btn-primary" type="button">Reservar lanzamiento por 1 € (reembolsable) →</button>
+          <button id="reserveStripeBtn" class="btn btn-primary" type="button">Reservar lanzamiento por 1 € →</button>
           <span id="formStatus" style="font-size:0.85rem;color:#86efac;"></span>
         </div>
       </div>
@@ -311,13 +315,130 @@
   </main>
 
   <footer class="wrap">
-    <span>© <span id="yr"></span> ObraEntregada — dossier final de reforma · <a href="/">www.lurval.com</a> · <a href="/aviso-legal">Aviso Legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/terminos">Términos y Reembolsos</a></span>
-    <span>Modo: <b>PUBLIC_BETA</b> (Demo 0 € · Reserva 1 € reembolsable · Cero cookies de rastreo)</span>
+    <span>© <span id="yr"></span> ObraEntregada · <a href="/">lurval.com</a> · <a href="/aviso-legal">Aviso Legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/terminos">Términos</a> · <a href="/contacto">Contacto</a></span>
+    <span>Demo interactiva en navegador</span>
   </footer>
 
   <script src="/sprints-config.js?v=4"></script>
   <script>
     document.getElementById("yr").textContent = String(new Date().getFullYear());
+
+    const STAGES = [
+      { code: "ETAPA 01 / 05", text: "Levantamiento de planos, acta de inicio y fotografías del estado previo de la vivienda." },
+      { code: "ETAPA 02 / 05", text: "Demolición de tabiquería y gestión de residuos con justificante de punto limpio." },
+      { code: "ETAPA 03 / 05", text: "Fotografías de rozas, fontanería y cuadro eléctrico antes de cerrar paredes (oro para futuras averías)." },
+      { code: "ETAPA 04 / 05", text: "Referencias de pintura, tarima, azulejos y electrodomésticos instalados." },
+      { code: "ETAPA 05 / 05", text: "Obra terminada: revisa garantías, manuales y certificados antes de enviar el enlace privado al cliente." },
+    ];
+
+    const DOCS = [
+      { id: 1, icon: "📸", title: "Fotos antes y después + plano de instalaciones", meta: "Álbum · 24 fotos · 18 MB", done: true },
+      { id: 2, icon: "🧾", title: "Facturas finales de reforma y desglose de partidas", meta: "PDF · 4 documentos", done: true },
+      { id: 3, icon: "⚡", title: "Boletín eléctrico (CIE) sellado por Industria", meta: "Certificado oficial · PDF", done: true },
+      { id: 4, icon: "🔥", title: "Garantía caldera + manual de aerotermia (5 años)", meta: "Garantía · PDF", done: true },
+      { id: 5, icon: "🎨", title: "Ficha de referencias (pintura RAL, tarima y grifería)", meta: "Guía mantenimiento · PDF", done: false },
+      { id: 6, icon: "💧", title: "Certificado de estanqueidad y prueba de presión", meta: "Instalaciones · PDF", done: false },
+    ];
+
+    const EXTRA_SAMPLES = [
+      { icon: "🪟", title: "Garantía carpintería PVC y vidrios Climalit", meta: "Garantía 10 años · PDF" },
+      { icon: "❄️", title: "Manual aire acondicionado por conductos", meta: "Manual usuario · PDF" },
+      { icon: "🔑", title: "Acta de entrega de llaves firmada", meta: "Documento firmado · PDF" },
+    ];
+    let sampleCursor = 0;
+    let activeStage = 4;
+
+    function renderStage() {
+      document.querySelectorAll(".oe-stage").forEach((btn) => {
+        btn.classList.toggle("is-active", Number(btn.getAttribute("data-stage")) === activeStage);
+      });
+      const st = STAGES[activeStage];
+      document.getElementById("oeStageDetail").innerHTML = `
+        <span>${st.text}</span>
+        <span class="oe-stage-date">${st.code}</span>
+      `;
+    }
+
+    function renderDocs() {
+      const doneCount = DOCS.filter((d) => d.done).length;
+      const pct = Math.round((doneCount / DOCS.length) * 100);
+
+      document.getElementById("oeDocCount").textContent = String(DOCS.length);
+      document.getElementById("oeSummaryCount").textContent = `${doneCount} de ${DOCS.length} listos`;
+      document.getElementById("oePctNum").textContent = `${pct}%`;
+      document.getElementById("oeRing").style.setProperty("--pct", `${pct}%`);
+      document.getElementById("oeProgressBar").style.width = `${pct}%`;
+      document.getElementById("oeSideHeadline").textContent =
+        pct === 100 ? "¡Dossier 100 % completo!" : "Casi listo para entregar";
+
+      document.getElementById("oeDocList").innerHTML = DOCS.map(
+        (d) => `
+        <div class="oe-doc-item ${d.done ? "is-done" : ""}">
+          <div class="oe-doc-left">
+            <span class="oe-doc-badge">${d.icon}</span>
+            <div>
+              <div class="oe-doc-title">${d.title}</div>
+              <div class="oe-doc-meta">${d.meta}</div>
+            </div>
+          </div>
+          <button type="button" class="oe-toggle-btn ${d.done ? "done" : "pending"}" data-doc-id="${d.id}">
+            ${d.done ? "✓ Listo" : "Marcar listo"}
+          </button>
+        </div>`
+      ).join("");
+
+      document.querySelectorAll("[data-doc-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.getAttribute("data-doc-id"));
+          const item = DOCS.find((x) => x.id === id);
+          if (item) {
+            item.done = !item.done;
+            renderDocs();
+          }
+        });
+      });
+    }
+
+    document.querySelectorAll(".oe-stage").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeStage = Number(btn.getAttribute("data-stage"));
+        renderStage();
+      });
+    });
+
+    document.getElementById("oeAddSampleBtn").addEventListener("click", () => {
+      const tpl = EXTRA_SAMPLES[sampleCursor % EXTRA_SAMPLES.length];
+      sampleCursor += 1;
+      DOCS.push({ id: Date.now(), icon: tpl.icon, title: tpl.title, meta: tpl.meta, done: true });
+      renderDocs();
+    });
+
+    document.getElementById("oeShareBtn").addEventListener("click", () => {
+      const toast = document.getElementById("oeShareToast");
+      toast.hidden = false;
+      toast.textContent = "🔗 Enlace privado simulado: https://obra.lurval.com/d/atocha-38-k9x2";
+      document.getElementById("oeShareLabel").textContent = "Enlace generado ✓";
+    });
+
+    document.getElementById("oePreviewBtn").addEventListener("click", () => {
+      const ready = DOCS.filter((d) => d.done);
+      document.getElementById("oeClientSummary").textContent = `✓ ${ready.length} documentos listos para descargar`;
+      document.getElementById("oeClientFiles").innerHTML = ready
+        .map((d) => `<div class="oe-client-file"><span>${d.icon} ${d.title}</span><span style="color:#7dd3fc;font-family:var(--mono);font-size:0.74rem;">Ver PDF</span></div>`)
+        .join("");
+      document.getElementById("oePreviewOverlay").hidden = false;
+    });
+
+    document.getElementById("oeClosePreview").addEventListener("click", () => {
+      document.getElementById("oePreviewOverlay").hidden = true;
+    });
+    document.getElementById("oePreviewOverlay").addEventListener("click", (e) => {
+      if (e.target.id === "oePreviewOverlay") e.target.hidden = true;
+    });
+
+    renderStage();
+    renderDocs();
+
     (function initSprintReserve(projectKey, productTitle) {
       const sp = (window.LURVAL_SPRINTS || {})[projectKey];
       const badgeEl = document.getElementById("sprintCountdown");
@@ -333,14 +454,14 @@
           return { text: "✨ Public Beta abierta · Reserva de 1 €", closed: false, cls: "" };
         }
         if (sp.status === "LAUNCHED") {
-          return { text: "🚀 ¡Este proyecto nace oficialmente y pasa a LIVE!", closed: false, cls: "launched" };
+          return { text: "🚀 ¡Este proyecto nace y pasa a LIVE!", closed: false, cls: "launched" };
         }
         if (sp.status === "CANCELLED") {
-          return { text: "💤 Este proyecto no se lanzó — Reservas de 1 € devueltas al 100 %", closed: true, cls: "expired" };
+          return { text: "💤 No se lanzó — Reservas devueltas al 100 %", closed: true, cls: "expired" };
         }
         const diffMs = new Date(sp.deadlineIso).getTime() - Date.now();
         if (diffMs <= 0) {
-          return { text: "⏰ Cuenta atrás en 0 — Evaluando lanzamiento (si no nace, tu 1 € vuelve al 100 %)", closed: true, cls: "expired" };
+          return { text: "⏰ Cuenta atrás en 0 — Evaluando lanzamiento", closed: true, cls: "expired" };
         }
         const totalMins = Math.floor(diffMs / 60000);
         const days = Math.floor(totalMins / 1440);
@@ -366,8 +487,8 @@
           } else {
             btnEl.disabled = false;
             btnEl.textContent = (sp && sp.paymentLinkUrl)
-              ? "Reservar lanzamiento por 1 € (reembolsable) →"
-              : "Reservar lanzamiento por 1 € (activando pasarela Stripe...)";
+              ? "Reservar lanzamiento por 1 € →"
+              : "Reservar lanzamiento por 1 € (activando pasarela...)";
           }
         }
       }
@@ -377,25 +498,22 @@
           if (st.closed) return;
           if (chkEl && !chkEl.checked) {
             statusEl.style.color = "#fca5a5";
-            statusEl.innerHTML = "⚠️ Marca la casilla de aceptación de términos y privacidad antes de continuar.";
+            statusEl.textContent = "⚠️ Marca la casilla de aceptación de términos y privacidad antes de continuar.";
             return;
           }
           if (sp && sp.paymentLinkUrl) {
             statusEl.style.color = "#86efac";
-            statusEl.innerHTML = "🔒 Abriendo pasarela segura de Stripe (retención reembolsable de 1,00 €)...";
+            statusEl.textContent = "🔒 Abriendo pasarela segura de Stripe...";
             window.location.href = sp.paymentLinkUrl;
           } else {
             statusEl.style.color = "#fde68a";
-            statusEl.innerHTML = '⏳ Pasarela Stripe en activación final. Escríbenos desde <a href="/contacto" style="color:#7dd3fc;">lurval.com/contacto</a>.';
+            statusEl.innerHTML = '⏳ Pasarela en activación. Escríbenos desde <a href="/contacto" style="color:#7dd3fc;">lurval.com/contacto</a>.';
           }
         });
       }
       renderState();
       setInterval(renderState, 30000);
-    })("obra-entregada", "ObraEntregada \u2014 dossier final de reforma");
-  </script>
-  <script>
-    
+    })("obra-entregada", "ObraEntregada");
   </script>
 </body>
 </html>
