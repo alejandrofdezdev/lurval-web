@@ -128,7 +128,7 @@ window.LURVAL_PROJECTS = [
     isLive: true,
     prodUrl: "https://nutrisync.lurval.com",
     logoUrl: "/nutri-logo.svg",
-    liveUrl: "https://www.lurval.com/nutri/",
+    liveUrl: "https://www.lurval.com/nutrisyncsync/",
     title: {
       es: "NutriSync",
       en: "NutriSync",
@@ -284,10 +284,10 @@ window.LURVAL_PROJECTS = [
   {
     id: "woo-audit",
     categories: ["saas"],
-    domain: "www.lurval.com/envios",
+    domain: "www.lurval.com/cazarecargos",
     statusClass: "state-beta",
     status: { es: "PUBLIC BETA", en: "PUBLIC BETA" },
-    liveUrl: "https://www.lurval.com/envios/",
+    liveUrl: "https://www.lurval.com/cazarecargos/",
     title: {
       es: "CazaRecargos",
       en: "CazaRecargos",

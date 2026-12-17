@@ -466,9 +466,9 @@ function renderMeView(dict) {
 <span class="c-key">core_stack:</span>  Java · Spring Boot · RAG · Vector DBs · AWS · Kubernetes
 
 <span class="c-muted">$</span> <span class="c-cmd">lurval suite --list</span>
-<span class="c-ok">●</span> <span class="c-hl">lurval.com/nutri</span>    SaaS B2B2C Nutrición &amp; Fitness   <span class="c-tag">[PUBLIC BETA]</span>
+<span class="c-ok">●</span> <span class="c-hl">lurval.com/nutrisync</span>    SaaS B2B2C Nutrición &amp; Fitness   <span class="c-tag">[PUBLIC BETA]</span>
 <span class="c-ok">●</span> <span class="c-hl">autoco.internal</span>     Empresa Autónoma (11 agentes IA) <span class="c-tag">[LIVE · mTLS]</span>
-<span class="c-ok">●</span> <span class="c-hl">lurval.com/envios</span>   Auditoría CSV WooCommerce        <span class="c-tag">[PUBLIC BETA]</span>
+<span class="c-ok">●</span> <span class="c-hl">lurval.com/cazarecargos</span>   Auditoría CSV WooCommerce        <span class="c-tag">[PUBLIC BETA]</span>
 <span class="c-ok">●</span> <span class="c-hl">private-cloud.nas</span>   Nube Privada &amp; Java 25 Voice Bot <span class="c-tag">[LIVE 24/7]</span>
 
 <span class="c-muted">$</span> <span class="c-cmd">lurval workflow</span>
@@ -619,7 +619,7 @@ function renderLegalNoticeView() {
     <section class="container legal-page">
       <span class="eyebrow">INFORMACIÓN LEGAL · LSSI-CE</span>
       <h1>Aviso Legal</h1>
-      <p class="legal-meta">Última actualización: diciembre de 2026 · Aplicable a <code>www.lurval.com</code> y todas sus rutas de producto (<code>/nutri</code>, <code>/envios</code> y futuras betas públicas).</p>
+      <p class="legal-meta">Última actualización: diciembre de 2026 · Aplicable a <code>www.lurval.com</code> y todas sus rutas de producto (<code>/nutrisync</code>, <code>/cazarecargos</code>, <code>/obra-entregada</code> y futuras betas públicas).</p>
       <article class="legal-card">
         <h2>1. Datos identificativos del titular</h2>
         <p>En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa que el sitio web <strong>lurval.com</strong> y sus rutas de producto son titularidad de:</p>
@@ -658,7 +658,7 @@ function renderPrivacyView() {
         </ul>
         <h2>2. Qué datos recopilamos y para qué</h2>
         <ul>
-          <li><strong>Demos gratuitas:</strong> Cero registro obligatorio y cero cookies publicitarias. Las demos interactivas (<code>/envios</code>, <code>/nutri</code>, <code>/obra-entregada</code> y futuras Public Betas) funcionan 100 % en memoria de tu navegador con datos de ejemplo editables (no subas archivos reales ni datos reales de salud en las demos).</li>
+          <li><strong>Demos gratuitas:</strong> Cero registro obligatorio y cero cookies publicitarias. Las demos interactivas (<code>/cazarecargos</code>, <code>/nutrisync</code>, <code>/obra-entregada</code> y futuras Public Betas) funcionan 100 % en memoria de tu navegador con datos de ejemplo editables (no subas archivos reales ni datos reales de salud en las demos).</li>
           <li><strong>Reservas reembolsables de 1,00 €:</strong> Al reservar mediante Stripe tratamos tu nombre, email e identificador de reserva de Stripe únicamente para gestionar la retención de 1,00 €, notificarte si el proyecto nace aplicando el descuento <code>X − 1 €</code> o liberar/devolver al 100 % tu euro si el proyecto no se lanza.</li>
           <li><strong>Formulario de contacto:</strong> Tratamos los datos que envíes en <a href="/contacto" data-spa-link="/contacto">/contacto</a> solo para responder a tu consulta.</li>
         </ul>
@@ -863,7 +863,7 @@ function updateNavActive(route) {
 function renderCurrentRoute(scrollToId = null) {
   const route = normalizeRoute(window.location.pathname);
   // Clean legacy .html or trailing slash in URL bar immediately without reload
-  if (window.location.pathname !== route && !route.startsWith("/nutri") && !route.startsWith("/envios")) {
+  if (window.location.pathname !== route && !route.startsWith("/nutrisync") && !route.startsWith("/cazarecargos") && !route.startsWith("/obra-entregada") && !route.startsWith("/nutri") && !route.startsWith("/envios")) {
     history.replaceState(null, "", route + window.location.search);
   }
   const dict = I18N[currentLang] || I18N.es;
