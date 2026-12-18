@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Factura Energía Locales by Lurval — Public Beta Interactiva</title>
+  <meta name="description" content="Encuentra anomalías en las facturas de tus locales." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg?v=7" />
+  <link rel="stylesheet" href="/header.css?v=3" />
+  <style>
+    @view-transition { navigation: auto; }
+    :root {
+      --bg: #050816; --card: rgba(15,23,42,0.78); --border: rgba(148,163,184,0.2);
+      --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --accent2: #22c55e;
+      --mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: 'Inter', system-ui, sans-serif; color: var(--text);
+      background: radial-gradient(circle at 12% 10%, rgba(56,189,248,0.14), transparent 38%),
+                  radial-gradient(circle at 88% 18%, rgba(99,102,241,0.14), transparent 42%), var(--bg);
+      min-height: 100vh; line-height: 1.55; overflow-x: hidden;
+    }
+    #demo svg { max-width: 100%; max-height: 220px; }
+    #demo img { max-width: 100%; height: auto; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+    header {
+      position: sticky; top: 0; z-index: 40; backdrop-filter: blur(14px);
+      background: rgba(5,8,22,0.82); border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+      font-family: var(--mono); font-size: 0.74rem; font-weight: 600;
+      background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35); color: #7dd3fc;
+    }
+    .hero { padding: 48px 0 26px; }
+    .hero h1 { margin: 14px 0 12px; font-size: clamp(1.9rem, 3.8vw, 2.9rem); line-height: 1.12; letter-spacing: -0.02em; }
+    .grad { background: linear-gradient(135deg, #38bdf8, #818cf8, #22c55e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { color: #cbd5e1; max-width: 70ch; font-size: 1.02rem; margin: 0 0 20px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 24px; margin-bottom: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 11px; font-weight: 700; font-size: 0.92rem;
+      border: 0; cursor: pointer; text-decoration: none; transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-primary { background: linear-gradient(135deg, #22c55e, #0ea5e9); color: #04131c; }
+    .btn-ghost { background: rgba(15,23,42,0.85); color: var(--text); border: 1px solid var(--border); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    input, select, textarea {
+      width: 100%; background: rgba(2,6,23,0.8); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-family: inherit;
+    }
+    footer {
+      padding: 28px 0 42px; color: var(--muted); font-size: 0.82rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      border-top: 1px solid var(--border); margin-top: 30px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    #energia-demo{--bg:#050816;--panel:#0f172a;--line:#26344b;--muted:#94a3b8;--text:#e5eefb;--sky:#38bdf8;--green:#22c55e;box-sizing:border-box;background:radial-gradient(ellipse at 8% 0%,#10213a 0,transparent 42%),var(--bg);color:var(--text);padding:26px;border:1px solid #1c2a40;border-radius:20px;font:14px/1.45 Inter,ui-sans-serif,system-ui,sans-serif}
+#energia-demo *{box-sizing:border-box}
+#energia-demo h2,#energia-demo h3,#energia-demo p{margin:0}
+#energia-demo .ed-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
+#energia-demo .ed-eyebrow{color:var(--sky);font-size:10px;font-weight:800;letter-spacing:.14em}
+#energia-demo h2{font-size:25px;letter-spacing:-.04em;margin:5px 0}
+#energia-demo .ed-head p,#energia-demo .ed-card-head p{color:var(--muted);font-size:12px}
+#energia-demo .ed-status,#energia-demo .ed-edit-tag{border:1px solid var(--line);border-radius:99px;padding:7px 10px;color:#b8c8dc;font-size:11px;white-space:nowrap}
+#energia-demo .ed-status i{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:6px;box-shadow:0 0 10px #22c55e88}
+#energia-demo .ed-filters{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:12px;margin-bottom:14px}
+#energia-demo label{display:grid;gap:6px;color:var(--muted);font-size:11px}
+#energia-demo select,#energia-demo input{width:100%;background:#091224;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:9px 10px;font:inherit;outline:none}
+#energia-demo select:focus,#energia-demo input:focus{border-color:var(--sky);box-shadow:0 0 0 2px #38bdf822}
+#energia-demo .ed-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+#energia-demo .ed-kpis article,#energia-demo .ed-card{background:linear-gradient(145deg,#101b30dd,#0b1324ee);border:1px solid #23334b;border-radius:13px}
+#energia-demo .ed-kpis article{padding:14px 16px}
+#energia-demo .ed-kpis span{display:block;color:var(--muted);font-size:11px}
+#energia-demo .ed-kpis strong{display:block;font-size:24px;letter-spacing:-.04em;margin:5px 0 2px}
+#energia-demo .ed-kpis small{color:#71839b;font-size:10px}
+#energia-demo .ed-alert-kpi strong{color:#fbbf24}
+#energia-demo .ed-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:12px}
+#energia-demo .ed-card{padding:16px;min-width:0}
+#energia-demo .ed-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}
+#energia-demo h3{font-size:14px;letter-spacing:-.01em;margin-bottom:3px}
+#energia-demo .ed-legend{font-size:10px;color:var(--muted);white-space:nowrap}
+#energia-demo .ed-legend i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sky);margin-right:5px}
+#energia-demo .ed-chart-legend{display:flex;justify-content:space-between;color:#71839b;font-size:10px;padding:0 0 8px;border-bottom:1px solid #1d2a3d}
+#energia-demo .ed-chart-row{padding:11px 0;border-bottom:1px solid #1a2639}
+#energia-demo .ed-row-top{display:flex;justify-content:space-between;gap:10px;font-size:11px;margin-bottom:6px}
+#energia-demo .ed-row-top strong{font-weight:650}
+#energia-demo .ed-row-top span{color:var(--muted);white-space:nowrap}
+#energia-demo .ed-track{height:6px;background:#1b2940;border-radius:10px;overflow:hidden}
+#energia-demo .ed-track+ .ed-track{height:3px;margin-top:4px}
+#energia-demo .ed-bar{height:100%;border-radius:10px;background:linear-gradient(90deg,#0284c7,var(--sky));min-width:3px}
+#energia-demo .ed-bar.ed-kwh-bar{background:#22c55e99}
+#energia-demo .ed-rank-row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #1a2639}
+#energia-demo .ed-rank-name{font-size:12px;font-weight:650}
+#energia-demo .ed-rank-sub{font-size:10px;color:var(--muted);margin-top:2px}
+#energia-demo .ed-badge{font-size:10px;font-weight:700;border-radius:99px;padding:5px 8px;white-space:nowrap}
+#energia-demo .ed-high{background:#7f1d1d55;color:#fca5a5}
+#energia-demo .ed-low{background:#78350f55;color:#fcd34d}
+#energia-demo .ed-ok{background:#14532d55;color:#86efac}
+#energia-demo .ed-note{font-size:10px;color:#71839b;line-height:1.5;margin-top:12px}
+#energia-demo .ed-invoice-card{grid-column:1/-1}
+#energia-demo .ed-break-row{display:grid;grid-template-columns:1fr 130px;align-items:center;gap:14px;padding:8px 0;border-bottom:1px solid #1a2639}
+#energia-demo .ed-break-row label{display:block;color:#cbd5e1;font-size:12px}
+#energia-demo .ed-break-row input{text-align:right;padding:7px 9px;font-variant-numeric:tabular-nums}
+#energia-demo .ed-total-line{display:flex;justify-content:space-between;padding-top:12px;font-size:13px}
+#energia-demo .ed-total-line strong{font-size:17px;color:var(--sky)}
+#energia-demo .ed-empty{color:var(--muted);font-size:12px;padding:12px 0}
+@media(max-width:680px){#energia-demo{padding:18px}#energia-demo .ed-grid{grid-template-columns:1fr}#energia-demo .ed-invoice-card{grid-column:auto}#energia-demo .ed-filters{grid-template-columns:1fr 1fr}#energia-demo .ed-filters label:last-child{grid-column:1/-1}}
+@media(max-width:420px){#energia-demo .ed-head{align-items:flex-start;flex-direction:column}#energia-demo .ed-kpis{grid-template-columns:1fr}#energia-demo .ed-filters{grid-template-columns:1fr}#energia-demo .ed-filters label:last-child{grid-column:auto}#energia-demo .ed-break-row{grid-template-columns:1fr 110px}}
+  </style>
+</head>
+<body>
+  <header class="lurval-nav-wrap">
+    <nav class="lurval-nav">
+      <a class="lurval-brand" href="/">
+        <img class="lurval-brand-logo" src="/logo.svg?v=7" alt="Lurval logo" width="34" height="34" />
+        <span>lurval<span class="lurval-brand-dot">.com/factura-energia-locales</span></span>
+      </a>
+      <div class="lurval-nav-links">
+        <a href="/me">Sobre mí</a>
+        <a href="/aviso-legal">Aviso Legal</a>
+        <a href="/privacidad">Privacidad</a>
+        <a href="/terminos">Términos</a>
+        <a href="/contacto">Contacto</a>
+      </div>
+      <div class="lurval-nav-actions">
+        <a class="lurval-btn-linkedin" href="https://www.linkedin.com/in/afsanroman" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <button class="lurval-btn-reserve-nav" type="button" onclick="document.getElementById('beta').scrollIntoView({behavior:'smooth'})">Reservar</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="text-align:center;max-width:840px;margin:0 auto;">
+      <h1 style="margin:0 0 12px;">Factura Energía Locales<br /><span class="grad">Encuentra anomalías en las facturas de tus locales.</span></h1>
+      <p class="lead" style="margin:0 auto;">Un panel que permite registrar o cargar datos de facturas y comparar costes, consumo, periodos y potencia contratada entre establecimientos. Destaca variaciones para que el responsable las revise, sin gestionar contratos ni garantizar ahorros.</p>
+    </section>
+
+    <!-- INTERACTIVE VISUAL DEMO -->
+    <section id="demo" class="card" style="border-color:rgba(56,189,248,0.38);">
+      <div id="energia-demo">
+  <div class="ed-head">
+    <div><span class="ed-eyebrow">DEMO INTERACTIVA · DATOS FICTICIOS</span><h2>Factura Energía Locales</h2><p>Encuentra anomalías en las facturas de tus locales.</p></div>
+    <span class="ed-status"><i></i> Panel de revisión</span>
+  </div>
+  <div class="ed-filters">
+    <label>Mes<select id="ed-month"><option>Enero 2025</option><option selected>Febrero 2025</option><option>Marzo 2025</option></select></label>
+    <label>Establecimiento<select id="ed-store"><option value="all">Todos los locales</option><option>Centro</option><option>Mercado</option><option>Puerto</option></select></label>
+    <label>Factura<select id="ed-invoice"></select></label>
+  </div>
+  <div class="ed-kpis">
+    <article><span>Coste total</span><strong id="ed-total">—</strong><small>Locales visibles · mes seleccionado</small></article>
+    <article><span>Coste medio</span><strong id="ed-unit">—</strong><small>Por kWh consumido</small></article>
+    <article class="ed-alert-kpi"><span>Variaciones a revisar</span><strong id="ed-alerts">—</strong><small>Desviación superior al 12%</small></article>
+  </div>
+  <div class="ed-grid">
+    <section class="ed-card ed-chart-card">
+      <div class="ed-card-head"><div><h3>Comparativa de locales</h3><p>Coste y consumo del periodo</p></div><span class="ed-legend"><i></i> Coste</span></div>
+      <div class="ed-chart-legend"><span>Establecimiento</span><span>Coste (€) · Consumo (kWh)</span></div>
+      <div id="ed-chart" class="ed-chart" aria-live="polite"></div>
+    </section>
+    <section class="ed-card ed-rank-card">
+      <div class="ed-card-head"><div><h3>Ranking de variaciones</h3><p>Frente al coste medio de los otros locales</p></div></div>
+      <div id="ed-ranking" aria-live="polite"></div>
+      <p class="ed-note">Las variaciones son una señal para revisar; no implican por sí solas un error.</p>
+    </section>
+    <section class="ed-card ed-invoice-card">
+      <div class="ed-card-head"><div><h3>Desglose de factura</h3><p id="ed-invoice-meta">Selecciona una factura</p></div><span class="ed-edit-tag">Importes editables</span></div>
+      <div id="ed-breakdown"></div>
+      <div class="ed-total-line"><span>Total factura</span><strong id="ed-invoice-total">—</strong></div>
+      <p class="ed-note">Modifica un concepto para actualizar la comparativa y las alertas.</p>
+    </section>
+  </div>
+</div>
+    </section>
+
+    <!-- CONCISE LAUNCH RESERVATION -->
+    <section id="beta" class="card" style="border-color:rgba(34,197,94,0.45);">
+      <div id="reservedBanner" hidden style="margin-bottom:16px;padding:14px 16px;border-radius:12px;background:rgba(34,197,94,0.14);border:1px solid rgba(34,197,94,0.45);color:#dcfce7;font-size:0.9rem;">
+        ✅ <b>¡Reserva de 1 € confirmada!</b> Te avisaremos por correo en cuanto finalice la ventana de validación.
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <span class="pill">Plan al lanzar: <s>29,00 €/mes</s> → 20,30 €/mes</span>
+        <span id="sprintCountdown" style="font-family:var(--mono);font-size:0.84rem;font-weight:700;color:#7dd3fc;">✨ Public Beta abierta · Reserva de 1 €</span>
+      </div>
+      <h2 style="margin:4px 0 8px;font-size:1.3rem;">¿Quieres que Factura Energía Locales nazca?</h2>
+      <p style="color:var(--muted);font-size:0.91rem;margin:0 0 16px;">
+        Reserva tu plaza con <b>1 € reembolsable en Stripe</b> para que despleguemos la versión completa en producción. Consulta las condiciones y descuentos en <a href="/terminos" style="color:var(--accent);">Términos</a>.
+      </p>
+      <div style="display:grid;gap:12px;max-width:680px;">
+        <label style="display:flex;gap:10px;align-items:flex-start;font-size:0.83rem;color:#cbd5e1;cursor:pointer;">
+          <input id="legalConsent" type="checkbox" style="width:auto;margin-top:3px;" />
+          <span>Acepto los <a href="/terminos" target="_blank" rel="noopener" style="color:var(--accent);">Términos</a> y la <a href="/privacidad" target="_blank" rel="noopener" style="color:var(--accent);">Política de Privacidad</a> de Lurval.</span>
+        </label>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+          <button id="reserveStripeBtn" class="btn btn-primary" type="button">Reservar lanzamiento por 1 € →</button>
+          <span id="formStatus" style="font-size:0.85rem;color:#86efac;"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="yr"></span> Factura Energía Locales · <a href="/">lurval.com</a> · <a href="/aviso-legal">Aviso Legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/terminos">Términos</a> · <a href="/contacto">Contacto</a></span>
+    <span>Demo interactiva en navegador</span>
+  </footer>
+
+  <script src="/sprints-config.js?v=4"></script>
+  <script>
+    document.getElementById("yr").textContent = String(new Date().getFullYear());
+    (function initSprintReserve(projectKey, productTitle) {
+      const sp = (window.LURVAL_SPRINTS || {})[projectKey];
+      const badgeEl = document.getElementById("sprintCountdown");
+      const btnEl = document.getElementById("reserveStripeBtn");
+      const chkEl = document.getElementById("legalConsent");
+      const statusEl = document.getElementById("formStatus");
+      const okBanner = document.getElementById("reservedBanner");
+      if (okBanner && new URLSearchParams(window.location.search).get("reserved") === "1") {
+        okBanner.hidden = false;
+      }
+      function computeState() {
+        if (!sp || (sp.status === "OPEN" && !sp.deadlineIso)) {
+          return { text: "✨ Public Beta abierta · Reserva de 1 €", closed: false, cls: "" };
+        }
+        if (sp.status === "LAUNCHED") {
+          return { text: "🚀 ¡Este proyecto nace oficialmente y pasa a LIVE!", closed: false, cls: "launched" };
+        }
+        if (sp.status === "CANCELLED") {
+          return { text: "💤 Este proyecto no se lanzó — Reservas de 1 € devueltas al 100 %", closed: true, cls: "expired" };
+        }
+        const diffMs = new Date(sp.deadlineIso).getTime() - Date.now();
+        if (diffMs <= 0) {
+          return { text: "⏰ Cuenta atrás en 0 — Evaluando lanzamiento (si no nace, tu 1 € vuelve al 100 %)", closed: true, cls: "expired" };
+        }
+        const totalMins = Math.floor(diffMs / 60000);
+        const days = Math.floor(totalMins / 1440);
+        const hours = Math.floor((totalMins % 1440) / 60);
+        const mins = totalMins % 60;
+        const t = days > 0
+          ? `${days} ${days === 1 ? "día" : "días"} y ${hours} ${hours === 1 ? "hora" : "horas"}`
+          : (hours > 0 ? `${hours} ${hours === 1 ? "hora" : "horas"} y ${mins} min` : `${Math.max(1, mins)} min`);
+        return { text: `⏳ Quedan ${t} para saber si ${productTitle} nace`, closed: false, cls: "" };
+      }
+      function renderState() {
+        const st = computeState();
+        if (badgeEl) {
+          badgeEl.textContent = st.text;
+          badgeEl.style.color = st.cls === "expired" ? "#fca5a5" : (st.cls === "launched" ? "#86efac" : "#7dd3fc");
+        }
+        if (btnEl) {
+          if (st.closed) {
+            btnEl.disabled = true;
+            btnEl.textContent = "Ventana de reserva cerrada";
+            btnEl.style.opacity = "0.55";
+            btnEl.style.cursor = "not-allowed";
+          } else {
+            btnEl.disabled = false;
+            btnEl.textContent = (sp && sp.paymentLinkUrl)
+              ? "Reservar lanzamiento por 1 € (reembolsable) →"
+              : "Reservar lanzamiento por 1 € (activando pasarela Stripe...)";
+          }
+        }
+      }
+      if (btnEl) {
+        btnEl.addEventListener("click", () => {
+          const st = computeState();
+          if (st.closed) return;
+          if (chkEl && !chkEl.checked) {
+            statusEl.style.color = "#fca5a5";
+            statusEl.innerHTML = "⚠️ Marca la casilla de aceptación de términos y privacidad antes de continuar.";
+            return;
+          }
+          if (sp && sp.paymentLinkUrl) {
+            statusEl.style.color = "#86efac";
+            statusEl.innerHTML = "🔒 Abriendo pasarela segura de Stripe (retención reembolsable de 1,00 €)...";
+            window.location.href = sp.paymentLinkUrl;
+          } else {
+            statusEl.style.color = "#fde68a";
+            statusEl.innerHTML = '⏳ Pasarela Stripe en activación final. Escríbenos desde <a href="/contacto" style="color:#7dd3fc;">lurval.com/contacto</a>.';
+          }
+        });
+      }
+      renderState();
+      setInterval(renderState, 30000);
+    })("factura-energia-locales", "Factura Energ\u00eda Locales");
+  </script>
+  <script>
+    (()=>{const $=id=>document.getElementById(id), names=["Energía consumida","Potencia","Impuestos","Otros conceptos"], stores=["Centro","Mercado","Puerto"], matrix={"Enero 2025":[[482,1420],[611,1680],[398,1260]],"Febrero 2025":[[536,1510],[574,1590],[431,1320]],"Marzo 2025":[[489,1430],[702,1710],[416,1290]]}, invoices=[];
+Object.entries(matrix).forEach(([month,rows])=>rows.forEach(([total,kwh],i)=>{let parts=[Math.round(total*.65*100)/100,Math.round(total*.15*100)/100,Math.round(total*.17*100)/100];parts.push(Math.round((total-parts.reduce((a,b)=>a+b,0))*100)/100);invoices.push({id:`${month}-${stores[i]}`,month,store:stores[i],kwh,parts})}));
+const total=x=>x.parts.reduce((a,b)=>a+b,0), euro=n=>new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR"}).format(n), monthEl=$("ed-month"),storeEl=$("ed-store"),invoiceEl=$("ed-invoice");
+function render(){const month=monthEl.value,filter=storeEl.value,all=invoices.filter(x=>x.month===month),visible=filter==="all"?all:all.filter(x=>x.store===filter);let selected=invoices.find(x=>x.id===invoiceEl.value);if(!visible.some(x=>x.id===selected?.id))selected=visible[0];invoiceEl.innerHTML=visible.map(x=>`<option value="${x.id}">${x.store} · ${month}</option>`).join("");if(selected)invoiceEl.value=selected.id;
+const sum=visible.reduce((a,x)=>a+total(x),0),kwh=visible.reduce((a,x)=>a+x.kwh,0);$("ed-total").textContent=euro(sum);$("ed-unit").textContent=kwh?`${(sum/kwh).toFixed(3).replace(".",",")} €/kWh`:"—";
+const ranked=visible.map(x=>{const peers=all.filter(y=>y.store!==x.store),avg=peers.reduce((a,y)=>a+total(y),0)/(peers.length||1),delta=avg?(total(x)-avg)/avg*100:0;return{x,delta}}).sort((a,b)=>b.delta-a.delta);$("ed-alerts").textContent=ranked.filter(r=>Math.abs(r.delta)>12).length;
+const maxCost=Math.max(...visible.map(x=>total(x)),1),maxKwh=Math.max(...visible.map(x=>x.kwh),1);$("ed-chart").innerHTML=visible.map(x=>`<div class="ed-chart-row"><div class="ed-row-top"><strong>${x.store}</strong><span>${euro(total(x))} · ${x.kwh.toLocaleString("es-ES")} kWh</span></div><div class="ed-track"><div class="ed-bar" style="width:${Math.max(3,total(x)/maxCost*100)}%"></div></div><div class="ed-track"><div class="ed-bar ed-kwh-bar" style="width:${Math.max(3,x.kwh/maxKwh*100)}%"></div></div></div>`).join("")||'<div class="ed-empty">No hay facturas para este filtro.</div>';
+$("ed-ranking").innerHTML=ranked.map(({x,delta})=>{const alert=Math.abs(delta)>12,cls=alert?(delta>0?"ed-high":"ed-low"):"ed-ok",label=alert?"Revisar":"En rango";return `<div class="ed-rank-row"><div><div class="ed-rank-name">${x.store}</div><div class="ed-rank-sub">${delta>0?"+":""}${delta.toFixed(1).replace(".",",")}% frente a sus pares</div></div><span class="ed-badge ${cls}">${label}</span></div>`}).join("")||'<div class="ed-empty">Sin datos para comparar.</div>';
+if(!selected){$("ed-invoice-meta").textContent="Sin factura disponible";$("ed-breakdown").innerHTML='<div class="ed-empty">Prueba otro filtro.</div>';$("ed-invoice-total").textContent="—";return}
+$("ed-invoice-meta").textContent=`${selected.store} · ${selected.month} · ${selected.kwh.toLocaleString("es-ES")} kWh`;$("ed-breakdown").innerHTML=selected.parts.map((v,i)=>`<div class="ed-break-row"><label for="ed-part-${i}">${names[i]}</label><input id="ed-part-${i}" type="number" min="0" step="0.01" value="${v.toFixed(2)}" data-part="${i}" aria-label="Importe de ${names[i]} en euros"></div>`).join("");$("ed-invoice-total").textContent=euro(total(selected))}
+monthEl.addEventListener("change",render);storeEl.addEventListener("change",render);invoiceEl.addEventListener("change",render);$("ed-breakdown").addEventListener("change",e=>{const i=Number(e.target.dataset.part),x=invoices.find(y=>y.id===invoiceEl.value);if(x&&Number.isFinite(i)){x.parts[i]=Math.max(0,Number(e.target.value)||0);render()}});render()})();
+  </script>
+</body>
+</html>
